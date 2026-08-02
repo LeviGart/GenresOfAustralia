@@ -22,16 +22,26 @@
     <header class="main-header">
       <div class="header-content">
         <button class="menu-icon" id="menu-toggle" aria-label="Open menu" style="display:none">
-          <span class="menu-icon-bar"></span>
-          <span class="menu-icon-bar"></span>
-          <span class="menu-icon-bar"></span>
+          <img class="menu-icon-image" src="SVG/Menu.svg" alt="" aria-hidden="true" />
         </button>
         <img src="SVG/GenresLogo.svg" alt="Genres of Australia" class="logo-image" />
         <div class="menu-overlay" id="menu-overlay" style="display:none">
           <div class="menu-overlay-panel">
           </div>
         </div>
-        <div class="header-credit">Created by <a href="https://levigartner.myportfolio.com/" target="_blank" rel="noopener noreferrer">Levi Gartner</a></div>
+        <div class="header-actions">
+          <div class="site-search" id="site-search">
+            <button type="button" class="site-search-button" id="site-search-button" aria-label="Search" aria-expanded="false" aria-controls="site-search-dropdown">
+              <span class="site-search-icon" aria-hidden="true"></span>
+            </button>
+            <input type="search" class="site-search-input" id="site-search-input" placeholder="Search" autocomplete="off" aria-label="Search songs, artists, genres, descriptors, countries, and categories" aria-controls="site-search-dropdown">
+            <button type="button" class="site-search-clear" id="site-search-clear" aria-label="Clear search">
+              <span class="site-search-clear-icon" aria-hidden="true"></span>
+            </button>
+            <div class="site-search-dropdown" id="site-search-dropdown" role="listbox" aria-label="Search results"></div>
+          </div>
+          <div class="header-credit">Created by <a class="external-link" href="https://levigartner.myportfolio.com/" target="_blank" rel="noopener noreferrer">Levi Gartner<svg class="external-link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"></path><path d="M9 7h8v8"></path></svg></a></div>
+        </div>
       </div>
     </header>
     <div class="main-container">
@@ -46,6 +56,7 @@
                     <button id="toggle-all-global">Hide all</button>
                     <span id="song-count-host"><span id="song-count"></span></span>
                   </span>
+                  <div id="chart-mode-control-host"><div id="chart-mode-control"></div></div>
                   <div id="chart-sort-control-host"><div id="chart-sort-control"></div></div>
                 </div>
               </div>
