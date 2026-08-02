@@ -5,17 +5,20 @@ d3.json("./songs.json").then(dataset => {
   const descriptors = dataset.descriptors || {};
 
   let currentSongList = [];
-  let sortMode = "chart"; // chart
+  let sortMode = "chart"; // chart, genre, rating, popularity
+  let chartDisplayMode = "genre"; // genre, rating, popularity
   let topSongsMode = "chart";
   let currentPanel = { type: null, key: null };
-  let genreSortMode = "popular"; // az, za, popular, unpopular
+  let genreSortMode = "az"; // az, za, popular, unpopular
   let countrySortMode = "popular";  // az, za, popular, unpopular
   let artistSortMode = "popular";
-  let descriptorSortMode = "popular";
+  let descriptorSortMode = "az";
   let sortGenresByVisible = false;
   let sortDescriptorsByVisible = false;
   let sortCountriesByVisible = false;
   let sortArtistsByVisible = false;
+  let histogramByVisible = false;
+  let popularityHistogramByVisible = false;
   let selectedYear = [];
   let selectedRank = [];
   let genreListView = "organized"; // "all" or "organized"
@@ -29,6 +32,7 @@ d3.json("./songs.json").then(dataset => {
   let showAllExcludingSelectedDescriptors = false;
   let selectedSongIndex = -1;
   let selectedSongRef = null;
+  let selectedSongCellNode = null;
   let selectedSongSide = "A";
   let selectedSongVariant = "chart";
   let isCurrentVideoPlaying = false;
@@ -38,7 +42,10 @@ d3.json("./songs.json").then(dataset => {
   let isVideoScrubbing = false;
   let ratingMinFilter = 0.5;
   let ratingMaxFilter = 5;
+  let popularityMinFilter = 0;
+  let popularityMaxFilter = 100;
   let lastClickedHistogramBin = null;
+  let lastClickedPopularityHistogramBin = null;
   let lastClickedYearFilter = null;
   let lastClickedRankFilter = null;
   const accordionState = {
@@ -68,6 +75,31 @@ d3.json("./songs.json").then(dataset => {
     if (type === "artist") return "artists";
     return null;
   }
+
+  const externalLinkIconHtml = `
+    <svg class="external-link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M7 17 17 7"></path>
+      <path d="M9 7h8v8"></path>
+    </svg>
+  `;
+
+  function clamp(value, min, max) {
+    return Math.min(Math.max(value, min), max);
+  }
+
+  function decorateExternalLinks(root = document) {
+    if (!root) return;
+    root.querySelectorAll('a[href^="http://"], a[href^="https://"]').forEach((link) => {
+      link.classList.add("external-link");
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      if (!link.matches("[data-skip-external-icon]") && !link.querySelector(".external-link-icon")) {
+        link.insertAdjacentHTML("beforeend", externalLinkIconHtml);
+      }
+    });
+  }
+
+  decorateExternalLinks();
 
   function renderPanelSelectedBlockHtml(panelKey) {
     const state = panelSelectedState[panelKey];
@@ -112,6 +144,140 @@ d3.json("./songs.json").then(dataset => {
     container.selectAll(".selected-only-toggle").on("click", handleSelectedOnlyToggleButtonClick);
     bindTopSongButtons(containerSelector);
     bindTopSongsModeDropdown(containerSelector);
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function escapeRegExp(value) {
+    return String(value ?? "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function getSearchHighlightTerms(query) {
+    const normalizedQuery = normalizeSearchText(query);
+    if (!normalizedQuery || normalizedQuery === "full list") return [];
+
+    return Array.from(new Set(
+      normalizedQuery
+        .split(" ")
+        .filter((term) => term.length > 1 || /\d/.test(term))
+    )).sort((a, b) => b.length - a.length);
+  }
+
+  function highlightSiteSearchText(value, query) {
+    const text = String(value ?? "");
+    const terms = getSearchHighlightTerms(query);
+    if (!text || !terms.length) return escapeHtml(text);
+
+    const matcher = new RegExp(terms.map(escapeRegExp).join("|"), "gi");
+    let html = "";
+    let lastIndex = 0;
+
+    text.replace(matcher, (match, offset) => {
+      html += escapeHtml(text.slice(lastIndex, offset));
+      html += `<mark class="site-search-highlight">${escapeHtml(match)}</mark>`;
+      lastIndex = offset + match.length;
+      return match;
+    });
+
+    html += escapeHtml(text.slice(lastIndex));
+    return html;
+  }
+
+  function valueMatchesSearchTerms(value, terms) {
+    if (!Array.isArray(terms) || !terms.length) return false;
+    const normalizedValue = normalizeSearchText(value);
+    if (!normalizedValue) return false;
+    const valueTokens = tokenizeSearchText(normalizedValue);
+    return terms.every((term) => (
+      valueTokens.includes(term) || valueTokens.some((token) => token.startsWith(term))
+    ));
+  }
+
+  function formatSearchRating(rating) {
+    if (!rating || typeof rating.score !== "number" || typeof rating.votes !== "number" || rating.votes <= 0) return "";
+    return `${rating.score.toFixed(2)} / ${rating.votes} rating${rating.votes === 1 ? "" : "s"}`;
+  }
+
+  function getSongSearchMatchContexts(entry, query) {
+    if (!entry || entry.type !== "song") return [];
+    const terms = getSearchHighlightTerms(query);
+    if (!terms.length) return [];
+
+    const song = songs.find((item) => (
+      Number(item?.chartYear) === Number(entry.payload?.year)
+      && Number(item?.rank) === Number(entry.payload?.rank)
+    ));
+    if (!song) return [];
+
+    const side = String(entry.payload?.side || "A").toUpperCase() === "B" ? "B" : "A";
+    const genresForSide = getSongGenresForSide(song, side);
+    const descriptorsForSide = getSongDescriptorsForSide(song, side);
+    const taxonomyKey = getSongTaxonomyForSide(song, side);
+    const taxonomyLabel = taxonomy[taxonomyKey]?.label || taxonomyKey;
+    const ratings = getSongRatingsForSide(song, side);
+    const countries = getArtistsForSide(song, side).map((artist) => artist.country).filter(Boolean);
+    const popularity = getSongPopularityForSide(song, side);
+    const contexts = [];
+    const seen = new Set();
+    const visibleText = [entry.title, entry.meta, entry.detail].join(" ");
+
+    const addContext = (label, displayValue, searchableValue = displayValue) => {
+      const cleanValue = String(displayValue ?? "").trim();
+      if (!cleanValue || !valueMatchesSearchTerms(searchableValue, terms)) return;
+      if (valueMatchesSearchTerms(visibleText, terms)) return;
+      const context = `${label}: ${cleanValue}`;
+      if (seen.has(context)) return;
+      seen.add(context);
+      contexts.push(context);
+    };
+
+    addContext("Country", countries.join(", "));
+    addContext("Release year", song.releaseYear);
+    addContext("Cover year", side === "B" ? (song.coveryearB ?? song.coverYearB) : (song.coveryear ?? song.coverYear));
+    addContext("Remix year", song.remixyear ?? song.remixYear);
+    addContext("Related song year", side === "B"
+      ? (song.relatedyearB ?? song.relatedYearB ?? song.relatedsongyearB ?? song.relatedSongYearB)
+      : (song.relatedyear ?? song.relatedYear ?? song.relatedsongyear ?? song.relatedSongYear));
+    addContext("Peak position", `#${song.peakPos}`, song.peakPos);
+    addContext("Weeks on chart", song.weeksOnChart);
+    addContext("Spotify popularity", popularity, popularity);
+    addContext("Category", taxonomyLabel, [taxonomyKey, taxonomyLabel, taxonomy[taxonomyKey]?.description].join(" "));
+    addContext("Primary genre", genresForSide.primarygenre);
+    addContext("Subgenre", (genresForSide.subgenres || []).join(", "));
+    addContext("Descriptor", descriptorsForSide.join(", "));
+    addContext("Average rating", formatSearchRating(ratings.primary), flattenSearchValue(ratings.primary));
+    addContext("Single rating", formatSearchRating(ratings.single), flattenSearchValue(ratings.single));
+    addContext("Track rating", formatSearchRating(ratings.track), flattenSearchValue(ratings.track));
+
+    return contexts;
+  }
+
+  function buildSiteSearchMatchHtml(entry, query) {
+    const contexts = getSongSearchMatchContexts(entry, query);
+    if (!contexts.length) return "";
+    return `<span class="site-search-result-match">${highlightSiteSearchText(contexts.slice(0, 2).join(" - "), query)}</span>`;
+  }
+
+  function normalizeCategoryList(value) {
+    const list = Array.isArray(value) ? value : (value ? [value] : []);
+    return Array.from(new Set(
+      list
+        .map(item => String(item || "").trim())
+        .filter(Boolean)
+    )).sort((a, b) => a.localeCompare(b));
+  }
+
+  function renderSelectedCategoryLineHtml(value) {
+    const categories = normalizeCategoryList(value);
+    if (categories.length === 0) return "";
+    return `<span class="selected-main-category">${categories.map(escapeHtml).join(" / ")}</span>`;
   }
 
   const years = Array.from(new Set(songs.map(d => d.chartYear))).sort((a, b) => a - b);
@@ -184,13 +350,16 @@ d3.json("./songs.json").then(dataset => {
   allGenresList.forEach(g => { genreVisibility[g] = true; }); /* default shown */
 
   let taxonomyVisibility = {};
-  Object.keys(taxonomy).forEach(t => { taxonomyVisibility[t] = true; }); /* default shown */
+  Object.keys(taxonomy)
+    .filter(t => String(t || "").trim().toLowerCase() !== "other")
+    .forEach(t => { taxonomyVisibility[t] = true; }); /* default shown */
 
   // Collect all descriptors from json (both sides)
   const allDescriptorsSet = new Set();
   songs.forEach(s => {
     getAllSongDescriptors(s).forEach(d => allDescriptorsSet.add(d));
   });
+  Object.keys(descriptors).forEach(d => allDescriptorsSet.add(d));
   const allDescriptorsList = Array.from(allDescriptorsSet).sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
 
   // Count descriptors
@@ -483,6 +652,13 @@ d3.json("./songs.json").then(dataset => {
       minTop = Math.max(minTop, scrollY + controlsRect.bottom + tileGap);
     }
 
+    const rowNode = cellNode.closest("tr");
+    const yearLabelNode = rowNode?.querySelector(".year-label");
+    if (yearLabelNode) {
+      const yearRect = yearLabelNode.getBoundingClientRect();
+      minLeft = Math.max(minLeft, scrollX + yearRect.right + tileGap);
+    }
+
     // If available placement area is tighter than tooltip size, clamp to the nearest valid point
     // instead of hiding the tooltip.
     if (maxLeft < minLeft) maxLeft = minLeft;
@@ -620,25 +796,68 @@ d3.json("./songs.json").then(dataset => {
   }
 
   function getTaxonomyContainerAccentStyle(color) {
-    const fill = hexToRgba(color, 0.1);
+    const fill = getTaxonomyAccentGradient(color);
     if (!color) return "";
+    return `border-color: ${color};${fill ? ` background: ${fill};` : ""}`;
+  }
+
+  function getTaxonomyAccentGradient(color, direction = "to bottom") {
+    const fill = hexToRgba(color, 0.1);
+    const fade = hexToRgba(color, 0);
+    return fill && fade ? `linear-gradient(${direction}, ${fill} 0%, ${fade} 100%)` : "";
+  }
+
+  function isOtherTaxonomyKey(taxonomyKey) {
+    return String(taxonomyKey || "").trim().toLowerCase() === "other";
+  }
+
+  function getTaxonomyBadgeStyle(color, taxonomyKey = "") {
+    const safeColor = color || "#b6c5d5";
+    const fill = hexToRgba(safeColor, 0.1) || "transparent";
+    return `background: ${fill}; border-color: ${safeColor}; color: ${safeColor}; font-weight: var(--type-body-weight);`;
+  }
+
+  function getTaxonomyAccentColor(taxonomyKey) {
+    return getTaxonomyInfo(taxonomyKey)?.color || (isOtherTaxonomyKey(taxonomyKey) ? "#b6c5d5" : "");
+  }
+
+  function getTaxonomyInfo(taxonomyKey) {
+    if (!taxonomyKey) return null;
+    if (taxonomy[taxonomyKey]) return taxonomy[taxonomyKey];
+    const foundKey = Object.keys(taxonomy).find(key => key.toLowerCase() === String(taxonomyKey).toLowerCase());
+    return foundKey ? taxonomy[foundKey] : null;
+  }
+
+  function getGenreInfo(genreKey) {
+    if (!genreKey) return null;
+    if (genres[genreKey]) return genres[genreKey];
+    const foundKey = Object.keys(genres).find(key => key.toLowerCase() === String(genreKey).toLowerCase());
+    return foundKey ? genres[foundKey] : null;
+  }
+
+  function getGenreButtonStyle(genreKey) {
+    const genreInfo = getGenreInfo(genreKey);
+    const taxonomyInfo = getTaxonomyInfo(genreInfo?.taxonomy);
+    const color = taxonomyInfo?.color || "#b6c5d5";
+    const fill = hexToRgba(color, 0.1);
     return `border-color: ${color};${fill ? ` background-color: ${fill};` : ""}`;
   }
 
-  function getTaxonomyBadgeStyle(color) {
-    const safeColor = color || "#b6c5d5";
-    const textColor = getContrastingTextColor(safeColor);
-    return `background-color: ${safeColor}; border-color: ${safeColor}; color: ${textColor};`;
+  function renderGenreButtonHtml(genreKey, label = null) {
+    const displayLabel = label || getGenreInfo(genreKey)?.label || genreKey;
+    return `<button type="button" class="clickable-genre" data-genre="${escapeHtml(genreKey)}" style="${getGenreButtonStyle(genreKey)}">${escapeHtml(displayLabel)}</button>`;
   }
 
   // Taxonomy badges (rendered anywhere `.taxonomy-bar` exists)
   d3.selectAll(".taxonomy-bar").each(function() {
     const legend = d3.select(this);
     legend.html("");
-    Object.entries(taxonomy).forEach(([key, info]) => {
+    Object.entries(taxonomy)
+      .filter(([key]) => !isOtherTaxonomyKey(key))
+      .forEach(([key, info]) => {
       legend.append("span")
         .attr("class", "genre-badge clickable-taxonomy")
-        .attr("style", getTaxonomyBadgeStyle(info.color))
+        .attr("style", getTaxonomyBadgeStyle(info.color, key))
         .attr("data-taxonomy", key)
         .text(info.label)
         .on("click", () => showTaxonomyPanel(key))
@@ -905,7 +1124,24 @@ d3.json("./songs.json").then(dataset => {
   }
 
   function getChartSortModeText(mode) {
-    return mode === "chart" ? "Chart" : "Genre";
+    if (mode === "chart") return "Chart";
+    if (mode === "rating") return "Rating";
+    if (mode === "popularity") return "Popularity";
+    return "Genre";
+  }
+
+  function getChartDisplayModeText(mode) {
+    if (mode === "rating") return "Rating";
+    if (mode === "popularity") return "Popularity";
+    return "Genre";
+  }
+
+  function getAboutJumpButtonHtml(sectionKey, label = "Open related about section") {
+    return `
+      <button type="button" class="about-jump-button" data-about-jump="${sectionKey}" aria-label="${label}" title="${label}">
+        <span class="about-jump-icon" aria-hidden="true"></span>
+      </button>
+    `;
   }
 
   function renderChartRankHeader() {
@@ -932,11 +1168,11 @@ d3.json("./songs.json").then(dataset => {
       .style("display", null)
       .style("--chart-data-columns", dataColumnCount)
       .html(`
-      <table class="chart-rank-table ${isRankFiltered ? "rank-filter-active" : ""}" style="--chart-data-columns: ${dataColumnCount};" aria-hidden="true">
+      <table class="chart-rank-table ${isRankFiltered ? "rank-filter-active" : ""}" style="--chart-data-columns: ${dataColumnCount};">
         ${buildChartColgroupHtml(ranks.length + 1)}
         <tbody>
           <tr>
-            <td class="year-label chart-rank-spacer"></td>
+            <td class="year-label chart-rank-spacer">${getAboutJumpButtonHtml("chart-data", "About chart data")}</td>
             ${ranksHtml}
           </tr>
         </tbody>
@@ -966,10 +1202,11 @@ d3.json("./songs.json").then(dataset => {
           buildTable();
         });
     }
+
   }
 
   function renderChartSortDropdownHtml(currentMode) {
-    const allModes = ["genre", "chart"];
+    const allModes = ["genre", "chart", "rating", "popularity"];
     const options = allModes.map(mode => {
       const selected = mode === currentMode ? ' sort-dropdown-option--selected' : '';
       return `<button type="button" class="sort-dropdown-option${selected}" data-chart-sort="${mode}">${getChartSortModeText(mode)}</button>`;
@@ -1011,13 +1248,64 @@ d3.json("./songs.json").then(dataset => {
       const nextMode = d3.select(this).attr("data-chart-sort");
       if (nextMode && nextMode !== sortMode) {
         sortMode = nextMode;
-        if (sortMode === "genre") {
+        if (sortMode !== "chart") {
           selectedRank = [];
           lastClickedRankFilter = null;
         }
         renderChartRankHeader();
-        buildTable();
+        buildTable({ refreshContextPanels: false });
         renderChartSortControl();
+        return;
+      }
+      closeAllSortDropdowns();
+    });
+  }
+
+  function renderChartDisplayModeDropdownHtml(currentMode) {
+    const allModes = ["genre", "rating", "popularity"];
+    const options = allModes.map(mode => {
+      const selected = mode === currentMode ? ' sort-dropdown-option--selected' : '';
+      return `<button type="button" class="sort-dropdown-option${selected}" data-chart-display-mode="${mode}">${getChartDisplayModeText(mode)}</button>`;
+    }).join("");
+
+    return `
+      <div class="sort-dropdown" data-sort-dropdown="chart-mode">
+        <button type="button" id="chart-mode-btn" class="sort-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+          ${getChartDisplayModeText(currentMode)} ${getDropdownIconHtml()}
+        </button>
+        <div class="sort-dropdown-menu">
+          <div class="sort-dropdown-title">Mode</div>
+          ${options}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderChartDisplayModeControl() {
+    const mount = d3.select("#chart-mode-control");
+    if (mount.empty()) return;
+
+    mount.html(renderChartDisplayModeDropdownHtml(chartDisplayMode));
+
+    const root = mount.select('[data-sort-dropdown="chart-mode"]');
+    const trigger = root.select(".sort-dropdown-trigger");
+    trigger.on("click", function(event) {
+      event.stopPropagation();
+      const isOpen = root.classed("is-open");
+      closeAllSortDropdowns();
+      if (!isOpen) {
+        root.classed("is-open", true);
+        trigger.attr("aria-expanded", "true");
+      }
+    });
+
+    root.selectAll(".sort-dropdown-option").on("click", function(event) {
+      event.stopPropagation();
+      const nextMode = d3.select(this).attr("data-chart-display-mode");
+      if (nextMode && nextMode !== chartDisplayMode) {
+        chartDisplayMode = nextMode;
+        buildTable({ refreshContextPanels: false });
+        renderChartDisplayModeControl();
         return;
       }
       closeAllSortDropdowns();
@@ -1061,6 +1349,7 @@ d3.json("./songs.json").then(dataset => {
     { key: "about", selector: "#about-cell" } 
   ]; 
   let activeContextPanelKey = "song"; 
+  let clearActiveAboutJumpHighlight = null;
  
   function isMobileOverlayMode() { 
     return !!(window.matchMedia && window.matchMedia("(max-width: 1100px)").matches); 
@@ -1097,6 +1386,67 @@ d3.json("./songs.json").then(dataset => {
       } 
     }); 
   } 
+
+  function scrollAboutPanelToSection(sectionKey) {
+    const target = document.querySelector(`#about-cell [data-about-section="${sectionKey}"]`);
+    if (!target) return null;
+
+    const bodyNode = document.querySelector("#about-cell .accordion-body");
+    if (bodyNode && bodyNode.contains(target)) {
+      const bodyRect = bodyNode.getBoundingClientRect();
+      const targetRect = target.getBoundingClientRect();
+      const nextTop = bodyNode.scrollTop + targetRect.top - bodyRect.top;
+      bodyNode.scrollTop = Math.max(0, nextTop);
+      return { target, scroller: bodyNode };
+    }
+
+    target.scrollIntoView({ behavior: "auto", block: "start" });
+    return { target, scroller: window };
+  }
+
+  function highlightAboutJumpTarget(target, scroller) {
+    if (!target) return;
+    if (typeof clearActiveAboutJumpHighlight === "function") clearActiveAboutJumpHighlight();
+
+    target.classList.remove("is-about-jump-highlight");
+    void target.offsetHeight;
+    target.classList.add("is-about-jump-highlight");
+
+    const scrollTarget = scroller || window;
+    const clearHighlight = () => {
+      target.classList.remove("is-about-jump-highlight");
+      scrollTarget.removeEventListener?.("scroll", clearHighlight);
+      if (clearActiveAboutJumpHighlight === clearHighlight) clearActiveAboutJumpHighlight = null;
+    };
+
+    clearActiveAboutJumpHighlight = clearHighlight;
+    requestAnimationFrame(() => {
+      scrollTarget.addEventListener?.("scroll", clearHighlight, { once: true, passive: true });
+    });
+  }
+
+  function openAboutSection(sectionKey) {
+    accordionState.about = true;
+    renderAboutPanel();
+    setActiveContextPanel("about", { scrollToTop: false });
+    updateContextColumn();
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        const result = scrollAboutPanelToSection(sectionKey);
+        highlightAboutJumpTarget(result?.target, result?.scroller);
+      });
+    });
+  }
+
+  document.addEventListener("click", (event) => {
+    const button = event.target?.closest?.(".about-jump-button");
+    if (!button) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    openAboutSection(button.getAttribute("data-about-jump"));
+  });
  
   function initContextSideNav() { 
     const nav = d3.select(".context-nav"); 
@@ -1312,6 +1662,7 @@ function updateContextColumn() {
         </div>
       </div>
     `);
+    decorateExternalLinks(cell.node());
 
     function setPanelOpenState(panel, panelKey, nowOpen, immediate = false) {
       accordionState[panelKey] = nowOpen;
@@ -1451,6 +1802,10 @@ function updateContextColumn() {
       activeFilterRows.push(buildFilterRow("ratings", `Ratings: ${formatRatingFilter(ratingMinFilter)}-${formatRatingFilter(ratingMaxFilter)} stars`));
     }
 
+    if (popularityMinFilter > 0 || popularityMaxFilter < 100) {
+      activeFilterRows.push(buildFilterRow("ratings", `Popularity: ${Math.round(popularityMinFilter)}%-${Math.round(popularityMaxFilter)}%`));
+    }
+
     if (showAllExcludingSelectedGenres && getSelectedGenreKeys().length > 0) {
       activeFilterRows.push(buildFilterRow("genres", "Genres: excluding selected"));
     }
@@ -1515,7 +1870,10 @@ function toggleAllGlobal() {
     clearChartNumberFilters();
     ratingMinFilter = 0.5;
     ratingMaxFilter = 5;
+    popularityMinFilter = 0;
+    popularityMaxFilter = 100;
     lastClickedHistogramBin = null;
+    lastClickedPopularityHistogramBin = null;
     mustContainAllSelectedGenres = false;
     mustContainAllSelectedDescriptors = false;
     showAllExcludingSelectedGenres = false;
@@ -1909,22 +2267,25 @@ function toggleAllGlobal() {
   }
 
   buildTable();
+  renderChartDisplayModeControl();
   renderChartSortControl();
   renderChartRankHeader();
 
-  function ensureChartSortControlHostLocation() {
-    const host = document.getElementById("chart-sort-control-host");
-    if (!host) return;
-
+  function ensureChartControlHostLocations() {
     const desktopSlot = document.querySelector(".chart-controls-right");
+    if (!desktopSlot) return;
 
-    if (desktopSlot && host.parentElement !== desktopSlot) desktopSlot.appendChild(host);
+    ["chart-mode-control-host", "chart-sort-control-host"].forEach((hostId) => {
+      const host = document.getElementById(hostId);
+      if (host && host.parentElement !== desktopSlot) desktopSlot.appendChild(host);
+    });
   }
 
-  ensureChartSortControlHostLocation(); 
-  window.addEventListener("resize", ensureChartSortControlHostLocation); 
+  ensureChartControlHostLocations(); 
+  window.addEventListener("resize", ensureChartControlHostLocations); 
  
   initContextSideNav(); 
+  initSiteSearch();
   updateContextColumn(); 
  
   // populate static context cells (all available, collapsed by default) 
@@ -1976,7 +2337,7 @@ function toggleAllGlobal() {
     ensureYearLabelResizeListener.bound = true;
   }
 
-  function buildTable() {
+  function buildTable({ refreshContextPanels = true } = {}) {
     syncChartScrollportWidth();
     const chartScroller = getChartScrollContainer();
     const priorChartScrollTop = chartScroller?.scrollTop || 0;
@@ -2017,6 +2378,51 @@ function toggleAllGlobal() {
         });
     }
 
+    function getSongPopularityScoreForSong(song, allowedSides = ["A", "B"]) {
+      const scores = (Array.isArray(allowedSides) ? allowedSides : ["A", "B"])
+        .map((side) => getSongPopularityForSide(song, side))
+        .filter((score) => score !== null && Number.isFinite(Number(score)));
+      return scores.length ? Math.max(...scores.map(Number)) : null;
+    }
+
+    function getSongChartSortScore(song, mode, visibleSides) {
+      const fallbackSides = song?.tracks?.[1]?.youtubeId ? ["A", "B"] : ["A"];
+      const allowedSides = Array.isArray(visibleSides) && visibleSides.length ? visibleSides : fallbackSides;
+      if (mode === "rating") return getSongRatingScoreForSong(song, allowedSides);
+      if (mode === "popularity") return getSongPopularityScoreForSong(song, allowedSides);
+      return null;
+    }
+
+    function compareSongsForCurrentSort(a, b) {
+      if (sortMode === "rating" || sortMode === "popularity") {
+        const visibleSidesA = getVisibleSidesForSong(a);
+        const visibleSidesB = getVisibleSidesForSong(b);
+        const scoreA = getSongChartSortScore(a, sortMode, visibleSidesA);
+        const scoreB = getSongChartSortScore(b, sortMode, visibleSidesB);
+        const aHasScore = scoreA !== null && Number.isFinite(Number(scoreA));
+        const bHasScore = scoreB !== null && Number.isFinite(Number(scoreB));
+
+        if (aHasScore && bHasScore && Number(scoreA) !== Number(scoreB)) return Number(scoreB) - Number(scoreA);
+        if (aHasScore !== bHasScore) return aHasScore ? -1 : 1;
+
+        if (sortMode === "rating") {
+          const votesA = getSongRatingVotesForSong(a, visibleSidesA.length ? visibleSidesA : undefined);
+          const votesB = getSongRatingVotesForSong(b, visibleSidesB.length ? visibleSidesB : undefined);
+          if (votesA !== votesB) return votesB - votesA;
+        }
+
+        const rankA = Number(a?.rank) || 9999;
+        const rankB = Number(b?.rank) || 9999;
+        return rankA - rankB;
+      }
+
+      const ai = taxonomyOrder.indexOf(getSongTaxonomyForVisibleSides(a));
+      const bi = taxonomyOrder.indexOf(getSongTaxonomyForVisibleSides(b));
+      const A = ai === -1 ? taxonomyOrder.length : ai;
+      const B = bi === -1 ? taxonomyOrder.length : bi;
+      return A - B;
+    }
+
     if (sortMode === "chart") {
       applyChartTableColgroup(ranks.length + 1);
       // each row corresponds to a year; columns are ranks 1–10
@@ -2033,23 +2439,15 @@ function toggleAllGlobal() {
         });
       });
     } else {
-      // taxonomy mode with visible songs pinned to right
+      // non-chart modes keep visible songs first, then sort within each group.
       const songsByYear = {};
       years.forEach(year => {
         const yearSongs = songs.filter(d => d.chartYear === year);
         const visible = yearSongs.filter(isSongVisible);
         const hidden = yearSongs.filter(s => !isSongVisible(s));
 
-        const sorter = (a, b) => {
-          const ai = taxonomyOrder.indexOf(getSongTaxonomyForVisibleSides(a));
-          const bi = taxonomyOrder.indexOf(getSongTaxonomyForVisibleSides(b));
-          const A = ai === -1 ? taxonomyOrder.length : ai;
-          const B = bi === -1 ? taxonomyOrder.length : bi;
-          return A - B;
-        };
-
-        visible.sort(sorter);
-        hidden.sort(sorter);
+        visible.sort(compareSongsForCurrentSort);
+        hidden.sort(compareSongsForCurrentSort);
         songsByYear[year] = [...visible, ...hidden];
       });
       const maxCols = d3.max(Object.values(songsByYear), arr => arr.length) || 0;
@@ -2070,7 +2468,9 @@ function toggleAllGlobal() {
     // update helpers after rebuilding
     recomputeVisibleSongCountsCache();
     updateStatusBar();
-    refreshRenderedContextPanels({ preserveScroll: true });
+    if (refreshContextPanels) {
+      refreshRenderedContextPanels({ preserveScroll: true });
+    }
     updateContextColumn();
     syncYearLabelText();
 
@@ -2089,7 +2489,7 @@ function toggleAllGlobal() {
   }
 
 // Genre Filtering
-function isSongVisible(song) {
+function isSongVisible(song, options = {}) {
   const songGenres = getAllSongGenres(song);
   const songDescriptors = getAllSongDescriptors(song);
   const songCountries = song.countryCode || [];
@@ -2151,7 +2551,7 @@ function isSongVisible(song) {
   // Side visibility must satisfy the intersection of side-aware filters (genre/descriptor/rating).
   // This avoids showing a song when (e.g.) one side matches the genre filter but the *other* side
   // is the only one that matches the rating range.
-  const visibleSides = getVisibleSidesForSong(song);
+  const visibleSides = getVisibleSidesForSong(song, options);
   const sideOk = Array.isArray(visibleSides) && visibleSides.length > 0;
 
   return genreOk && descriptorOk && countryOk && artistOk && sideOk;
@@ -2175,6 +2575,90 @@ function isSongVisible(song) {
     );
   }
 
+  function getChartHeatmapRatio(value, inputMin, inputMax) {
+    const score = Number(value);
+    if (!Number.isFinite(score)) return 0;
+    const normalized = inputMax === inputMin ? 0 : (score - inputMin) / (inputMax - inputMin);
+    return Math.min(Math.max(normalized, 0), 1);
+  }
+
+  function getCssRgbTriplet(variableName, fallback) {
+    const rawValue = getComputedStyle(document.documentElement).getPropertyValue(variableName).trim();
+    const parts = rawValue.split(",").map(part => Number(part.trim()));
+    if (parts.length === 3 && parts.every(part => Number.isFinite(part))) return parts;
+    return fallback;
+  }
+
+  function interpolateRgbColor(startColor, endColor, ratio) {
+    return startColor.map((startValue, index) => {
+      const endValue = endColor[index];
+      return Math.round(startValue + (endValue - startValue) * ratio);
+    });
+  }
+
+  function getScoreHeatmapBackground(ratio) {
+    const clampedRatio = Math.min(Math.max(Number(ratio) || 0, 0), 1);
+    const stops = [
+      { position: 0, color: getCssRgbTriplet("--tax-soulrnb-rgb", [136, 46, 134]) },
+      { position: 0.2, color: getCssRgbTriplet("--tax-rock-rgb", [221, 59, 64]) },
+      { position: 0.4, color: getCssRgbTriplet("--tax-countryfolk-rgb", [244, 123, 59]) },
+      { position: 0.6, color: getCssRgbTriplet("--tax-jazztraditionalpop-rgb", [230, 187, 33]) },
+      { position: 0.8, color: getCssRgbTriplet("--tax-hiphop-rgb", [118, 172, 66]) },
+      { position: 1, color: getCssRgbTriplet("--tax-dance-rgb", [55, 112, 184]) }
+    ];
+
+    const upperStop = stops.find(stop => clampedRatio <= stop.position) || stops[stops.length - 1];
+    const upperIndex = stops.indexOf(upperStop);
+    const lowerStop = stops[Math.max(0, upperIndex - 1)];
+    const stopRange = upperStop.position - lowerStop.position;
+    const localRatio = stopRange === 0 ? 0 : (clampedRatio - lowerStop.position) / stopRange;
+    const [red, green, blue] = interpolateRgbColor(lowerStop.color, upperStop.color, localRatio);
+
+    return `rgb(${red}, ${green}, ${blue})`;
+  }
+
+  function getChartCellBackgroundForSong(song, visibleSides = getVisibleSidesForSong(song)) {
+    const effectiveSide = visibleSides.length === 1
+      ? visibleSides[0]
+      : "A";
+
+    if (chartDisplayMode === "rating") {
+      const ratingScore = getSongRatingScoreForSide(song, effectiveSide);
+      const ratio = getChartHeatmapRatio(ratingScore, 0.5, 5);
+      return getScoreHeatmapBackground(ratio);
+    }
+
+    if (chartDisplayMode === "popularity") {
+      const popularityScore = getSongPopularityForSide(song, effectiveSide);
+      const ratio = getChartHeatmapRatio(popularityScore, 0, 100);
+      return getScoreHeatmapBackground(ratio);
+    }
+
+    const visibleTaxonomyKey = getSongTaxonomyForVisibleSides(song, visibleSides);
+    return taxonomy[visibleTaxonomyKey]?.color || "#2c292b";
+  }
+
+  function getCellVisibleSides(cell) {
+    const rawValue = cell?.getAttribute?.("data-visible-sides") || "";
+    const sides = rawValue.match(/[AB]/g) || [];
+    return Array.from(new Set(sides));
+  }
+
+  function syncChartCellBackground(cell, song, visibleSides = getVisibleSidesForSong(song)) {
+    if (!cell || !song || !Array.isArray(visibleSides) || !visibleSides.length) {
+      d3.select(cell).style("background-color", "");
+      return;
+    }
+
+    const isSelectedSong = song === selectedSongRef;
+    const selectedSide = String(selectedSongSide || "A").toUpperCase() === "B" ? "B" : "A";
+    const colorSides = isSelectedSong && visibleSides.includes(selectedSide)
+      ? [selectedSide]
+      : visibleSides;
+
+    d3.select(cell).style("background-color", getChartCellBackgroundForSong(song, colorSides));
+  }
+
   // Single table cell for each song
   function appendCell(row, song, forceEmpty = false) {
     const cell = row.append("td").attr("class", "chart-cell").classed("empty", !song);
@@ -2188,8 +2672,7 @@ function isSongVisible(song) {
       // Print/title helpers: store which side(s) are currently "visible" under the genre filter.
       // This lets print/export or any CSS that surfaces titles show A, B, or A/B correctly.
       const visibleSides = getVisibleSidesForSong(song);
-      const visibleTaxonomyKey = getSongTaxonomyForVisibleSides(song, visibleSides);
-      cell.style("background-color", taxonomy[visibleTaxonomyKey]?.color || "#2c292b");
+      syncChartCellBackground(cell.node(), song, visibleSides);
       const titleA = song?.tracks?.[0]?.title || "";
       const titleB = song?.tracks?.[1]?.title || "";
       const combinedTitle = titleB ? `${titleA} / ${titleB}` : titleA;
@@ -2198,6 +2681,8 @@ function isSongVisible(song) {
       const printTitle = visibleSides.length === 2 ? combinedTitle : getSongTitleForSides(song, visibleSides);
 
       cell
+        .attr("data-song-year", song.chartYear)
+        .attr("data-song-rank", song.rank)
         .attr("data-visible-sides", visibleSides.join(""))
         .attr("data-title-a", titleA)
         .attr("data-title-b", titleB)
@@ -2253,7 +2738,12 @@ function isSongVisible(song) {
   }
 
   function syncSelectedSongCellSelection() {
-    d3.selectAll(".chart-cell").classed("selected", false);
+    if (selectedSongCellNode) {
+      const priorSong = d3.select(selectedSongCellNode).datum();
+      d3.select(selectedSongCellNode).classed("selected", false);
+      if (priorSong) syncChartCellBackground(selectedSongCellNode, priorSong, getCellVisibleSides(selectedSongCellNode));
+      selectedSongCellNode = null;
+    }
 
     if (!selectedSongRef) {
       selectedSongIndex = -1;
@@ -2261,17 +2751,23 @@ function isSongVisible(song) {
     }
 
     selectedSongIndex = currentSongList.indexOf(selectedSongRef);
+    const selector = `.chart-cell[data-song-year="${selectedSongRef.chartYear}"][data-song-rank="${selectedSongRef.rank}"]`;
+    selectedSongCellNode = document.querySelector(selector);
 
-    let selectedCellNode = null;
-    d3.selectAll(".chart-cell").each(function() {
-      const cellSong = d3.select(this).datum();
-      if (cellSong === selectedSongRef) {
-        d3.select(this).classed("selected", true);
-        selectedCellNode = this;
-      }
-    });
+    if (!selectedSongCellNode) {
+      d3.selectAll(".chart-cell").each(function() {
+        if (selectedSongCellNode) return;
+        const cellSong = d3.select(this).datum();
+        if (cellSong === selectedSongRef) selectedSongCellNode = this;
+      });
+    }
 
-    return selectedCellNode;
+    if (selectedSongCellNode) {
+      d3.select(selectedSongCellNode).classed("selected", true);
+      syncChartCellBackground(selectedSongCellNode, selectedSongRef, getCellVisibleSides(selectedSongCellNode));
+    }
+
+    return selectedSongCellNode;
   }
 
   function rerenderCurrentPanel(resetScroll = false) {
@@ -2541,7 +3037,10 @@ function getFlagIconClass(countryCode) {
     SWEDEN: "SE",
     "TRINIDAD AND TOBAGO": "TT",
     CROATIA: "HR",
-    NORWAY: "NO"
+    NORWAY: "NO",
+    RUSSIA: "RU",
+    INDIA: "IN",
+    "VIRGIN ISLANDS": "VI"
   };
 
   const isoCode = countryAlias[normalized] || normalized;
@@ -2560,7 +3059,9 @@ function getFlagIconClass(countryCode) {
 function renderCategoriesPanel() {
   const orderedKeys = [
     ...taxonomyOrder.filter(k => taxonomy[k]),
-    ...Object.keys(taxonomy).filter(k => !taxonomyOrder.includes(k)).sort((a, b) => a.localeCompare(b))
+    ...Object.keys(taxonomy)
+      .filter(k => !taxonomyOrder.includes(k) && !isOtherTaxonomyKey(k))
+      .sort((a, b) => a.localeCompare(b))
   ].reverse();
 
   const allChecked = Object.values(taxonomyVisibility).every(v => v);
@@ -2582,7 +3083,7 @@ function renderCategoriesPanel() {
         return `
           <li>
             <input type="checkbox" class="taxonomy-toggle" data-taxonomy="${tKey}" ${taxonomyVisibility[tKey] !== false ? "checked" : ""}>
-            <span class="genre-badge clickable-taxonomy" data-taxonomy="${tKey}" style="${getTaxonomyBadgeStyle(info.color || "")}">${label}</span>
+            <span class="genre-badge clickable-taxonomy" data-taxonomy="${tKey}" style="${getTaxonomyBadgeStyle(info.color || "", tKey)}">${label}</span>
             <span class="genre-count">${formatVisibleTotalCount(visibleCount, totalCount)}</span>
           </li>
         `;
@@ -2813,6 +3314,19 @@ function renderRatingsPanel() {
   ratingMaxFilter = clampToRange(ratingMaxFilter);
   if (ratingMinFilter > ratingMaxFilter) ratingMinFilter = ratingMaxFilter;
 
+  const minPopularity = 0;
+  const maxPopularity = 100;
+  const popularityStep = 5;
+  const clampPopularityToRange = (value) => {
+    const v = Number(value);
+    if (!Number.isFinite(v)) return minPopularity;
+    return Math.min(maxPopularity, Math.max(minPopularity, v));
+  };
+
+  popularityMinFilter = clampPopularityToRange(popularityMinFilter);
+  popularityMaxFilter = clampPopularityToRange(popularityMaxFilter);
+  if (popularityMinFilter > popularityMaxFilter) popularityMinFilter = popularityMaxFilter;
+
   const formatLabel = (value) => {
     const v = Number(value);
     if (!Number.isFinite(v)) return "";
@@ -2841,8 +3355,14 @@ function renderRatingsPanel() {
     count: 0
   }));
 
-  songs.forEach((song) => {
-    const sides = song?.tracks?.[1]?.youtubeId ? ["A", "B"] : ["A"];
+  const histogramSongs = histogramByVisible
+    ? currentSongList.filter(song => isSongVisible(song, { ignoreRatingFilter: true }))
+    : songs;
+
+  histogramSongs.forEach((song) => {
+    const sides = histogramByVisible
+      ? getVisibleSidesForSong(song, { ignoreRatingFilter: true })
+      : (song?.tracks?.[1]?.youtubeId ? ["A", "B"] : ["A"]);
     sides.forEach((side) => {
       const score = getSongRatingScoreForSide(song, side);
       if (score === null || !Number.isFinite(Number(score))) return;
@@ -2859,14 +3379,74 @@ function renderRatingsPanel() {
   const maxBinCount = Math.max(1, ...ratingBins.map(bin => bin.count));
   const histogramHtml = ratingBins.map((bin) => {
     const heightPct = bin.count > 0 ? Math.max(5, (bin.count / maxBinCount) * 100) : 0;
+    const midpoint = (bin.lower + bin.upper) / 2;
+    const heatmapColor = getScoreHeatmapBackground(getChartHeatmapRatio(midpoint, minRating, maxRating));
     const songLabel = bin.count === 1 ? "song" : "songs";
     const label = `${formatLabel(bin.lower)}-${formatLabel(bin.upper)}: ${bin.count} ${songLabel}`;
-    return `<span class="rating-histogram-column" role="button" tabindex="0" data-rating-lower="${bin.lower}" data-rating-upper="${bin.upper}" data-rating-count="${bin.count}" aria-label="${label}"><span class="rating-histogram-bar" style="height:${heightPct}%;"></span></span>`;
+    return `<span class="rating-histogram-column" role="button" tabindex="0" data-rating-lower="${bin.lower}" data-rating-upper="${bin.upper}" data-rating-count="${bin.count}" aria-label="${label}"><span class="rating-histogram-bar" style="height:${heightPct}%; background:${heatmapColor};"></span></span>`;
+  }).join("");
+
+  const popularityTicks = [];
+  for (let v = minPopularity; v <= maxPopularity; v += popularityStep) {
+    popularityTicks.push(v);
+  }
+
+  const popularityLabelTicks = [];
+  for (let v = minPopularity; v <= maxPopularity; v += 10) {
+    popularityLabelTicks.push(v);
+  }
+
+  const popularityLabelsHtml = popularityLabelTicks.map((v) => {
+    const pct = ((v - minPopularity) / (maxPopularity - minPopularity)) * 100;
+    return `<span class="rating-range-label" style="left:${pct}%">${v}</span>`;
+  }).join("");
+
+  const popularityBins = popularityTicks.slice(0, -1).map((lower, index) => ({
+    lower,
+    upper: popularityTicks[index + 1],
+    count: 0
+  }));
+
+  const popularityHistogramSongs = popularityHistogramByVisible
+    ? currentSongList.filter(song => isSongVisible(song, { ignorePopularityFilter: true }))
+    : songs;
+
+  popularityHistogramSongs.forEach((song) => {
+    const sides = popularityHistogramByVisible
+      ? getVisibleSidesForSong(song, { ignorePopularityFilter: true })
+      : (song?.tracks?.[1]?.youtubeId ? ["A", "B"] : ["A"]);
+    sides.forEach((side) => {
+      const score = getSongPopularityForSide(song, side);
+      if (score === null || !Number.isFinite(Number(score))) return;
+      const binIndex = Math.min(
+        popularityBins.length - 1,
+        Math.max(0, Math.floor((Number(score) - minPopularity) / popularityStep))
+      );
+      const bin = popularityBins[binIndex];
+      if (!bin || Number(score) < bin.lower || Number(score) > bin.upper) return;
+      bin.count += 1;
+    });
+  });
+
+  const maxPopularityBinCount = Math.max(1, ...popularityBins.map(bin => bin.count));
+  const popularityHistogramHtml = popularityBins.map((bin) => {
+    const heightPct = bin.count > 0 ? Math.max(5, (bin.count / maxPopularityBinCount) * 100) : 0;
+    const midpoint = (bin.lower + bin.upper) / 2;
+    const heatmapColor = getScoreHeatmapBackground(getChartHeatmapRatio(midpoint, minPopularity, maxPopularity));
+    const songLabel = bin.count === 1 ? "track" : "tracks";
+    const label = `${bin.lower}-${bin.upper}%: ${bin.count} ${songLabel}`;
+    return `<span class="rating-histogram-column popularity-histogram-column" role="button" tabindex="0" data-popularity-lower="${bin.lower}" data-popularity-upper="${bin.upper}" data-popularity-count="${bin.count}" aria-label="${label}"><span class="rating-histogram-bar" style="height:${heightPct}%; background:${heatmapColor};"></span></span>`;
   }).join("");
 
   const ratingsBodyHtml = `
     <p class="panel-description">Filter the chart by RYM rating (weighted average of available single and track ratings on Rate Your Music).</p>
-    <div class="rating-range">
+    <div class="panel-controls-row panel-controls-row--checkbox">
+      <label class="must-contain-all-toggle">
+        <input type="checkbox" id="ratings-histogram-visible" ${histogramByVisible ? "checked" : ""}>
+        <span>Show by visible</span>
+      </label>
+    </div>
+    <div class="rating-range rating-range--rating">
       <div class="rating-range-header">
         <span class="rating-range-value" id="rating-range-value"></span>
         <button type="button" id="rating-reset">Reset</button>
@@ -2880,14 +3460,32 @@ function renderRatingsPanel() {
         <div class="rating-range-labels">${labelsHtml}</div>
       </div>
     </div>
+    <p class="panel-description">Filter the chart by static Spotify popularity score stored on each track (as of 2026).</p>
+    <div class="panel-controls-row panel-controls-row--checkbox">
+      <label class="must-contain-all-toggle">
+        <input type="checkbox" id="popularity-histogram-visible" ${popularityHistogramByVisible ? "checked" : ""}>
+        <span>Show by visible</span>
+      </label>
+    </div>
+    <div class="rating-range rating-range--popularity">
+      <div class="rating-range-header">
+        <span class="rating-range-value" id="popularity-range-value"></span>
+        <button type="button" id="popularity-reset">Reset</button>
+      </div>
+      <div class="rating-histogram popularity-histogram" style="--rating-histogram-bars:${popularityBins.length};" aria-label="Popularity distribution">${popularityHistogramHtml}</div>
+      <div class="rating-range-slider" id="popularity-range-slider">
+        <div class="rating-range-track"></div>
+        <div class="rating-range-highlight" id="popularity-range-highlight"></div>
+        <input type="range" id="popularity-range-min" min="${minPopularity}" max="${maxPopularity}" step="any" value="${popularityMinFilter}">
+        <input type="range" id="popularity-range-max" min="${minPopularity}" max="${maxPopularity}" step="any" value="${popularityMaxFilter}">
+        <div class="rating-range-labels">${popularityLabelsHtml}</div>
+      </div>
+    </div>
   `;
-
-  const rangeText = `${formatLabel(ratingMinFilter)}\u2013${formatLabel(ratingMaxFilter)}`;
 
   renderAccordionCell("#ratings-cell", {
     key: "ratings",
     title: "Ratings",
-    headerMetaHtml: `<span class="genre-count">${rangeText}</span>`,
     bodyHtml: ratingsBodyHtml
   });
 
@@ -2898,7 +3496,12 @@ function renderRatingsPanel() {
   const valueEl = d3.select("#rating-range-value");
   const highlightEl = d3.select("#rating-range-highlight");
   const sliderEl = d3.select("#rating-range-slider");
-  const histogramBars = d3.selectAll(".rating-histogram-column");
+  const histogramBars = d3.selectAll(".rating-histogram-column:not(.popularity-histogram-column)");
+  const popularityMinInput = d3.select("#popularity-range-min");
+  const popularityMaxInput = d3.select("#popularity-range-max");
+  const popularityValueEl = d3.select("#popularity-range-value");
+  const popularityHighlightEl = d3.select("#popularity-range-highlight");
+  const popularityHistogramBars = d3.selectAll(".popularity-histogram-column");
 
   const syncUi = () => {
     const minVal = clampToRange(minInput.property("value"));
@@ -2937,6 +3540,41 @@ function renderRatingsPanel() {
     }
   };
 
+  const syncPopularityUi = () => {
+    const minVal = clampPopularityToRange(popularityMinInput.property("value"));
+    const maxVal = clampPopularityToRange(popularityMaxInput.property("value"));
+    const leftPct = ((minVal - minPopularity) / (maxPopularity - minPopularity)) * 100;
+    const rightPct = 100 - ((maxVal - minPopularity) / (maxPopularity - minPopularity)) * 100;
+
+    popularityValueEl.html(`
+      <span>${Math.round(minVal)}%</span>
+      <span class="rating-range-arrow" aria-hidden="true"></span>
+      <span>${Math.round(maxVal)}%</span>
+    `);
+    popularityHighlightEl.style("left", `${leftPct}%`).style("right", `${rightPct}%`);
+    popularityHistogramBars.classed("is-outside-range", function() {
+      const lower = Number(d3.select(this).attr("data-popularity-lower"));
+      const upper = Number(d3.select(this).attr("data-popularity-upper"));
+      return Number.isFinite(lower) && Number.isFinite(upper) && (upper <= minVal || lower >= maxVal);
+    }).classed("is-selected-range", function() {
+      const lower = Number(d3.select(this).attr("data-popularity-lower"));
+      const upper = Number(d3.select(this).attr("data-popularity-upper"));
+      return Number.isFinite(lower) && Number.isFinite(upper) && lower >= minVal && upper <= maxVal;
+    });
+
+    const minNode = popularityMinInput.node();
+    const maxNode = popularityMaxInput.node();
+    if (minNode && maxNode) {
+      if (minVal >= maxVal) {
+        minNode.style.zIndex = "3";
+        maxNode.style.zIndex = "2";
+      } else {
+        minNode.style.zIndex = "2";
+        maxNode.style.zIndex = "3";
+      }
+    }
+  };
+
   const applyRatingFilter = () => {
     renderChartRankHeader();
     buildTable();
@@ -2963,6 +3601,20 @@ function renderRatingsPanel() {
 
   minInput.on("input", onMinInput);
   maxInput.on("input", onMaxInput);
+  popularityMinInput.on("input", () => {
+    const nextMin = clampPopularityToRange(popularityMinInput.property("value"));
+    const currentMax = clampPopularityToRange(popularityMaxInput.property("value"));
+    popularityMinFilter = Math.min(nextMin, currentMax);
+    if (nextMin > currentMax) popularityMinInput.property("value", popularityMinFilter);
+    syncPopularityUi();
+  });
+  popularityMaxInput.on("input", () => {
+    const currentMin = clampPopularityToRange(popularityMinInput.property("value"));
+    const nextMax = clampPopularityToRange(popularityMaxInput.property("value"));
+    popularityMaxFilter = Math.max(nextMax, currentMin);
+    if (nextMax < currentMin) popularityMaxInput.property("value", popularityMaxFilter);
+    syncPopularityUi();
+  });
   // Apply immediately on release (no snapping).
   const applyOnRelease = () => {
     ratingMinFilter = clampToRange(minInput.property("value"));
@@ -2977,6 +3629,20 @@ function renderRatingsPanel() {
 
   minInput.on("change", applyOnRelease);
   maxInput.on("change", applyOnRelease);
+
+  const applyPopularityOnRelease = () => {
+    popularityMinFilter = clampPopularityToRange(popularityMinInput.property("value"));
+    popularityMaxFilter = clampPopularityToRange(popularityMaxInput.property("value"));
+    if (popularityMinFilter > popularityMaxFilter) popularityMinFilter = popularityMaxFilter;
+    lastClickedPopularityHistogramBin = null;
+    popularityMinInput.property("value", popularityMinFilter);
+    popularityMaxInput.property("value", popularityMaxFilter);
+    syncPopularityUi();
+    applyRatingFilter();
+  };
+
+  popularityMinInput.on("change", applyPopularityOnRelease);
+  popularityMaxInput.on("change", applyPopularityOnRelease);
 
   const applyHistogramRange = (barNode) => {
     const bar = d3.select(barNode);
@@ -3051,6 +3717,79 @@ function renderRatingsPanel() {
       applyHistogramRange(this);
     });
 
+  const applyPopularityHistogramRange = (barNode) => {
+    const bar = d3.select(barNode);
+    const lower = clampPopularityToRange(bar.attr("data-popularity-lower"));
+    const upper = clampPopularityToRange(bar.attr("data-popularity-upper"));
+    if (!Number.isFinite(lower) || !Number.isFinite(upper)) return;
+
+    const clickedBin = `${lower}-${upper}`;
+    const selectedSameBin = Math.abs(popularityMinFilter - lower) < 1e-9 && Math.abs(popularityMaxFilter - upper) < 1e-9;
+    const clickedInsideRange = lower >= popularityMinFilter - 1e-9 && upper <= popularityMaxFilter + 1e-9;
+    const fullRangeSelected = Math.abs(popularityMinFilter - minPopularity) < 1e-9 && Math.abs(popularityMaxFilter - maxPopularity) < 1e-9;
+
+    if (selectedSameBin) {
+      popularityMinFilter = minPopularity;
+      popularityMaxFilter = maxPopularity;
+      lastClickedPopularityHistogramBin = null;
+    } else if (fullRangeSelected || clickedInsideRange) {
+      popularityMinFilter = lower;
+      popularityMaxFilter = upper;
+      lastClickedPopularityHistogramBin = clickedBin;
+    } else {
+      popularityMinFilter = Math.min(popularityMinFilter, lower);
+      popularityMaxFilter = Math.max(popularityMaxFilter, upper);
+      lastClickedPopularityHistogramBin = clickedBin;
+    }
+
+    popularityMinInput.property("value", popularityMinFilter);
+    popularityMaxInput.property("value", popularityMaxFilter);
+    syncPopularityUi();
+    activeTooltipCell = null;
+    activeTooltipMode = "chart";
+    tooltip.classed("visible", false);
+    applyRatingFilter();
+  };
+
+  popularityHistogramBars
+    .on("mouseenter", function() {
+      if (isMobileTooltipDisabled()) return;
+      const bar = d3.select(this);
+      const lower = Number(bar.attr("data-popularity-lower"));
+      const upper = Number(bar.attr("data-popularity-upper"));
+      const count = Number(bar.attr("data-popularity-count")) || 0;
+      const trackLabel = count === 1 ? "track" : "tracks";
+
+      activeTooltipCell = this;
+      activeTooltipMode = "histogram";
+      tooltip
+        .style("max-width", "min(260px, calc(100vw - 20px))")
+        .classed("visible", true)
+        .html(`
+          <h2>${Math.round(lower)}%-${Math.round(upper)}%</h2>
+          <p>${count} ${trackLabel}</p>
+        `);
+      fitTooltipTextToWidth();
+      positionTooltipForElement(this);
+    })
+    .on("mousemove", function() {
+      if (activeTooltipCell === this) positionTooltipForElement(this);
+    })
+    .on("mouseleave", function() {
+      if (activeTooltipCell === this) activeTooltipCell = null;
+      activeTooltipMode = "chart";
+      tooltip.classed("visible", false);
+    })
+    .on("click", function(event) {
+      event.preventDefault();
+      applyPopularityHistogramRange(this);
+    })
+    .on("keydown", function(event) {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      applyPopularityHistogramRange(this);
+    });
+
   d3.select("#rating-reset").on("click", () => {
     ratingMinFilter = minRating;
     ratingMaxFilter = maxRating;
@@ -3061,7 +3800,28 @@ function renderRatingsPanel() {
     applyRatingFilter();
   });
 
+  d3.select("#popularity-reset").on("click", () => {
+    popularityMinFilter = minPopularity;
+    popularityMaxFilter = maxPopularity;
+    lastClickedPopularityHistogramBin = null;
+    popularityMinInput.property("value", popularityMinFilter);
+    popularityMaxInput.property("value", popularityMaxFilter);
+    syncPopularityUi();
+    applyRatingFilter();
+  });
+
+  d3.select("#ratings-histogram-visible").on("change", function() {
+    histogramByVisible = !!this.checked;
+    renderRatingsPanel();
+  });
+
+  d3.select("#popularity-histogram-visible").on("change", function() {
+    popularityHistogramByVisible = !!this.checked;
+    renderRatingsPanel();
+  });
+
   syncUi();
+  syncPopularityUi();
 }
 
 
@@ -3069,20 +3829,24 @@ function renderRatingsPanel() {
 
 function renderAboutPanel() {
   const taxonomyBadgesHTML = Object.entries(taxonomy)
+    .filter(([key]) => !isOtherTaxonomyKey(key))
     .map(([key, info]) => `
-      <div class="taxonomy-item" style="margin-top: 8px;">
+      <div class="taxonomy-item">
         <span class="genre-badge clickable-taxonomy"
               data-taxonomy="${key}"
-              style="${getTaxonomyBadgeStyle(info.color)}">
+              style="${getTaxonomyBadgeStyle(info.color, key)}">
           ${info.label}
         </span>
       </div>
     `).join("");
 
-  const aboutBodyHtml = `
-      <br>
-      <p>Genres of Australia is an interactive data visualisation of the top 10 singles on Australian charts for each year from 1954 to 2025.</p>
-      <br>
+  const aboutBodyHtml = ""; /*
+    <div class="about-card-grid">
+      <section class="about-card" data-about-section="about">
+        <h2 class="about-card-title">About</h2>
+        <p>Genres of Australia is an interactive data visualisation of the top 10 singles on Australian charts for each year from 1954 to 2025.</p>
+        <p>It highlights the trends, popularity, and diversity of genres that have shaped Australia's favourite songs across more than 70 years.</p>
+      </section>
       <p>The aim is to highlight the trends, popularity, and the diversity of genres that have shaped Australians’ favourite songs over the last 70 years.</p>
       <br>
       <br>
@@ -3132,10 +3896,86 @@ function renderAboutPanel() {
       <p>Designed and built by Levi Gartner. </p>
   `;
 
+  */
+
+  const aboutPanelBodyHtml = `
+    <div class="about-card-grid">
+      <section class="about-card" data-about-section="about">
+        <h2 class="about-card-title">About</h2>
+        <p>Genres of Australia is an interactive data visualisation of the top 10 singles on Australian charts for each year from 1954 to 2025.</p>
+        <p>It highlights the trends, popularity, and diversity of genres that have shaped Australia's favourite songs across more than 70 years.</p>
+      </section>
+
+      <section class="about-card" data-about-section="how-to-use">
+        <h2 class="about-card-title">How to Use</h2>
+        <ul class="about-card-list">
+          <li>Use the controls above the chart to view songs by chart position, genre category, RYM rating, or Spotify popularity.</li>
+          <li>Select any cell to open song details, genre assignments, descriptors, chart data, ratings, and video.</li>
+          <li>Select genres, descriptors, countries, artists, ratings, or popularity bands to build a custom view.</li>
+          <li>Select any genre, descriptor, category, country, or artist inside the panels to focus the chart around it.</li>
+        </ul>
+      </section>
+
+      <section class="about-card" data-about-section="categories">
+        <h2 class="about-card-title">Categories</h2>
+        <p>Each song is assigned to one of six broad genre categories so long-term chart patterns can be compared at a readable scale.</p>
+        <div class="taxonomy-badges about-taxonomy-badges">${taxonomyBadgesHTML}</div>
+        <p>Category assignment is based on the song's subgenres, artist background, dominant sound, and influence trail.</p>
+      </section>
+
+      <section class="about-card" data-about-section="genres-influences">
+        <h2 class="about-card-title">Genres &amp; Influences</h2>
+        <p>Song genres are drawn from aggregate and user-voted music databases, then assigned and ordered for this project. Subgenres are listed from most to least influential where that distinction is useful.</p>
+        <ul class="about-card-list">
+          <li><a target="_blank" rel="noopener noreferrer" href="https://rateyourmusic.com/genres/">Rate Your Music</a></li>
+          <li><a target="_blank" rel="noopener noreferrer" href="https://www.discogs.com/">Discogs</a></li>
+          <li><a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/List_of_music_genres_and_styles">Wikipedia</a></li>
+        </ul>
+      </section>
+
+      <section class="about-card" data-about-section="descriptors">
+        <h2 class="about-card-title">Descriptors</h2>
+        <p>Descriptors are taken from the full song descriptor list on <a target="_blank" rel="noopener noreferrer" href="https://rateyourmusic.com/music_descriptor/">Rate Your Music</a>. They are assigned to songs in this dataset to describe atmosphere, form, lyrical subject matter, mood, style, technique, themes, vocals, and other traits.</p>
+        <ul class="about-definition-list">
+          <li><strong>Atmosphere</strong><span>Pervading tone, sensations, and imagery of a work.</span></li>
+          <li><strong>Form</strong><span>Overall structure of a work, including sections, instrumentation, and composition.</span></li>
+          <li><strong>Lyrics</strong><span>Subject matter or theme and the way it is expressed through the vocalist's tone.</span></li>
+          <li><strong>Mood</strong><span>Emotions conveyed as a result of listening.</span></li>
+          <li><strong>Style</strong><span>How melody, harmony, rhythm, timbre, tempo, dynamics, form, and other musical elements are used.</span></li>
+          <li><strong>Technique</strong><span>How the music is made, including composition and production methods or tools.</span></li>
+          <li><strong>Theme</strong><span>Prominent or recurring topic, subject, idea, or message.</span></li>
+          <li><strong>Vocals</strong><span>Qualities relating to an artist's voice.</span></li>
+        </ul>
+      </section>
+
+      <section class="about-card" data-about-section="chart-data">
+        <h2 class="about-card-title">Chart Data</h2>
+        <p>Chart positions are sourced from The Kent Music Report (1954-1988) and ARIA (1988-2025).</p>
+        <p><a target="_blank" rel="noopener noreferrer" href="https://www.aria.com.au/charts/2025/singles-chart">ARIA year end charts</a></p>
+        <p><a target="_blank" rel="noopener noreferrer" href="https://australian-charts.com/search.asp?cat=s&amp;search=">Australian Chart Archives</a></p>
+      </section>
+
+      <section class="about-card" data-about-section="ratings">
+        <h2 class="about-card-title">Ratings</h2>
+        <p>Song ratings use Rate Your Music data from single ratings (based on the related released single) and track ratings (based on album appearances). A weighted average is used for the song rating shown in this project.</p>
+      </section>
+
+      <section class="about-card" data-about-section="spotify-popularity">
+        <h2 class="about-card-title">Spotify Popularity</h2>
+        <p>Spotify popularity is the static popularity score stored for each track as of July 2026. It reflects Spotify's relative popularity signal for a track at that point in time, rather than an all-time chart rank.</p>
+      </section>
+
+      <section class="about-card" data-about-section="attribution">
+        
+        <p>Designed and built by <a target="_blank" rel="noopener noreferrer" href="https://levigartner.myportfolio.com/">Levi Gartner</a>.</p>
+      </section>
+    </div>
+  `;
+
   renderAccordionCell("#about-cell", {
     key: "about",
     title: "About",
-    bodyHtml: aboutBodyHtml
+    bodyHtml: aboutPanelBodyHtml
   });
   bindGenreClicks();
   updateContextColumn();
@@ -3158,11 +3998,6 @@ function renderAboutPanel() {
     // Track selection and update outline
     selectedSongRef = song;
     selectedSongIndex = songIndex;
-    const selectedCellNode = syncSelectedSongCellSelection();
-
-    if (alignTileTop && selectedCellNode) {
-      requestAnimationFrame(() => scrollSelectedTileToTop(selectedCellNode));
-    }
 
     // Open context column if empty
     if (d3.select(".context-column").classed("empty")) {
@@ -3186,13 +4021,25 @@ function renderAboutPanel() {
       else if (visibleSides.includes("A")) selectedSongSide = "A";
       else selectedSongSide = "B";
     }
+    const selectedCellNode = syncSelectedSongCellSelection();
+
+    if (alignTileTop && selectedCellNode) {
+      requestAnimationFrame(() => scrollSelectedTileToTop(selectedCellNode));
+    }
+
     const originalVersion = getOriginalVersionForSong(song, selectedSongSide);
+    const chartedVersion = originalVersion ? null : getChartedVersionForOriginalSong(song, selectedSongSide);
     const isOriginalVersion = variant === "original" && !!originalVersion;
     selectedSongVariant = isOriginalVersion ? "original" : "chart";
     const displaySong = (isOriginalVersion && originalVersion.sourceSong) ? originalVersion.sourceSong : song;
     const displaySide = (isOriginalVersion && originalVersion.sourceSong) ? originalVersion.sourceSide : selectedSongSide;
     const currentTrack = isOriginalVersion
-      ? { title: originalVersion.title || "Original version", youtubeId: originalVersion.youtubeId }
+      ? {
+          title: originalVersion.title || "Original version",
+          youtubeId: originalVersion.youtubeId,
+          spotifyID: originalVersion.sourceTrack?.spotifyID ?? originalVersion.sourceTrack?.spotifyId,
+          popularity: originalVersion.sourceTrack?.popularity ?? originalVersion.sourceTrack?.spotifyPopularity ?? originalVersion.sourceTrack?.spotifyPopularityScore
+        }
       : (selectedSongSide === "B" ? song.tracks[1] : song.tracks[0]);
     const selectedSideTitle = currentTrack?.title || combinedTitle;
 
@@ -3217,6 +4064,75 @@ function renderAboutPanel() {
       </div>
     `;
     };
+
+    const getMediaValue = (value) => {
+      const normalized = String(value ?? "").trim();
+      if (!normalized || normalized.toLowerCase() === "null" || normalized.toLowerCase() === "undefined") return "";
+      return normalized;
+    };
+    const buildYouTubeUrl = (track) => {
+      const youtubeId = getMediaValue(track?.youtubeId);
+      if (!youtubeId) return "";
+      return /^https?:\/\//i.test(youtubeId)
+        ? youtubeId
+        : `https://www.youtube.com/watch?v=${encodeURIComponent(youtubeId)}`;
+    };
+    const buildSpotifyUrl = (track) => {
+      const spotifyTrackId = getSpotifyTrackId(track);
+      return spotifyTrackId ? `https://open.spotify.com/track/${encodeURIComponent(spotifyTrackId)}` : "";
+    };
+    const getSpotifyTrackId = (track) => {
+      const rawValue = getMediaValue(track?.spotifyID ?? track?.spotifyId);
+      if (!rawValue) return "";
+      const spotifyUriMatch = rawValue.match(/^spotify:track:([^?]+)/i);
+      if (spotifyUriMatch) return spotifyUriMatch[1].trim();
+
+      try {
+        if (/^https?:\/\//i.test(rawValue)) {
+          const url = new URL(rawValue);
+          const parts = url.pathname.split("/").filter(Boolean);
+          const trackIndex = parts.findIndex(part => part.toLowerCase() === "track");
+          return trackIndex !== -1 && parts[trackIndex + 1] ? parts[trackIndex + 1].trim() : "";
+        }
+      } catch (error) {
+        // Fall through to ID parsing below.
+      }
+
+      return rawValue.split("?")[0].trim();
+    };
+    const getSpotifyPopularityScore = (track) => {
+      const value = track?.popularity ?? track?.spotifyPopularity ?? track?.spotifyPopularityScore ?? track?.spotify?.popularity;
+      const score = Number(value);
+      return Number.isFinite(score) && score >= 0 && score <= 100 ? Math.round(score) : null;
+    };
+    const spotifyTrackId = getSpotifyTrackId(currentTrack);
+    const spotifyPopularityScore = getSpotifyPopularityScore(currentTrack);
+    const spotifyPopularityFill = spotifyTrackId && spotifyPopularityScore !== null ? spotifyPopularityScore : 0;
+    const mediaLinks = [
+      {
+        key: "youtube",
+        href: buildYouTubeUrl(currentTrack),
+        label: "Open on YouTube",
+        icon: "SVG/Youtube.svg"
+      },
+      {
+        key: "spotify",
+        href: buildSpotifyUrl(currentTrack),
+        label: "Open on Spotify",
+        icon: "SVG/Spotify.svg"
+      }
+    ].filter(link => link.href);
+    const mediaLinksHtml = mediaLinks.length
+      ? `
+        <div class="song-media-links" aria-label="Track media links">
+          ${mediaLinks.map(link => `
+            <a class="song-media-link song-media-link--${link.key}" href="${escapeHtml(link.href)}" target="_blank" rel="noopener noreferrer" data-skip-external-icon aria-label="${escapeHtml(link.label)}" title="${escapeHtml(link.label)}">
+              <img class="song-media-link-icon" src="${escapeHtml(link.icon)}" alt="" aria-hidden="true">
+            </a>
+          `).join("")}
+        </div>
+      `
+      : "";
     // Build clickable genre spans
     const hasOriginalChartMatch = isOriginalVersion && !!originalVersion.sourceSong;
     const sideGenres = hasOriginalChartMatch
@@ -3224,41 +4140,46 @@ function renderAboutPanel() {
       : (isOriginalVersion ? { primarygenre: null, subgenres: [] } : getSongGenresForSide(song, selectedSongSide));
     const genreSpans = [sideGenres.primarygenre, ...(sideGenres.subgenres || [])]
       .filter(Boolean)
-      .map(g => `<span class="clickable-genre" data-genre="${g}">${g}</span>`)
-      .join(" • ");
+      .map(g => renderGenreButtonHtml(g))
+      .join("");
+    const selectedTaxonomyKey = hasOriginalChartMatch ? getSongTaxonomyForSide(displaySong, displaySide) : (isOriginalVersion ? "" : getSongTaxonomyForSide(song, selectedSongSide));
+    const tax = getTaxonomyInfo(selectedTaxonomyKey);
+    const selectedTaxonomyAccentColor = getTaxonomyAccentColor(selectedTaxonomyKey);
+    const selectedTaxonomyLabel = tax?.label || selectedTaxonomyKey;
+    const genresCardHtml = `
+      <div class="song-metadata-card song-genres-card">
+        ${selectedTaxonomyKey ? `<div class="song-taxonomy-row"><div class="genre-badge clickable-taxonomy" style="${getTaxonomyBadgeStyle(tax?.color || "", selectedTaxonomyKey)}" data-taxonomy="${selectedTaxonomyKey}">${selectedTaxonomyLabel}</div></div>` : ""}
+        ${genreSpans ? `<p class="song-genres-row">${genreSpans}</p>` : ""}
+      </div>
+    `;
     const descriptorsGroupedHtml = buildSongDescriptorsGroupedHtml(
       hasOriginalChartMatch
         ? getSongDescriptorsForSide(displaySong, displaySide)
         : (isOriginalVersion ? [] : getSongDescriptorsForSide(song, selectedSongSide))
     );
-    const buildSongSectionDividerHtml = (label) => `
-      <div class="song-section-divider" aria-hidden="true">
-        <span>${label}</span>
-      </div>
-    `;
     const descriptorsRowHtml = descriptorsGroupedHtml
-      ? `${buildSongSectionDividerHtml("Descriptors")}${descriptorsGroupedHtml}`
+      ? descriptorsGroupedHtml
       : "";
 
-    // Build ratings row
+    // Build rating data for the selected stats cards.
     const ratings = hasOriginalChartMatch
       ? getSongRatingsForSide(displaySong, displaySide)
       : (isOriginalVersion ? { primary: null, single: null, track: null } : getSongRatingsForSide(song, selectedSongSide));
-    let ratingsRowHtml = "";
-    if (ratings.primary || ratings.single || ratings.track) {
-      const formatRating = (rating, label) => {
-        if (!rating || typeof rating.score !== 'number' || typeof rating.votes !== 'number' || rating.votes <= 0) {
-          return `${label}: no data`;
-        }
-        return `${label}: ${rating.score.toFixed(2)}/5 from ${rating.votes} rating${rating.votes > 1 ? 's' : ''}`;
-      };
-
-      const primaryText = ratings.primary ? `RYM rating ${ratings.primary.score.toFixed(2)}/5 from ${ratings.primary.votes} rating${ratings.primary.votes > 1 ? 's' : ''}` : 'RYM rating: no data';
-      const singleText = formatRating(ratings.single, 'single rating');
-      const trackText = formatRating(ratings.track, 'track rating');
-
-      ratingsRowHtml = `${buildSongSectionDividerHtml("Ratings")}<p class="song-ratings-row"><span class="primary-rating">${primaryText}</span><br><span class="secondary-ratings">${singleText}, ${trackText}</span></p>`;
-    }
+    const formatStatRating = (rating) => (
+      rating && typeof rating.score === 'number' && typeof rating.votes === 'number' && rating.votes > 0
+        ? rating.score.toFixed(2)
+        : "N/A"
+    );
+    const formatRatingCount = (rating) => (
+      rating && typeof rating.votes === 'number' && rating.votes > 0
+        ? `${rating.votes} rating${rating.votes === 1 ? "" : "s"}`
+        : "No ratings"
+    );
+    const formatDetailRating = (rating) => (
+      rating && typeof rating.score === 'number' && typeof rating.votes === 'number' && rating.votes > 0
+        ? `${rating.score.toFixed(2)} / ${formatRatingCount(rating)}`
+        : "N/A / No ratings"
+    );
 
     const displayArtists = isOriginalVersion
       ? (hasOriginalChartMatch
@@ -3279,19 +4200,63 @@ function renderAboutPanel() {
       })
       .join(getSongArtistSeparator(hasOriginalChartMatch ? displaySong : song));
     // Peak chart info
-    let peakInfo = "";
+    let peakInfo = "Peak unavailable";
+    let peakWeeksInfo = "";
     const chartInfoSong = hasOriginalChartMatch ? displaySong : song;
     if (chartInfoSong.peakPos) {
       peakInfo = `Peaked at #${chartInfoSong.peakPos}`;
       if (chartInfoSong.weeksOnChart) {
-        peakInfo += ` for ${chartInfoSong.weeksOnChart} week${chartInfoSong.weeksOnChart > 1 ? "s" : ""}`;
+        peakWeeksInfo = `for ${chartInfoSong.weeksOnChart} week${chartInfoSong.weeksOnChart === 1 ? "" : "s"}`;
       }
     }
-    const chartInfoParts = [`Rank #${chartInfoSong.rank} for ${chartInfoSong.chartYear}`];
-    if (peakInfo) chartInfoParts.push(peakInfo);
-    chartInfoParts.push(`Released ${chartInfoSong.releaseYear}`);
-    const chartInfoText = isOriginalVersion && !hasOriginalChartMatch ? "Original version" : chartInfoParts.join("  •  ");
-
+    const originalVersionYearText = normalizeYearValue(originalVersion?.year);
+    const releaseInfoText = isOriginalVersion && !hasOriginalChartMatch
+      ? (originalVersionYearText ? `Released ${originalVersionYearText}` : "Original version")
+      : `Released ${chartInfoSong.releaseYear}`;
+    const spotifyPopularityCardHtml = `
+      <div class="song-stat-card song-stat-card--spotify">
+        ${getAboutJumpButtonHtml("spotify-popularity", "About Spotify popularity")}
+        <div class="song-stat-rating-main">
+          <div class="song-stat-rating-value">
+            <img src="SVG/Spotify.svg" alt="" class="song-stat-rating-icon song-stat-spotify-icon" aria-hidden="true">
+            <span>${spotifyTrackId ? (spotifyPopularityScore === null ? "N/A" : `${spotifyPopularityScore}%`) : "0%"}</span>
+          </div>
+          <div class="song-stat-rating-count">popularity score</div>
+        </div>
+        <div class="song-stat-popularity-bar" aria-hidden="true">
+          <div class="song-stat-popularity-track"></div>
+          <div class="song-stat-popularity-fill" style="width:${spotifyPopularityFill}%;"></div>
+        </div>
+        ${spotifyTrackId ? "" : '<div class="song-stat-detail song-stat-spotify-detail"><span>This track isnt available on spotify</span></div>'}
+      </div>
+    `;
+    const statsCardsHtml = (!isOriginalVersion || hasOriginalChartMatch)
+      ? `
+        <div class="song-stats-cards" aria-label="Selected song chart and rating details">
+          <div class="song-stat-card song-stat-card--chart">
+            ${getAboutJumpButtonHtml("chart-data", "About chart data")}
+            <div class="song-stat-chart-rank">#${chartInfoSong.rank}</div>
+            <div class="song-stat-chart-year">for ${chartInfoSong.chartYear}</div>
+            <div class="song-stat-detail song-stat-chart-peak">${peakInfo}${peakWeeksInfo ? ` ${peakWeeksInfo}` : ""}</div>
+          </div>
+          <div class="song-stat-card song-stat-card--rating">
+            ${getAboutJumpButtonHtml("ratings", "About ratings")}
+            <div class="song-stat-rating-main">
+              <div class="song-stat-rating-value">
+                <img src="SVG/Ratings.svg" alt="" class="song-stat-rating-icon" aria-hidden="true">
+                <span>${formatStatRating(ratings.primary)}</span>
+              </div>
+              <div class="song-stat-rating-count">${formatRatingCount(ratings.primary)}</div>
+            </div>
+            <div class="song-stat-detail song-stat-rating-breakdown">
+              <span>Single ${formatDetailRating(ratings.single)}</span>
+              <span>Track ${formatDetailRating(ratings.track)}</span>
+            </div>
+          </div>
+          ${spotifyPopularityCardHtml}
+        </div>
+      `
+      : "";
     const currentSideOrVersionLabel = hasSecondTitle
       ? (selectedSongSide === "A" ? "A Side" : "B Side")
       : (selectedSongSide === "A" ? "Ver 1" : "Ver 2");
@@ -3307,18 +4272,28 @@ function renderAboutPanel() {
         </div>
       `
       : "";
-    const originalVersionToggleHtml = originalVersion
+    const getVersionToggleLabel = (target, { returning = false } = {}) => {
+      if (!target) return "";
+      if (target.type === "related") return "Go to related song";
+      if (returning) return target.type === "remix" ? "Go to remixed version" : "Go to covered version";
+      return target.type === "remix" ? "Go to remix version" : "Go to original version";
+    };
+    const versionToggleTarget = originalVersion || chartedVersion;
+    const originalVersionToggleLabel = versionToggleTarget
+      ? (isOriginalVersion
+          ? getVersionToggleLabel(originalVersion, { returning: true })
+          : getVersionToggleLabel(versionToggleTarget, { returning: !!chartedVersion }))
+      : "";
+    const originalVersionToggleHtml = versionToggleTarget
       ? `
         <div class="song-original-toggle-row">
           <button type="button" class="song-original-toggle-btn">
-            ${isOriginalVersion ? "Show charting version" : "Show original version"}
+            ${originalVersionToggleLabel}
           </button>
         </div>
       `
       : "";
 
-    const selectedTaxonomyKey = hasOriginalChartMatch ? getSongTaxonomyForSide(displaySong, displaySide) : (isOriginalVersion ? "" : getSongTaxonomyForSide(song, selectedSongSide));
-    const tax = taxonomy[selectedTaxonomyKey];
     const showSongMetadataSections = !isOriginalVersion || hasOriginalChartMatch;
     // Fill modal cell content
     const songBodyHtml = `
@@ -3327,20 +4302,19 @@ function renderAboutPanel() {
         <h1 class="song-selected-title"><span class="song-selected-title-text">${selectedSideTitle}</span></h1>
         <div class="song-gap-half" aria-hidden="true"></div>
         <p class="song-artists-line"><span class="artists artists-with-flags">${artistCountryPairsHtml}</span></p>
+        <div class="song-gap-half" aria-hidden="true"></div>
+        <p class="song-chart-info-line">${releaseInfoText}</p>
+        ${mediaLinksHtml ? '<div class="song-gap-half" aria-hidden="true"></div>' : ''}
+        ${mediaLinksHtml}
+        ${songBodySideToggleHtml || originalVersionToggleHtml ? '<div class="song-gap-half" aria-hidden="true"></div>' : ''}
         ${songBodySideToggleHtml}
-        <div class="song-gap-full" aria-hidden="true"></div>
-        <p class="song-chart-info-line">${chartInfoText}</p>
+        ${originalVersionToggleHtml}
+        ${statsCardsHtml ? '<div class="song-gap-full" aria-hidden="true"></div>' : ''}
+        ${statsCardsHtml}
         ${showSongMetadataSections ? '<div class="song-gap-full" aria-hidden="true"></div>' : ''}
-        ${showSongMetadataSections ? buildSongSectionDividerHtml("Genres") : ""}
-        ${showSongMetadataSections ? `<div class="song-taxonomy-row">${tax ? `<div class="genre-badge clickable-taxonomy" style="${getTaxonomyBadgeStyle(tax.color)}" data-taxonomy="${selectedTaxonomyKey}">${tax.label}</div>` : ""}</div>` : ""}
-        ${showSongMetadataSections ? '<div class="song-gap-full" aria-hidden="true"></div>' : ''}
-        ${showSongMetadataSections ? `<p class="song-genres-row">${genreSpans}</p>` : ""}
+        ${showSongMetadataSections ? genresCardHtml : ""}
         ${descriptorsRowHtml ? '<div class="song-gap-full" aria-hidden="true"></div>' : ''}
         ${descriptorsRowHtml}
-        ${ratingsRowHtml ? '<div class="song-gap-full" aria-hidden="true"></div>' : ''}
-        ${ratingsRowHtml}
-        ${originalVersionToggleHtml ? '<div class="song-gap-full" aria-hidden="true"></div>' : ''}
-        ${originalVersionToggleHtml}
       </div>
     `;
 
@@ -3374,13 +4348,14 @@ function renderAboutPanel() {
       .html(songBarHtml);
     syncSelectedSongScrubberUi({ force: true });
 
-    if (tax?.color) {
+    if (selectedTaxonomyAccentColor) {
       selectedSongBar
-        .style("border-color", tax.color)
-        .style("background-color", hexToRgba(tax.color, 0.1));
+        .style("border-color", selectedTaxonomyAccentColor)
+        .style("background", getTaxonomyAccentGradient(selectedTaxonomyAccentColor, "to right"));
     } else { 
       selectedSongBar
         .style("border-color", "")
+        .style("background", "")
         .style("background-color", ""); 
     } 
  
@@ -3393,7 +4368,7 @@ function renderAboutPanel() {
       title: "", 
       bodyHtml: songBodyHtml, 
       defaultOpen: true,
-      headerBorderColor: tax?.color || "",
+      headerBorderColor: selectedTaxonomyAccentColor,
       showHeader: false
     });
     ensureYouTubeMessageListener();
@@ -3429,6 +4404,16 @@ function renderAboutPanel() {
     }
 
     function toggleOriginalVersion() {
+      if (chartedVersion?.chartSong) {
+        openChartSongTile(chartedVersion.chartSong, chartedVersion.chartSide);
+        return;
+      }
+
+      if (!isOriginalVersion && originalVersion?.sourceSong) {
+        openChartSongTile(originalVersion.sourceSong, originalVersion.sourceSide);
+        return;
+      }
+
       showSongModal(
         songIndex,
         selectedSongSide,
@@ -3507,6 +4492,44 @@ function renderFeaturedGenresList() {
     return key;
   };
 
+  const getGenreSortCount = (gKey) => sortGenresByVisible
+    ? (visibleSongCountsCache.genres[gKey] || 0)
+    : (genreCounts[gKey] || 0);
+
+  const compareGenreEntries = (a, b) => {
+    const [aKey, aInfo] = a;
+    const [bKey, bInfo] = b;
+    const aLabel = getGenreLabel(aKey, aInfo);
+    const bLabel = getGenreLabel(bKey, bInfo);
+
+    if (genreSortMode === "za") return bLabel.localeCompare(aLabel);
+    if (genreSortMode === "popular" || genreSortMode === "unpopular") {
+      const countDiff = getGenreSortCount(bKey) - getGenreSortCount(aKey);
+      if (countDiff !== 0) return genreSortMode === "popular" ? countDiff : -countDiff;
+
+      if (sortGenresByVisible) {
+        const totalDiff = (genreCounts[bKey] || 0) - (genreCounts[aKey] || 0);
+        if (totalDiff !== 0) return genreSortMode === "popular" ? totalDiff : -totalDiff;
+      }
+    }
+
+    return aLabel.localeCompare(bLabel);
+  };
+
+  const getGenreGroupSortCount = (group) => {
+    const keys = (grouped[group] || []).map(([gKey]) => gKey);
+    return keys.reduce((total, gKey) => total + getGenreSortCount(gKey), 0);
+  };
+
+  const compareGenreGroups = (a, b) => {
+    if (genreSortMode === "za") return b.localeCompare(a);
+    if (genreSortMode === "popular" || genreSortMode === "unpopular") {
+      const countDiff = getGenreGroupSortCount(b) - getGenreGroupSortCount(a);
+      if (countDiff !== 0) return genreSortMode === "popular" ? countDiff : -countDiff;
+    }
+    return a.localeCompare(b);
+  };
+
   const grouped = {};
 
   Object.entries(genres).forEach(([gKey, g]) => {
@@ -3519,7 +4542,7 @@ function renderFeaturedGenresList() {
     });
   });
 
-  const sortedGroups = Object.keys(grouped).sort((a, b) => a.localeCompare(b));
+  const sortedGroups = Object.keys(grouped).sort(compareGenreGroups);
 
   return sortedGroups.map(group => {
     if (organizedGroupState[group] === undefined) organizedGroupState[group] = false;
@@ -3532,22 +4555,14 @@ function renderFeaturedGenresList() {
     const groupItemCountVisible = groupGenreKeys.reduce((count, gKey) => count + ((visibleSongCountsCache.genres[gKey] || 0) > 0 ? 1 : 0), 0);
 
     const groupGenres = grouped[group]
-      .sort((a, b) => {
-        const [aKey, aInfo] = a;
-        const [bKey, bInfo] = b;
-        const aLabel = getGenreLabel(aKey, aInfo);
-        const bLabel = getGenreLabel(bKey, bInfo);
-        return aLabel.localeCompare(bLabel);
-      })
+      .sort(compareGenreEntries)
       .map(([gKey, g]) => {
         const totalCount = genreCounts[gKey] || 0; // show how many songs that genre has
         const visibleCount = visibleSongCountsCache.genres[gKey] || 0;
         return `
           <li class="genre-item" style="display:flex; align-items:center; gap:6px; margin:4px 0;">
             <input type="checkbox" class="genre-toggle" data-genre="${gKey}" ${genreVisibility[gKey] !== false ? "checked" : ""}>
-            <span class="clickable-genre" data-genre="${gKey}">
-              ${getGenreLabel(gKey, g)}
-            </span>
+            ${renderGenreButtonHtml(gKey, getGenreLabel(gKey, g))}
             <span class="genre-count">${formatVisibleTotalCount(visibleCount, totalCount)}</span>
           </li>`;
       }).join("");
@@ -3638,7 +4653,7 @@ function renderAllGenresList() {
     const visibleCount = visibleSongCountsCache.genres[gKey] || 0;
     return `<li>
       <input type="checkbox" class="genre-toggle" data-genre="${gKey}" ${genreVisibility[gKey] !== false ? "checked" : ""}>
-      <span class="clickable-genre" data-genre="${gKey}">${manual ? manual.label : gKey}</span>
+      ${renderGenreButtonHtml(gKey, manual ? manual.label : gKey)}
       <span class="genre-count">${formatVisibleTotalCount(visibleCount, totalCount)}</span>
     </li>`;
   }).join("");
@@ -3653,12 +4668,8 @@ function renderGenreListCell() {
     ? `<ul>${listHTML}</ul>`
     : `<div class="organized-groups">${listHTML}</div>`;
   const viewButtonHtml = renderGenreViewDropdownHtml(genreListView);
-  const sortButtonHtml = genreListView === "all"
-    ? renderSortDropdownHtml("genres", genreSortMode)
-    : "";
-  const sortByVisibleHtml = genreListView === "all"
-    ? renderSortByVisibleToggleHtml("genres", genreSortMode, sortGenresByVisible)
-    : "";
+  const sortButtonHtml = renderSortDropdownHtml("genres", genreSortMode);
+  const sortByVisibleHtml = renderSortByVisibleToggleHtml("genres", genreSortMode, sortGenresByVisible);
   const genresDescription = genreListView === "all"
     ? "Browse all genres in the database."
     : "Browse grouped and organised genres.";
@@ -3673,7 +4684,7 @@ function renderGenreListCell() {
     <div class="panel-controls-row panel-controls-row--checkbox">
       <label class="must-contain-all-toggle">
         <input type="checkbox" id="genres-exclude-selected" ${showAllExcludingSelectedGenres ? "checked" : ""}>
-        <span>Show all excluding selection</span>
+        <span>Exclude selection</span>
       </label>
     </div>
   `;
@@ -3878,6 +4889,65 @@ function renderFeaturedDescriptorsList() {
     return key;
   };
 
+  const getDescriptorSortCount = (dKey) => sortDescriptorsByVisible
+    ? (visibleSongCountsCache.descriptors[dKey] || 0)
+    : (descriptorCounts[dKey] || 0);
+
+  const compareDescriptorEntries = (a, b) => {
+    const [aKey, aInfo] = a;
+    const [bKey, bInfo] = b;
+    const aLabel = getDescriptorLabel(aKey, aInfo);
+    const bLabel = getDescriptorLabel(bKey, bInfo);
+
+    if (descriptorSortMode === "za") return bLabel.localeCompare(aLabel);
+    if (descriptorSortMode === "popular" || descriptorSortMode === "unpopular") {
+      const countDiff = getDescriptorSortCount(bKey) - getDescriptorSortCount(aKey);
+      if (countDiff !== 0) return descriptorSortMode === "popular" ? countDiff : -countDiff;
+
+      if (sortDescriptorsByVisible) {
+        const totalDiff = (descriptorCounts[bKey] || 0) - (descriptorCounts[aKey] || 0);
+        if (totalDiff !== 0) return descriptorSortMode === "popular" ? totalDiff : -totalDiff;
+      }
+    }
+
+    return aLabel.localeCompare(bLabel);
+  };
+
+  const getDescriptorItemSortCount = (item) => {
+    if (item.type === "descriptor") return getDescriptorSortCount(item.data[0]);
+    const descriptorKeys = (item.data || []).map(([dKey]) => dKey);
+    const sourceSongs = sortDescriptorsByVisible ? visibleSongs : songs;
+    return sourceSongs.reduce((count, song) => count + (songHasAnyDescriptor(song, descriptorKeys) ? 1 : 0), 0);
+  };
+
+  const compareDescriptorItems = (a, b) => {
+    if (descriptorSortMode === "za") return b.name.localeCompare(a.name);
+    if (descriptorSortMode === "popular" || descriptorSortMode === "unpopular") {
+      const countDiff = getDescriptorItemSortCount(b) - getDescriptorItemSortCount(a);
+      if (countDiff !== 0) return descriptorSortMode === "popular" ? countDiff : -countDiff;
+    }
+    return a.name.localeCompare(b.name);
+  };
+
+  const getDescriptorGroupSortCount = (group) => {
+    const groupBucket = grouped[group] || { __ungrouped: [], __subgroups: {} };
+    const groupDescriptorKeys = Array.from(new Set([
+      ...(groupBucket.__ungrouped || []).map(([dKey]) => dKey),
+      ...Object.keys(groupBucket.__subgroups || {}).flatMap((name) => (groupBucket.__subgroups[name] || []).map(([dKey]) => dKey))
+    ]));
+    const sourceSongs = sortDescriptorsByVisible ? visibleSongs : songs;
+    return sourceSongs.reduce((count, song) => count + (songHasAnyDescriptor(song, groupDescriptorKeys) ? 1 : 0), 0);
+  };
+
+  const compareDescriptorGroups = (a, b) => {
+    if (descriptorSortMode === "za") return b.localeCompare(a);
+    if (descriptorSortMode === "popular" || descriptorSortMode === "unpopular") {
+      const countDiff = getDescriptorGroupSortCount(b) - getDescriptorGroupSortCount(a);
+      if (countDiff !== 0) return descriptorSortMode === "popular" ? countDiff : -countDiff;
+    }
+    return a.localeCompare(b);
+  };
+
   const grouped = {};
   const ungroupedDescriptors = [];
 
@@ -3916,18 +4986,12 @@ function renderFeaturedDescriptorsList() {
     });
   });
 
-  const sortedGroups = Object.keys(grouped).sort((a, b) => a.localeCompare(b));
+  const sortedGroups = Object.keys(grouped).sort(compareDescriptorGroups);
 
   const renderDescriptorItemsHtml = (items) => {
     const list = Array.isArray(items) ? items.slice() : [];
     return list
-      .sort((a, b) => {
-        const [aKey, aInfo] = a;
-        const [bKey, bInfo] = b;
-        const aLabel = getDescriptorLabel(aKey, aInfo);
-        const bLabel = getDescriptorLabel(bKey, bInfo);
-        return aLabel.localeCompare(bLabel);
-      })
+      .sort(compareDescriptorEntries)
       .map(([dKey, d]) => {
         const totalCount = descriptorCounts[dKey] || 0;
         const visibleCount = visibleSongCountsCache.descriptors[dKey] || 0;
@@ -3965,8 +5029,7 @@ function renderFeaturedDescriptorsList() {
       combinedItems.push({ type: 'subgroup', name: subgroupName, data: subgroups[subgroupName] });
     });
 
-    // Sort combined items alphabetically by name
-    combinedItems.sort((a, b) => a.name.localeCompare(b.name));
+    combinedItems.sort(compareDescriptorItems);
 
     const groupDescriptorKeys = Array.from(new Set([
       ...groupUngroupedItems.map(([dKey]) => dKey),
@@ -3998,7 +5061,7 @@ function renderFeaturedDescriptorsList() {
         const subgroupName = item.name;
         const items = item.data;
         const subgroupKey = `${group}::${subgroupName}`;
-        if (organizedDescriptorSubgroupState[subgroupKey] === undefined) organizedDescriptorSubgroupState[subgroupKey] = false;
+        if (organizedDescriptorSubgroupState[subgroupKey] === undefined) organizedDescriptorSubgroupState[subgroupKey] = isOpen;
         const isSubOpen = organizedDescriptorSubgroupState[subgroupKey];
 
         const subgroupDescriptorKeys = items.map(([dKey]) => dKey);
@@ -4170,12 +5233,8 @@ function renderDescriptorsListCell() {
     : `<div class="organized-descriptor-groups">${listHTML}</div>`;
 
   const viewButtonHtml = renderDescriptorViewDropdownHtml(descriptorListView);
-  const sortButtonHtml = descriptorListView === "all"
-    ? renderSortDropdownHtml("descriptors", descriptorSortMode)
-    : "";
-  const sortByVisibleHtml = descriptorListView === "all"
-    ? renderSortByVisibleToggleHtml("descriptors", descriptorSortMode, sortDescriptorsByVisible)
-    : "";
+  const sortButtonHtml = renderSortDropdownHtml("descriptors", descriptorSortMode);
+  const sortByVisibleHtml = renderSortByVisibleToggleHtml("descriptors", descriptorSortMode, sortDescriptorsByVisible);
 
   const descriptorsDescription = descriptorListView === "all"
     ? "Browse all descriptors in the database."
@@ -4191,7 +5250,7 @@ function renderDescriptorsListCell() {
     <div class="panel-controls-row panel-controls-row--checkbox">
       <label class="must-contain-all-toggle">
         <input type="checkbox" id="descriptors-exclude-selected" ${showAllExcludingSelectedDescriptors ? "checked" : ""}>
-        <span>Show all excluding selection</span>
+        <span>Exclude selection</span>
       </label>
     </div>
   `;
@@ -4344,6 +5403,16 @@ function renderDescriptorsListCell() {
     }
   }
 
+  function openDescriptorSubgroupsForGroup(group, groupContainer, immediate = false) {
+    groupContainer.selectAll(".organized-descriptor-subgroup").each(function() {
+      const subgroupContainer = d3.select(this);
+      const subgroup = subgroupContainer.attr("data-organized-descriptor-subgroup") || "";
+      const subgroupKey = `${group}::${subgroup}`;
+      organizedDescriptorSubgroupState[subgroupKey] = true;
+      setOrganizedDescriptorSubgroupState(subgroupContainer, true, immediate);
+    });
+  }
+
   d3.selectAll(".organized-descriptor-group").each(function() {
     const container = d3.select(this);
     const group = container.attr("data-organized-descriptor-group");
@@ -4363,6 +5432,7 @@ function renderDescriptorsListCell() {
     organizedDescriptorGroupState[group] = !organizedDescriptorGroupState[group];
     const container = d3.select(this.closest(".organized-descriptor-group"));
     setOrganizedDescriptorGroupState(container, organizedDescriptorGroupState[group]);
+    if (organizedDescriptorGroupState[group]) openDescriptorSubgroupsForGroup(group, container, true);
   });
 
   d3.selectAll(".organized-descriptor-group-toggle").on("keydown", function(event) {
@@ -4372,6 +5442,7 @@ function renderDescriptorsListCell() {
     organizedDescriptorGroupState[group] = !organizedDescriptorGroupState[group];
     const container = d3.select(this.closest(".organized-descriptor-group"));
     setOrganizedDescriptorGroupState(container, organizedDescriptorGroupState[group]);
+    if (organizedDescriptorGroupState[group]) openDescriptorSubgroupsForGroup(group, container, true);
   });
 
   d3.selectAll(".organized-descriptor-subgroup-toggle").on("click", function(event) {
@@ -4614,7 +5685,10 @@ function showAllFilters() {
   clearChartNumberFilters();
   ratingMinFilter = 0.5;
   ratingMaxFilter = 5;
+  popularityMinFilter = 0;
+  popularityMaxFilter = 100;
   lastClickedHistogramBin = null;
+  lastClickedPopularityHistogramBin = null;
   mustContainAllSelectedGenres = false;
   mustContainAllSelectedDescriptors = false;
   showAllExcludingSelectedGenres = false;
@@ -4641,7 +5715,10 @@ function applyShowOnlyFilter(filterType, key) {
   // "Show only" should also clear rating filters back to full range.
   ratingMinFilter = 0.5;
   ratingMaxFilter = 5;
+  popularityMinFilter = 0;
+  popularityMaxFilter = 100;
   lastClickedHistogramBin = null;
+  lastClickedPopularityHistogramBin = null;
   mustContainAllSelectedGenres = false;
   mustContainAllSelectedDescriptors = false;
   showAllExcludingSelectedGenres = false;
@@ -5005,12 +6082,13 @@ function isTaxonomyFilterActive() {
   return anyVisible && !allVisible;
 }
 
-function getVisibleSidesForSong(song) {
+function getVisibleSidesForSong(song, options = {}) {
   const hasB = !!song?.tracks?.[1]?.youtubeId;
   const taxonomyFilterActive = isTaxonomyFilterActive();
   const genreFilterActive = isGenreFilterActive();
   const descriptorFilterActive = isDescriptorFilterActive();
-  const ratingFilterActive = ratingMinFilter > 0.5 || ratingMaxFilter < 5;
+  const ratingFilterActive = !options.ignoreRatingFilter && (ratingMinFilter > 0.5 || ratingMaxFilter < 5);
+  const popularityFilterActive = !options.ignorePopularityFilter && (popularityMinFilter > 0 || popularityMaxFilter < 100);
   const sideContentOk = (side) => {
     const taxonomyOk = !taxonomyFilterActive || songSideHasVisibleTaxonomy(song, side);
     const genreOk = !genreFilterActive || songSideHasAnyVisibleGenre(song, side);
@@ -5019,7 +6097,7 @@ function getVisibleSidesForSong(song) {
   };
   
   if (!hasB) {
-    if (!taxonomyFilterActive && !genreFilterActive && !descriptorFilterActive && !ratingFilterActive) return ["A"];
+    if (!taxonomyFilterActive && !genreFilterActive && !descriptorFilterActive && !ratingFilterActive && !popularityFilterActive) return ["A"];
 
     const aContentOk = sideContentOk("A");
 
@@ -5030,10 +6108,17 @@ function getVisibleSidesForSong(song) {
       aRatingOk = aHasRating && sideARating >= ratingMinFilter && sideARating <= ratingMaxFilter;
     }
 
-    return (aContentOk && aRatingOk) ? ["A"] : [];
+    let aPopularityOk = true;
+    if (popularityFilterActive) {
+      const sideAPopularity = getSongPopularityForSide(song, "A");
+      const aHasPopularity = sideAPopularity !== null && Number.isFinite(Number(sideAPopularity));
+      aPopularityOk = aHasPopularity && sideAPopularity >= popularityMinFilter && sideAPopularity <= popularityMaxFilter;
+    }
+
+    return (aContentOk && aRatingOk && aPopularityOk) ? ["A"] : [];
   }
 
-  if (!taxonomyFilterActive && !genreFilterActive && !descriptorFilterActive && !ratingFilterActive) return ["A", "B"];
+  if (!taxonomyFilterActive && !genreFilterActive && !descriptorFilterActive && !ratingFilterActive && !popularityFilterActive) return ["A", "B"];
 
   // If genre/descriptor filters are inactive, both sides are "content-visible" by default.
   const aContentOk = sideContentOk("A");
@@ -5041,6 +6126,8 @@ function getVisibleSidesForSong(song) {
 
   let aRatingOk = true;
   let bRatingOk = true;
+  let aPopularityOk = true;
+  let bPopularityOk = true;
 
   if (ratingFilterActive) {
     const sideARating = getSongRatingScoreForSide(song, "A");
@@ -5059,9 +6146,25 @@ function getVisibleSidesForSong(song) {
     }
   }
 
+  if (popularityFilterActive) {
+    const sideAPopularity = getSongPopularityForSide(song, "A");
+    const sideBPopularity = getSongPopularityForSide(song, "B");
+
+    const aHasPopularity = sideAPopularity !== null && Number.isFinite(Number(sideAPopularity));
+    const bHasPopularity = sideBPopularity !== null && Number.isFinite(Number(sideBPopularity));
+
+    if (!(aHasPopularity || bHasPopularity)) {
+      aPopularityOk = false;
+      bPopularityOk = false;
+    } else {
+      aPopularityOk = aHasPopularity && sideAPopularity >= popularityMinFilter && sideAPopularity <= popularityMaxFilter;
+      bPopularityOk = bHasPopularity && sideBPopularity >= popularityMinFilter && sideBPopularity <= popularityMaxFilter;
+    }
+  }
+
   const sides = [];
-  if (aContentOk && aRatingOk) sides.push("A");
-  if (bContentOk && bRatingOk) sides.push("B");
+  if (aContentOk && aRatingOk && aPopularityOk) sides.push("A");
+  if (bContentOk && bRatingOk && bPopularityOk) sides.push("B");
 
   return sides;
 }
@@ -5247,8 +6350,23 @@ function getSongRatingVotesForSide(song, side = "A") {
   return ratings?.primary?.votes || 0;
 }
 
+function getSongPopularityForSide(song, side = "A") {
+  const normalizedSide = (String(side || "A").toUpperCase() === "B") ? "B" : "A";
+  const track = normalizedSide === "B" ? song?.tracks?.[1] : song?.tracks?.[0];
+  const spotifyId = String(track?.spotifyID ?? track?.spotifyId ?? "").trim();
+  if (!spotifyId || spotifyId.toLowerCase() === "null" || spotifyId.toLowerCase() === "undefined") return 0;
+  const value = track?.popularity ?? track?.spotifyPopularity ?? track?.spotifyPopularityScore ?? track?.spotify?.popularity;
+  const score = Number(value);
+  return Number.isFinite(score) && score >= 0 && score <= 100 ? Math.round(score) : null;
+}
+
 function normalizeYouTubeId(value) {
   return String(value || "").trim();
+}
+
+function normalizeYearValue(value) {
+  const year = Number(value);
+  return Number.isFinite(year) && year > 0 ? String(Math.trunc(year)) : "";
 }
 
 function findChartTrackByYouTubeId(youtubeId) {
@@ -5281,14 +6399,16 @@ function getOriginalVersionForSong(song, side = "A") {
         title: song.covertitleB,
         youtubeId: song.coveryoutubeidB,
         artist: song.coverartistB,
-        country: song.covercountryB
+        country: song.covercountryB,
+        year: song.coveryearB ?? song.coverYearB
       }
     : {
         type: "cover",
         title: song.covertitle,
         youtubeId: song.coveryoutubeid,
         artist: song.coverartist,
-        country: song.covercountry
+        country: song.covercountry,
+        year: song.coveryear ?? song.coverYear
       };
 
   const candidates = [
@@ -5298,8 +6418,26 @@ function getOriginalVersionForSong(song, side = "A") {
       title: song.remixtitle,
       youtubeId: song.remixyoutubeid,
       artist: song.remixartist,
-      country: song.remixcountry
-    }
+      country: song.remixcountry,
+      year: song.remixyear ?? song.remixYear
+    },
+    normalizedSide === "B"
+      ? {
+          type: "related",
+          title: song.relatedtitleB ?? song.relatedsongtitleB ?? song.relatedSongTitleB,
+          youtubeId: song.relatedyoutubeidB ?? song.relatedsongyoutubeidB ?? song.relatedSongYoutubeIdB ?? song.relatedSongYouTubeIdB,
+          artist: song.relatedartistB ?? song.relatedsongartistB ?? song.relatedSongArtistB,
+          country: song.relatedcountryB ?? song.relatedsongcountryB ?? song.relatedSongCountryB,
+          year: song.relatedyearB ?? song.relatedYearB ?? song.relatedsongyearB ?? song.relatedSongYearB
+        }
+      : {
+          type: "related",
+          title: song.relatedtitle ?? song.relatedsongtitle ?? song.relatedSongTitle,
+          youtubeId: song.relatedyoutubeid ?? song.relatedsongyoutubeid ?? song.relatedSongYoutubeId ?? song.relatedSongYouTubeId,
+          artist: song.relatedartist ?? song.relatedsongartist ?? song.relatedSongArtist,
+          country: song.relatedcountry ?? song.relatedsongcountry ?? song.relatedSongCountry,
+          year: song.relatedyear ?? song.relatedYear ?? song.relatedsongyear ?? song.relatedSongYear
+        }
   ];
 
   for (const candidate of candidates) {
@@ -5321,10 +6459,99 @@ function getOriginalVersionForSong(song, side = "A") {
       youtubeId,
       artist,
       country: matchedCountryText || String(candidate.country || "").trim(),
+      year: normalizeYearValue(match?.song?.releaseYear) || normalizeYearValue(candidate.year),
       sourceSong: match?.song || null,
       sourceSide: match?.side || "A",
       sourceTrack: match?.track || null
     };
+  }
+
+  return null;
+}
+
+function getChartedVersionForOriginalSong(song, side = "A") {
+  if (!song) return null;
+  const normalizedSide = String(side || "A").toUpperCase() === "B" ? "B" : "A";
+  const track = normalizedSide === "B" ? song?.tracks?.[1] : song?.tracks?.[0];
+  const targetYouTubeId = normalizeYouTubeId(track?.youtubeId);
+  if (!targetYouTubeId) return null;
+
+  for (const chartSong of songs) {
+    if (!chartSong || chartSong === song) continue;
+
+    const candidates = [
+      {
+        type: "cover",
+        side: "A",
+        youtubeId: chartSong.coveryoutubeid,
+        title: chartSong.covertitle,
+        artist: chartSong.coverartist,
+        country: chartSong.covercountry,
+        year: chartSong.coveryear ?? chartSong.coverYear
+      },
+      {
+        type: "cover",
+        side: "B",
+        youtubeId: chartSong.coveryoutubeidB,
+        title: chartSong.covertitleB,
+        artist: chartSong.coverartistB,
+        country: chartSong.covercountryB,
+        year: chartSong.coveryearB ?? chartSong.coverYearB
+      },
+      {
+        type: "remix",
+        side: "A",
+        youtubeId: chartSong.remixyoutubeid,
+        title: chartSong.remixtitle,
+        artist: chartSong.remixartist,
+        country: chartSong.remixcountry,
+        year: chartSong.remixyear ?? chartSong.remixYear
+      },
+      {
+        type: "related",
+        side: "A",
+        youtubeId: chartSong.relatedyoutubeid,
+        title: chartSong.relatedtitle,
+        artist: chartSong.relatedartist,
+        country: chartSong.relatedcountry,
+        year: chartSong.relatedyear ?? chartSong.relatedYear
+      },
+      {
+        type: "related",
+        side: "B",
+        youtubeId: chartSong.relatedyoutubeidB,
+        title: chartSong.relatedtitleB,
+        artist: chartSong.relatedartistB,
+        country: chartSong.relatedcountryB,
+        year: chartSong.relatedyearB ?? chartSong.relatedYearB
+      }
+    ];
+
+    for (const candidate of candidates) {
+      if (normalizeYouTubeId(candidate.youtubeId) !== targetYouTubeId) continue;
+
+      const chartSide = candidate.side === "B" ? "B" : "A";
+      const chartTrack = chartSide === "B" ? chartSong?.tracks?.[1] : chartSong?.tracks?.[0];
+      const chartYouTubeId = normalizeYouTubeId(chartTrack?.youtubeId);
+      if (!chartYouTubeId) continue;
+
+      const chartArtists = getArtistsForSide(chartSong, chartSide);
+      const artist = chartArtists.map(d => d.artist).filter(Boolean).join(getSongArtistSeparator(chartSong))
+        || String(candidate.artist || "").trim();
+      const country = chartArtists.map(d => d.country).filter(Boolean)[0] || String(candidate.country || "").trim();
+
+      return {
+        ...candidate,
+        title: chartTrack?.title || String(candidate.title || "").trim(),
+        youtubeId: chartYouTubeId,
+        artist,
+        country,
+        year: normalizeYearValue(chartSong.releaseYear) || normalizeYearValue(candidate.year),
+        chartSong,
+        chartSide,
+        chartTrack
+      };
+    }
   }
 
   return null;
@@ -5697,6 +6924,33 @@ function resolveSongIndexByYearRank(chartYear, rank) {
   return idx;
 }
 
+function resolveChartSongIndex(chartSong) {
+  if (!chartSong) return -1;
+
+  let idx = currentSongList.indexOf(chartSong);
+  if (idx !== -1) return idx;
+
+  idx = resolveSongIndexByYearRank(chartSong.chartYear, chartSong.rank);
+  if (idx !== -1) return idx;
+
+  showAllFilters();
+  return currentSongList.indexOf(chartSong);
+}
+
+function openChartSongTile(chartSong, side = "A") {
+  const songIndex = resolveChartSongIndex(chartSong);
+  if (!Number.isFinite(songIndex) || songIndex < 0) return false;
+
+  showSongModal(songIndex, side, false, true, true);
+  if (isMobileOverlayMode()) {
+    openSelectedSongContextCell();
+    if (typeof window.__goaScrollContextPanelToTop === "function") {
+      window.__goaScrollContextPanelToTop("#song-modal-cell");
+    }
+  }
+  return true;
+}
+
 function bindTopSongButtons(containerSelector = "#info-cell") {
   d3.select(containerSelector).selectAll(".top-song-btn, .top-song-artist-btn").on("click", function() {
     const side = d3.select(this).attr("data-song-side") || "A";
@@ -5742,7 +6996,7 @@ function showTaxonomyPanel(taxKey, resetScroll = true, forceOpen = true) {
           return `
             <li>
               <input type="checkbox" class="genre-toggle" data-genre="${r}" ${genreVisibility[r] !== false ? "checked" : ""}>
-              <span class="clickable-genre" data-genre="${r}">${g ? g.label : r}</span> <span class="genre-count">${formatVisibleTotalCount(visibleCount, totalCount)}</span>
+              ${renderGenreButtonHtml(r, g ? g.label : r)} <span class="genre-count">${formatVisibleTotalCount(visibleCount, totalCount)}</span>
             </li>
           `;
         }).join("")
@@ -5755,7 +7009,7 @@ function showTaxonomyPanel(taxKey, resetScroll = true, forceOpen = true) {
     const headerMetaHtml = `
       <div class="selected-main-row selected-main-row--summary">
         <input type="checkbox" class="taxonomy-toggle" data-taxonomy="${taxKey}" ${taxonomyVisibility[taxKey] !== false ? "checked" : ""}>
-        <span class="genre-badge" style="${getTaxonomyBadgeStyle(info.color)}">${info.label}</span>
+        <span class="genre-badge" style="${getTaxonomyBadgeStyle(info.color, taxKey)}">${info.label}</span>
         <span class="genre-count">${formatVisibleTotalCount(taxonomyCountVisible, taxonomyCountTotal)}</span>
       </div>
     `;
@@ -5846,27 +7100,22 @@ function showTaxonomyPanel(taxKey, resetScroll = true, forceOpen = true) {
     }
 
     // taxonomy badge and related genres list
-    const taxInfo = taxonomy[g.taxonomy];
+    const taxInfo = getTaxonomyInfo(g.taxonomy);
+    const taxAccentColor = getTaxonomyAccentColor(g.taxonomy);
     const taxBadge = taxInfo
-      ? `<span class="genre-badge clickable-taxonomy" style="${getTaxonomyBadgeStyle(taxInfo.color)}" data-taxonomy="${g.taxonomy}">${taxInfo.label}</span>`
-      : `<span class="genre-badge clickable-taxonomy" data-taxonomy="${g.taxonomy}">${g.taxonomy}</span>`;
+      ? `<span class="genre-badge clickable-taxonomy" style="${getTaxonomyBadgeStyle(taxInfo.color, g.taxonomy)}" data-taxonomy="${g.taxonomy}">${taxInfo.label}</span>`
+      : `<span class="genre-badge clickable-taxonomy" style="${getTaxonomyBadgeStyle("", g.taxonomy)}" data-taxonomy="${g.taxonomy}">${g.taxonomy}</span>`;
 
     const relatedHtml = Array.isArray(g.related) && g.related.length
       ? g.related.map(r => `
           <li>
             <input type="checkbox" class="genre-toggle" data-genre="${r}" ${genreVisibility[r] !== false ? "checked" : ""}>
-            <span class="clickable-genre" data-genre="${r}">${genres[r]?.label || r}</span> <span class="genre-count">${formatVisibleTotalCount(visibleSongCountsCache.genres[r] || 0, genreCounts[r] || 0)}</span>
+            ${renderGenreButtonHtml(r, genres[r]?.label || r)} <span class="genre-count">${formatVisibleTotalCount(visibleSongCountsCache.genres[r] || 0, genreCounts[r] || 0)}</span>
           </li>
         `).join("")
       : "";
 
     const relatedSectionHtml = relatedHtml ? `${buildSelectedSectionDividerHtml("Related Genres")}<ul>${relatedHtml}</ul>` : "";
-    const externalLinkIconHtml = `
-      <svg class="external-link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M7 17 17 7"></path>
-        <path d="M9 7h8v8"></path>
-      </svg>
-    `;
     const buildLearnMoreLinkHtml = (href, label) => href
       ? `<li><a class="external-link" href="${href}" target="_blank" rel="noopener noreferrer"><span>${label}</span>${externalLinkIconHtml}</a></li>`
       : "";
@@ -5885,6 +7134,7 @@ function showTaxonomyPanel(taxKey, resetScroll = true, forceOpen = true) {
     `;
 
     const infoBodyHtml = `
+      ${renderSelectedCategoryLineHtml(g.genreGroup)}
       <div class="selected-item-toolbar">
         <button type="button" class="selected-only-toggle" data-only-type="genre" data-genre="${resolvedKey}">${isOnlyVisibleSelected(genreVisibility, resolvedKey) ? "Show all" : "Show only"}</button>
 
@@ -5901,7 +7151,7 @@ function showTaxonomyPanel(taxKey, resetScroll = true, forceOpen = true) {
     panelSelectedState.genres = {
       headerMetaHtml,
       bodyHtml: infoBodyHtml,
-      headerBorderColor: taxInfo?.color || ""
+      headerBorderColor: taxAccentColor
     };
 
     if (forceOpen) {
@@ -5950,6 +7200,7 @@ function showTaxonomyPanel(taxKey, resetScroll = true, forceOpen = true) {
     `;
 
     const infoBodyHtml = `
+      ${renderSelectedCategoryLineHtml(meta?.descriptorGroup)}
       <button type="button" class="selected-only-toggle" data-only-type="descriptor" data-descriptor="${resolvedKey}">${descriptorOnlyLabel}</button>
       <p>${meta?.description || "No info on this descriptor."}</p>
       ${topDescriptorSongsSectionHtml}
@@ -6087,13 +7338,568 @@ function showTaxonomyPanel(taxKey, resetScroll = true, forceOpen = true) {
     }
   }
 
+  function initSiteSearch() {
+    const root = document.getElementById("site-search");
+    const button = document.getElementById("site-search-button");
+    const input = document.getElementById("site-search-input");
+    const clearButton = document.getElementById("site-search-clear");
+    const dropdown = document.getElementById("site-search-dropdown");
+    if (!root || !button || !input || !clearButton || !dropdown) return;
+
+    const index = buildSiteSearchIndex();
+    let activeResultIndex = -1;
+    let activeFilter = "all";
+    const filterOptions = [
+      { key: "all", label: "All" },
+      { key: "song", label: "Tracks" },
+      { key: "genre", label: "Genres" },
+      { key: "descriptor", label: "Descriptors" },
+      { key: "artist", label: "Artists" },
+      { key: "country", label: "Countries" }
+    ];
+
+    const setOpen = (isOpen) => {
+      root.classList.add("is-open");
+      button.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    };
+
+    setOpen(false);
+
+    const clearResults = () => {
+      activeResultIndex = -1;
+      dropdown.innerHTML = "";
+      dropdown.classList.remove("has-results");
+    };
+
+    const syncClearButton = () => {
+      root.classList.toggle("has-value", input.value.trim().length > 0);
+    };
+
+    const setActiveResult = (nextIndex) => {
+      const buttons = Array.from(dropdown.querySelectorAll(".site-search-result"));
+      if (!buttons.length) {
+        activeResultIndex = -1;
+        return;
+      }
+
+      activeResultIndex = Math.min(Math.max(nextIndex, 0), buttons.length - 1);
+      buttons.forEach((btn, index) => {
+        const isActive = index === activeResultIndex;
+        btn.classList.toggle("is-active", isActive);
+        btn.setAttribute("aria-selected", isActive ? "true" : "false");
+        if (isActive) btn.scrollIntoView({ block: "nearest" });
+      });
+    };
+
+    const renderResults = () => {
+      const query = input.value.trim();
+      if (!query) {
+        activeFilter = "all";
+        clearResults();
+        syncClearButton();
+        return;
+      }
+
+      syncClearButton();
+      const results = getSiteSearchResults(index, query);
+      const filteredResults = results.filter((entry) => entryMatchesSearchFilter(entry, activeFilter));
+      dropdown.classList.add("has-results");
+      activeResultIndex = -1;
+
+      dropdown.innerHTML = `
+        ${buildSiteSearchFilterHtml(filterOptions, activeFilter)}
+        <div class="site-search-results-list">
+          ${filteredResults.length
+            ? filteredResults.map((entry, index) => `
+                <button type="button" class="site-search-result" role="option" data-search-result-index="${index}" aria-selected="false">
+                  <span class="site-search-result-title">${highlightSiteSearchText(entry.title, query)}</span>
+                  <span class="site-search-result-meta">${highlightSiteSearchText(entry.meta, query)}</span>
+                  <span class="site-search-result-detail">${highlightSiteSearchText(entry.detail, query)}</span>
+                  ${buildSiteSearchMatchHtml(entry, query)}
+                </button>
+              `).join("")
+            : `<div class="site-search-empty">${escapeHtml(getSearchEmptyMessage(filterOptions, activeFilter, query))}</div>`}
+        </div>
+      `;
+
+      dropdown.querySelectorAll(".site-search-filter-pill").forEach((filterButton) => {
+        filterButton.addEventListener("click", () => {
+          activeFilter = filterButton.getAttribute("data-search-filter") || "all";
+          renderResults();
+        });
+      });
+
+      if (!filteredResults.length) {
+        return;
+      }
+
+      dropdown.querySelectorAll(".site-search-result").forEach((resultButton) => {
+        resultButton.addEventListener("click", () => {
+          const resultIndex = Number(resultButton.getAttribute("data-search-result-index"));
+          const entry = filteredResults[resultIndex];
+          if (!entry) return;
+          openSiteSearchResult(entry);
+          clearResults();
+          input.blur();
+          setOpen(false);
+        });
+      });
+    };
+
+    button.addEventListener("click", () => {
+      setOpen(true);
+      input.focus();
+      renderResults();
+    });
+
+    input.addEventListener("input", () => {
+      setOpen(true);
+      renderResults();
+    });
+
+    clearButton.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      input.value = "";
+      activeFilter = "all";
+      syncClearButton();
+      clearResults();
+      setOpen(true);
+      input.focus();
+    });
+
+    input.addEventListener("focus", () => {
+      setOpen(true);
+      renderResults();
+    });
+
+    input.addEventListener("keydown", (event) => {
+      const resultButtons = Array.from(dropdown.querySelectorAll(".site-search-result"));
+
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        setActiveResult(activeResultIndex < 0 ? 0 : activeResultIndex + 1);
+        return;
+      }
+
+      if (event.key === "ArrowUp") {
+        event.preventDefault();
+        setActiveResult(activeResultIndex < 0 ? resultButtons.length - 1 : activeResultIndex - 1);
+        return;
+      }
+
+      if (event.key === "Enter" && resultButtons.length) {
+        event.preventDefault();
+        const target = resultButtons[activeResultIndex >= 0 ? activeResultIndex : 0];
+        target?.click();
+        return;
+      }
+
+      if (event.key === "Escape") {
+        input.value = "";
+        activeFilter = "all";
+        syncClearButton();
+        clearResults();
+        setOpen(false);
+        input.blur();
+      }
+    });
+
+    document.addEventListener("pointerdown", (event) => {
+      if (root.contains(event.target)) return;
+      clearResults();
+      setOpen(false);
+    });
+  }
+
+  function buildSiteSearchIndex() {
+    const entries = [];
+    const songsByGenre = new Map();
+    const songsByDescriptor = new Map();
+    const songsByTaxonomy = new Map();
+    const songsByCountry = new Map();
+    const songsByArtist = new Map();
+
+    const addToMapList = (map, key, song) => {
+      const cleanKey = String(key || "").trim();
+      if (!cleanKey) return;
+      if (!map.has(cleanKey)) map.set(cleanKey, []);
+      map.get(cleanKey).push(song);
+    };
+
+    songs.forEach((song) => {
+      getAllSongGenres(song).forEach((key) => addToMapList(songsByGenre, key, song));
+      getAllSongDescriptors(song).forEach((key) => addToMapList(songsByDescriptor, key, song));
+      getAllSongTaxonomies(song).forEach((key) => addToMapList(songsByTaxonomy, key, song));
+      (Array.isArray(song.countryCode) ? song.countryCode : []).forEach((key) => addToMapList(songsByCountry, key, song));
+      (Array.isArray(song.artists) ? song.artists : []).forEach((key) => addToMapList(songsByArtist, key, song));
+    });
+
+    songs.forEach((song) => {
+      const tracks = Array.isArray(song.tracks) ? song.tracks : [];
+      tracks.forEach((track, index) => {
+        if (!track?.title && !track?.youtubeId) return;
+        const side = index === 1 ? "B" : "A";
+        const title = track.title || getSongTitleForSides(song, [side]);
+        const artistsForSide = getArtistsForSide(song, side).map((entry) => entry.artist).filter(Boolean);
+        const artistsText = artistsForSide.join(getSongArtistSeparator(song)) || (Array.isArray(song.artists) ? song.artists : []).join(getSongArtistSeparator(song));
+        const meta = `Track - ${artistsText || "Unknown artist"} - #${song.rank} in ${song.chartYear}`;
+        const ownSearchText = buildSongOwnSearchText(song, side);
+        entries.push(createSiteSearchEntry({
+          type: "song",
+          key: `${song.chartYear}-${song.rank}-${side}`,
+          title,
+          meta,
+          detail: buildSongSearchDetail(song, side),
+          payload: { year: song.chartYear, rank: song.rank, side },
+          labelText: [title, artistsText].join(" "),
+          descriptionText: ownSearchText,
+          relatedText: ownSearchText
+        }));
+      });
+    });
+
+    allGenresList.forEach((key) => {
+      const meta = genres[key] || {};
+      const relatedSongs = songsByGenre.get(key) || [];
+      entries.push(createSiteSearchEntry({
+        type: "genre",
+        key,
+        title: meta.label || key,
+        meta: `Genre - ${genreCounts[key] || 0} songs`,
+        detail: [taxonomy[meta.taxonomy]?.label, meta.description].filter(Boolean).join(" - "),
+        payload: { key },
+        labelText: [key, meta.label].join(" "),
+        descriptionText: [
+          meta.description,
+          flattenSearchValue(meta.genreGroup),
+          taxonomy[meta.taxonomy]?.label,
+          taxonomy[meta.taxonomy]?.description
+        ].join(" ")
+      }));
+    });
+
+    allDescriptorsList.forEach((key) => {
+      const meta = descriptors[key] || {};
+      const relatedSongs = songsByDescriptor.get(key) || [];
+      const descriptorType = getDescriptorSearchType(meta);
+      const countText = formatSongCount(descriptorCounts[key] || 0);
+      entries.push(createSiteSearchEntry({
+        type: "descriptor",
+        key,
+        title: key,
+        meta: ["Descriptor", descriptorType, countText].filter(Boolean).join(" - "),
+        detail: meta.description || "",
+        payload: { key },
+        labelText: key,
+        descriptionText: [
+          flattenSearchValue(meta),
+          flattenSearchValue(meta.descriptorGroup),
+          flattenSearchValue(meta.descriptorSubgroup)
+        ].join(" ")
+      }));
+    });
+
+    Object.keys(taxonomy).forEach((key) => {
+      const meta = taxonomy[key] || {};
+      const relatedSongs = songsByTaxonomy.get(key) || [];
+      entries.push(createSiteSearchEntry({
+        type: "taxonomy",
+        key,
+        title: meta.label || key,
+        meta: `Category - ${relatedSongs.length} songs`,
+        detail: meta.description || "",
+        payload: { key },
+        labelText: [key, meta.label].join(" "),
+        descriptionText: [meta.description, flattenSearchValue(meta.related)].join(" ")
+      }));
+    });
+
+    Object.keys(countryVisibility).sort((a, b) => a.localeCompare(b)).forEach((key) => {
+      const relatedSongs = songsByCountry.get(key) || [];
+      entries.push(createSiteSearchEntry({
+        type: "country",
+        key,
+        title: key,
+        meta: `Country - ${relatedSongs.length} songs`,
+        detail: `Songs featuring artists from ${key}`,
+        payload: { key },
+        labelText: key,
+        descriptionText: `Songs featuring artists from ${key}`
+      }));
+    });
+
+    Object.keys(artistVisibility).sort((a, b) => a.localeCompare(b)).forEach((key) => {
+      const relatedSongs = songsByArtist.get(key) || [];
+      entries.push(createSiteSearchEntry({
+        type: "artist",
+        key,
+        title: key,
+        meta: `Artist - ${relatedSongs.length} songs`,
+        detail: buildArtistSearchDetail(relatedSongs),
+        payload: { key },
+        labelText: key,
+        descriptionText: buildArtistSearchDetail(relatedSongs)
+      }));
+    });
+
+    return entries;
+  }
+
+  function buildSiteSearchFilterHtml(options, activeKey) {
+    return `
+      <div class="site-search-filters" role="group" aria-label="Filter search results">
+        ${options.map((option) => `
+          <button type="button"
+                  class="site-search-filter-pill${option.key === activeKey ? " is-active" : ""}"
+                  data-search-filter="${option.key}"
+                  aria-pressed="${option.key === activeKey ? "true" : "false"}">
+            ${escapeHtml(option.label)}
+          </button>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function getSearchFilterLabel(options, key) {
+    return options.find((option) => option.key === key)?.label || "All";
+  }
+
+  function getDescriptorSearchType(meta) {
+    const groups = Array.isArray(meta?.descriptorGroup)
+      ? meta.descriptorGroup
+      : (meta?.descriptorGroup ? [meta.descriptorGroup] : []);
+    return groups.map((group) => String(group || "").trim()).filter(Boolean).join(", ");
+  }
+
+  function formatSongCount(count) {
+    const safeCount = Number(count) || 0;
+    return `${safeCount} ${safeCount === 1 ? "song" : "songs"}`;
+  }
+
+  function getSearchEmptyMessage(options, activeKey, query) {
+    if (activeKey === "all") return `No results for "${query}".`;
+    return `No ${getSearchFilterLabel(options, activeKey).toLowerCase()} results for "${query}".`;
+  }
+
+  function entryMatchesSearchFilter(entry, filterKey) {
+    if (!entry || filterKey === "all") return true;
+    if (filterKey === "genre") return entry.type === "genre" || entry.type === "taxonomy";
+    return entry.type === filterKey;
+  }
+
+  function createSiteSearchEntry(entry) {
+    const normalizedTitle = normalizeSearchText(entry.title || entry.labelText || "");
+    const normalizedLabel = normalizeSearchText(entry.labelText || entry.title);
+    const normalizedDescription = normalizeSearchText([entry.descriptionText, entry.detail].join(" "));
+    const normalizedRelated = normalizeSearchText([entry.relatedText, entry.meta].join(" "));
+    const normalizedText = normalizeSearchText([normalizedLabel, normalizedDescription, normalizedRelated].join(" "));
+    return {
+      ...entry,
+      normalizedTitle,
+      normalizedLabel,
+      normalizedDescription,
+      normalizedRelated,
+      normalizedText,
+      titleTokens: tokenizeSearchText(normalizedTitle),
+      labelTokens: tokenizeSearchText(normalizedLabel),
+      descriptionTokens: tokenizeSearchText(normalizedDescription),
+      relatedTokens: tokenizeSearchText(normalizedRelated),
+      textTokens: tokenizeSearchText(normalizedText)
+    };
+  }
+
+  function getSiteSearchResults(index, query) {
+    const normalizedQuery = normalizeSearchText(query);
+    const terms = normalizedQuery.split(" ").filter(Boolean);
+    if (!terms.length) return [];
+    if (normalizedQuery === "full list") return sortSiteSearchEntries(index);
+
+    return index
+      .map((entry) => ({
+        entry,
+        score: scoreSiteSearchEntry(entry, normalizedQuery, terms)
+      }))
+      .filter((result) => result.score > 0)
+      .sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        const typeOrder = { song: 0, artist: 1, genre: 2, descriptor: 3, country: 4, taxonomy: 5 };
+        const typeDiff = (typeOrder[a.entry.type] ?? 9) - (typeOrder[b.entry.type] ?? 9);
+        if (typeDiff !== 0) return typeDiff;
+        return a.entry.title.localeCompare(b.entry.title);
+      })
+      .map((result) => result.entry);
+  }
+
+  function sortSiteSearchEntries(entries) {
+    const typeOrder = { song: 0, artist: 1, genre: 2, descriptor: 3, country: 4, taxonomy: 5 };
+    return [...entries].sort((a, b) => {
+      const typeDiff = (typeOrder[a.type] ?? 9) - (typeOrder[b.type] ?? 9);
+      if (typeDiff !== 0) return typeDiff;
+      return a.title.localeCompare(b.title);
+    });
+  }
+
+  function scoreSiteSearchEntry(entry, query, terms) {
+    let score = 0;
+    const title = entry.normalizedTitle;
+    const label = entry.normalizedLabel;
+    const titleTokens = entry.titleTokens || [];
+    const labelTokens = entry.labelTokens || [];
+    const descriptionTokens = entry.descriptionTokens || [];
+    const relatedTokens = entry.relatedTokens || [];
+    const textTokens = entry.textTokens || [];
+    const allTermsMatch = terms.every((term) => (
+      textTokens.includes(term) || textTokens.some((word) => word.startsWith(term))
+    ));
+    if (!allTermsMatch) return 0;
+
+    if (title === query) score += 10000;
+    else if (label === query) score += 9000;
+    else if (title.startsWith(query)) score += 8000;
+    else if (hasSearchPhraseAtStart(titleTokens, terms)) score += 7000;
+    else if (hasSearchPhrase(titleTokens, terms)) score += 6000;
+    else if (label.startsWith(query)) score += 5000;
+    else if (hasSearchPhrase(labelTokens, terms)) score += 4000;
+    else if (hasSearchPhrase(descriptionTokens, terms)) score += 54;
+    else if (hasSearchPhrase(relatedTokens, terms)) score += 22;
+
+    terms.forEach((term) => {
+      const titleWhole = titleTokens.includes(term);
+      const labelWhole = labelTokens.includes(term);
+      const descriptionWhole = descriptionTokens.includes(term);
+      const relatedWhole = relatedTokens.includes(term);
+      const titlePrefix = titleTokens.some((word) => word.startsWith(term));
+      const labelPrefix = labelTokens.some((word) => word.startsWith(term));
+      const descriptionPrefix = descriptionTokens.some((word) => word.startsWith(term));
+      const relatedPrefix = relatedTokens.some((word) => word.startsWith(term));
+
+      if (titleWhole) score += 500;
+      else if (titlePrefix) score += 300;
+
+      if (labelWhole) score += 46;
+      else if (labelPrefix) score += 28;
+
+      if (descriptionWhole) score += 26;
+      else if (descriptionPrefix) score += 14;
+
+      if (relatedWhole) score += 8;
+      else if (relatedPrefix) score += 3;
+    });
+
+    if (entry.type === "song") score += 6;
+    return score;
+  }
+
+  function normalizeSearchText(value) {
+    return String(value ?? "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
+  }
+
+  function tokenizeSearchText(value) {
+    const normalized = String(value || "").trim();
+    return normalized ? normalized.split(/\s+/).filter(Boolean) : [];
+  }
+
+  function hasSearchPhrase(tokens, terms) {
+    if (!Array.isArray(tokens) || !Array.isArray(terms) || !tokens.length || !terms.length) return false;
+    for (let i = 0; i <= tokens.length - terms.length; i += 1) {
+      const matches = terms.every((term, termIndex) => tokens[i + termIndex] === term);
+      if (matches) return true;
+    }
+    return false;
+  }
+
+  function hasSearchPhraseAtStart(tokens, terms) {
+    if (!Array.isArray(tokens) || !Array.isArray(terms) || tokens.length < terms.length || !terms.length) return false;
+    return terms.every((term, index) => tokens[index] === term);
+  }
+
+  function flattenSearchValue(value) {
+    if (value == null) return "";
+    if (Array.isArray(value)) return value.map(flattenSearchValue).join(" ");
+    if (typeof value === "object") return Object.values(value).map(flattenSearchValue).join(" ");
+    return String(value);
+  }
+
+  function buildSongOwnSearchText(song, side = "A") {
+    const normalizedSide = String(side || "A").toUpperCase() === "B" ? "B" : "A";
+    const track = normalizedSide === "B" ? song?.tracks?.[1] : song?.tracks?.[0];
+    const genresForSide = getSongGenresForSide(song, normalizedSide);
+    const descriptorsForSide = getSongDescriptorsForSide(song, normalizedSide);
+    const taxonomyKey = getSongTaxonomyForSide(song, normalizedSide);
+    const ratings = getSongRatingsForSide(song, normalizedSide);
+
+    return [
+      song?.id,
+      song?.chartYear,
+      song?.releaseYear,
+      song?.rank,
+      song?.peakPos,
+      song?.weeksOnChart,
+      flattenSearchValue(track),
+      flattenSearchValue(getArtistsForSide(song, normalizedSide).map(d => d.artist)),
+      flattenSearchValue(getArtistsForSide(song, normalizedSide).map(d => d.country)),
+      genresForSide.primarygenre,
+      flattenSearchValue(genresForSide.subgenres),
+      flattenSearchValue(descriptorsForSide),
+      taxonomyKey,
+      taxonomy[taxonomyKey]?.label,
+      taxonomy[taxonomyKey]?.description,
+      flattenSearchValue(ratings)
+    ].join(" ");
+  }
+
+  function buildSongSearchDetail(song, side = "A") {
+    const genresForSide = getSongGenresForSide(song, side);
+    const genreText = [genresForSide.primarygenre, ...(genresForSide.subgenres || [])].filter(Boolean).slice(0, 3).join(", ");
+    const releasedText = song?.releaseYear ? `Released ${song.releaseYear}` : "";
+    return [releasedText, genreText].filter(Boolean).join(" - ");
+  }
+
+  function buildArtistSearchDetail(songList) {
+    const years = Array.from(new Set((Array.isArray(songList) ? songList : []).map((song) => song.chartYear).filter(Boolean))).sort((a, b) => a - b);
+    if (!years.length) return "";
+    const first = years[0];
+    const last = years[years.length - 1];
+    return first === last ? `Chart year ${first}` : `Chart years ${first}-${last}`;
+  }
+
+  function openSiteSearchResult(entry) {
+    if (!entry) return;
+
+    if (entry.type === "song") {
+      const { year, rank, side } = entry.payload || {};
+      const songIndex = resolveSongIndexByYearRank(year, rank);
+      if (!Number.isFinite(songIndex) || songIndex < 0) return;
+      showSongModal(songIndex, side || "A", false, true, true);
+      openSelectedSongContextCell();
+      return;
+    }
+
+    if (entry.type === "genre") showGenrePanel(entry.payload?.key || entry.key);
+    else if (entry.type === "descriptor") showDescriptorPanel(entry.payload?.key || entry.key);
+    else if (entry.type === "taxonomy") showTaxonomyPanel(entry.payload?.key || entry.key);
+    else if (entry.type === "country") showCountryPanel(entry.payload?.key || entry.key);
+    else if (entry.type === "artist") showArtistPanel(entry.payload?.key || entry.key);
+
+    if (isMobileOverlayMode() && typeof window.__goaSetMenuOpen === "function") {
+      window.__goaSetMenuOpen(true);
+    }
+  }
+
   });
-// Menu overlay open/close logic with icon animation
+// Menu overlay open/close logic
 (function() {
 document.addEventListener('DOMContentLoaded', function() {
 const menuBtn = document.getElementById('menu-toggle');
 const menuOverlay = document.getElementById('menu-overlay');
 if (!menuBtn || !menuOverlay) return;
+const menuIconImage = menuBtn.querySelector('.menu-icon-image');
 
 let showMenu = false;
 
@@ -6114,6 +7920,7 @@ function setMenuOpen(nextOpen, { resetScroll = true } = {}) {
     }
     menuBtn.classList.add('open');
     menuBtn.setAttribute('aria-label', 'Close menu');
+    if (menuIconImage) menuIconImage.src = 'SVG/Close.svg';
     document.body.classList.add('no-scroll');
     showMenu = true;
     return;
@@ -6122,6 +7929,7 @@ function setMenuOpen(nextOpen, { resetScroll = true } = {}) {
   menuOverlay.style.display = 'none';
   menuBtn.classList.remove('open');
   menuBtn.setAttribute('aria-label', 'Open menu');
+  if (menuIconImage) menuIconImage.src = 'SVG/Menu.svg';
   document.body.classList.remove('no-scroll');
   showMenu = false;
 }
@@ -6154,6 +7962,8 @@ const contextColumn = document.querySelector(".context-column");
 const contextNav = document.querySelector(".context-nav");
 const contextPanels = document.querySelector(".context-panels");
 const headerContent = document.querySelector(".header-content");
+const headerActions = document.querySelector(".header-actions");
+const siteSearch = document.querySelector(".site-search");
 const overlayPanel = document.querySelector(".menu-overlay-panel");
 const mainContainer = document.querySelector(".main-container");
 const chartArea = document.querySelector(".chart-area");
@@ -6257,6 +8067,9 @@ function initPanelResizer() {
 function moveContextColumn() {
   const isMobile = !isDesktopSidePanelLayout();
   if (isMobile) {
+    if (siteSearch && headerActions && siteSearch.parentElement !== headerActions) {
+      headerActions.insertBefore(siteSearch, headerActions.firstChild);
+    }
     if (contextNav && headerContent && contextNav.parentElement !== headerContent) {
       headerContent.appendChild(contextNav);
     }
@@ -6264,6 +8077,9 @@ function moveContextColumn() {
       overlayPanel.appendChild(contextColumn);
     }
   } else {
+    if (siteSearch && headerActions && siteSearch.parentElement !== headerActions) {
+      headerActions.insertBefore(siteSearch, headerActions.firstChild);
+    }
     if (contextNav && contextPanels && contextNav.parentElement !== contextColumn) {
       contextColumn.insertBefore(contextNav, contextPanels);
     }
@@ -6296,6 +8112,7 @@ const SCROLL_TARGET_SELECTOR = [
   ".context-panels",
   ".context-panels .accordion-body",
   "#song-modal-cell .song-body-content",
+  ".site-search-dropdown",
   ".menu-overlay",
   ".menu-overlay-panel",
   ".menu-overlay-panel .context-column"
