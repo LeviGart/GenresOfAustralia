@@ -4,7 +4,7 @@ body {
 }
 
 body {
-  font-family: "space-grotesk", sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   /*font-family: "tablet-gothic";*/
   font-weight: var(--type-body-weight);
   font-style: normal;
@@ -52,8 +52,8 @@ body {
   --type-body-size: 1.2rem;
   --type-small-size: 1rem;
   --type-body-weight: 300;
-  --type-bold-weight: 600;
-  --type-large-weight: 800;
+  --type-bold-weight: 500;
+  --type-large-weight: 700;
 
   --site-background: var(--color-bg);
   --header-sticky-offset: 80px;
@@ -712,7 +712,7 @@ body.no-scroll {
 .panel-heading-title {
   margin: 0;
   color: var(--color-fg);
-  font-family: "space-grotesk", sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: var(--type-body-size);
   font-weight: var(--type-bold-weight);
   line-height: 1.15;
@@ -774,7 +774,7 @@ body.no-scroll {
 }
 
 .selected-main-label {
-  font-family: "space-grotesk", sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   font-weight: var(--type-bold-weight);
   font-size: var(--type-body-size);
   line-height: 1.2;
@@ -782,7 +782,7 @@ body.no-scroll {
 
 .selected-main-category {
   display: block;
-  font-family: "space-grotesk", sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: var(--type-small-size);
   font-weight: var(--type-body-weight);
   line-height: 1.15;
@@ -849,7 +849,7 @@ body.no-scroll {
 }
 
 .organized-group-title {
-  font-family: "space-grotesk", sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   font-weight: var(--type-bold-weight);
   font-size: var(--type-body-size);
   text-align: left;
@@ -860,7 +860,7 @@ body.no-scroll {
 }
 
 .organized-descriptor-group-title {
-  font-family: "space-grotesk", sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   font-weight: var(--type-bold-weight);
   font-size: var(--type-body-size);
   text-align: left;
@@ -978,7 +978,7 @@ body.no-scroll {
 }
 
 .organized-descriptor-subgroup-title {
-  font-family: "space-grotesk", sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   font-weight: var(--type-bold-weight);
   font-size: var(--type-body-size);
   text-align: left;
@@ -1107,6 +1107,9 @@ body.no-scroll {
 #song-modal-cell .song-side-toggle-row,
 #song-modal-cell .song-original-toggle-row {
   margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 #song-modal-cell .song-media-links {
@@ -1859,7 +1862,7 @@ body.no-scroll {
 
 
 p {
-  font-family: "space-grotesk", sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   font-weight: var(--type-body-weight);
   font-style: normal;
   font-size: var(--type-body-size);
@@ -2038,9 +2041,8 @@ p {
   list-style: none;
   padding: 0;
   margin: 10px 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  display: grid;
+  gap: 0;
 }
 
 .top-song-row {
@@ -2058,24 +2060,41 @@ p {
 
 .top-song-row-content {
   display: grid;
-  grid-template-columns: 1.6em minmax(0, 1fr);
-  align-items: flex-start;
-  column-gap: 6px;
+  grid-template-columns: 2em minmax(0, 1fr);
+  align-items: center;
+  column-gap: 10px;
+  width: 100%;
+  border-bottom: 1px solid rgba(var(--color-fg-rgb), 0.16);
+  background: transparent;
+  color: var(--color-fg);
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+.top-song-row-content:hover,
+.top-song-row-content:focus-within {
+  background: rgba(var(--color-fg-rgb), 0.12);
+  color: var(--color-fg-strong);
+}
+
+.top-song-row-content:focus-visible {
+  outline: none;
 }
 
 .top-song-rank {
   color: var(--color-fg);
   font-size: var(--type-small-size);
-  line-height: 1.2;
+  line-height: 1;
   opacity: 0.75;
   font-variant-numeric: tabular-nums;
-  text-align: right;
+  text-align: center;
+  align-self: center;
 }
 
 .top-song-main {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
   flex: 1 1 auto;
   min-width: 0;
 }
@@ -2106,8 +2125,6 @@ p {
   all: unset;
   cursor: pointer;
   color: var(--color-fg);
-  text-decoration: underline;
-  text-underline-offset: 3px;
   font-size: var(--type-small-size);
   opacity: 0.8;
   min-width: 0;
@@ -2141,8 +2158,8 @@ p {
   all: unset;
   cursor: pointer;
   color: var(--color-fg);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  font-weight: var(--type-bold-weight);
+  line-height: 1.2;
   flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
@@ -2164,10 +2181,10 @@ p {
 }
 
 .top-song-meta {
-  margin-top: 4px;
   display: block;
   font-size: var(--type-small-size);
   opacity: 0.75;
+  line-height: 1.25;
   white-space: normal;
 }
 
@@ -2192,7 +2209,7 @@ p {
 }
 
 h1 {
-  font-family: "space-grotesk", sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   font-weight: var(--type-bold-weight);
   font-style: normal;
   font-size: var(--type-large-size);
@@ -2200,7 +2217,7 @@ h1 {
 }
 
 h2 {
-  font-family: "space-grotesk", sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   font-weight: var(--type-bold-weight);
   font-style: normal;
   font-size: var(--type-body-size);
@@ -2730,7 +2747,6 @@ td:hover {
   font-size: var(--type-large-size);
   line-height: 1.05;
   font-weight: var(--type-large-weight);
-  text-transform: uppercase;
   max-width: 100%;
   white-space: normal;
   overflow: visible;
@@ -2754,7 +2770,7 @@ td:hover {
 }
 .modal-controls button {
   all: unset;                         
-  font-family: "space-grotesk", sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   font-weight: var(--type-body-weight);
   font-size: var(--type-body-size);
   line-height: 1.4;
