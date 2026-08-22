@@ -33,7 +33,8 @@
   "singleRatingA": { "score": 2.51, "votes": 12 },
   "trackRatingA": { "score": 2.82, "votes": 2 },
   "singleRatingB": { "score": 2.48, "votes": 14 },
-  "trackRatingB": { "score": 2.5, "votes": 2 }
+  "trackRatingB": { "score": 2.5, "votes": 2 },
+  "coveryoutubeid":"CdVAoCP8uPY"
 },
 
 {
@@ -65,6 +66,7 @@
   "weeksOnChart": 7,
   "singleRatingA": { "score": 3.22, "votes": 48 },
   "trackRatingA": { "score": null, "votes": null }
+
 },
 {
   "id": "1954-3",
@@ -124,7 +126,12 @@
   "peakPos": 1,
   "weeksOnChart": 4,
   "singleRatingA": { "score": 3.27, "votes": 31 },
-  "trackRatingA": { "score": 3.38, "votes": 15 }
+  "trackRatingA": { "score": 3.38, "votes": 15 },
+  "coverartist": "Frankie Laine",
+  "coveryear": 1953,
+  "covercountry": "USA",
+  "covertitle": "Answer Me, Lord Above (Mutterlein)",
+  "coveryoutubeid": "00uPMWDEeZE"
 },
 {
   "id": "1954-5",
@@ -158,7 +165,8 @@
   "singleRatingA": { "score": 3.20, "votes": 188},
   "trackRatingA": { "score": 3.20, "votes": 36 },
   "singleRatingB": { "score": 3.87, "votes": 724 },
-  "trackRatingB": { "score": 4.14, "votes": 179 }
+  "trackRatingB": { "score": 4.14, "votes": 179 },
+  "coveryoutubeid": "SBgQezOF8kY"
 },
 {
   "id": "1954-6",
@@ -221,7 +229,8 @@
   "singleRatingA": { "score": 3.62, "votes": 101 },
   "trackRatingA": { "score": 3.65, "votes": 17 },
   "singleRatingB": { "score": 3.35, "votes": 3 },
-  "trackRatingB": { "score": null, "votes": null }
+  "trackRatingB": { "score": null, "votes": null },
+  "coverByoutubeid": "aZRn4auk4PQ"
 },
 {
   "id": "1954-8",
@@ -247,14 +256,15 @@
   "genretaxonomy": "jazztraditionalpop",
   "primarygenre": "Traditional Pop",
   "subgenres": ["Easy Listening"],
-  "descriptors": ["male vocalist", "sentimental", "melodic", "longing", "warm", "family", "nostalgia", "cover", "crooning", "lush", "soft", "smooth", "bittersweet", "melancholic"],
+  "descriptors": ["male vocalist", "sentimental", "melodic", "longing", "warm", "family", "nostalgia", "crooning", "lush", "soft", "smooth", "bittersweet", "melancholic"],
   "descriptorsB": ["instrumental", "sentimental", "melodic", "longing", "warm", "family", "nostalgia", "cover", "lush", "bittersweet", "melancholic", "soft"],
   "peakPos": 1,
   "weeksOnChart": 4,
   "singleRatingA": { "score": 1.92, "votes": 49 },
   "trackRatingA": { "score": 2.41, "votes": 5 },
   "singleRatingB": { "score": 2.68, "votes": 50 },
-  "trackRatingB": { "score": 2.50, "votes": 12 }
+  "trackRatingB": { "score": 2.50, "votes": 12 },
+  "coverByoutubeid": "6dWOsP_wly0"
 },
 {
   "id": "1954-9",
@@ -312,13 +322,14 @@
   "subgenres": ["Orchestral Music", "Lounge"],
   "GenresB": ["Easy Listening", "Traditional Pop", "Vocal Jazz", "Standards"],
   "descriptors": ["instrumental", "lush", "peaceful", "aquatic", "nature", "cover", "warm", "atmospheric", "soft", "sentimental", "nocturnal", "melodic"],
-  "descriptorsB": ["male vocalist", "sentimental", "melodic", "love", "longing", "warm", "evening", "ballad", "romantic", "poetic", "lush", "crooning", "cover", "smooth", "soft", "bittersweet", "nocturnal"],  
+  "descriptorsB": ["male vocalist", "sentimental", "melodic", "love", "longing", "warm", "evening", "ballad", "romantic", "poetic", "lush", "crooning", "smooth", "soft", "bittersweet", "nocturnal"],  
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 3.09, "votes": 20 },
   "trackRatingA": { "score": 2.78, "votes": 4 },
   "singleRatingB": { "score": 3.33, "votes": 2 },
-  "trackRatingB": { "score": 3.73, "votes": 3 }
+  "trackRatingB": { "score": 3.73, "votes": 3 },
+  "coveryoutubeid": "Ds44CO6J6qE"
 },
 {
   "id": "1954-11",
@@ -352,7 +363,18 @@
   "singleRatingA": { "score": 2.73, "votes": 24 },
   "trackRatingA": { "score": 3.00, "votes": 2 },
   "singleRatingB": { "score": 2.47, "votes": 15 },
-  "trackRatingB": { "score": 1.51, "votes": 3 }
+  "trackRatingB": { "score": 1.51, "votes": 3 },
+    "coverartist": "Francis Lemarque",
+  "coveryear": 1954,
+  "covercountry": "France",
+  "covertitle": "Le Petit cordonnier",
+  "coveryoutubeid": "_Ttmi1TVQ-k",
+    "coverBartist": "Francis Lemarque",
+    "coverByear": 1954,
+  "coverBcountry": "France",
+  "coverBtitle": "Le Petit cordonnier",
+  "coverByoutubeid": "_Ttmi1TVQ-k"
+  
 },
 {
   "id": "1954-12",
@@ -409,14 +431,15 @@
   "primarygenre": "Standards",
   "subgenres": ["Traditional Pop", "Easy Listening", "Film Soundtrack"],
   "descriptors": ["male vocalist", "crooning", "melodic", "melodic", "optimistic", "money", "warm", "evening", "romantic", "sentimental", "longing", "bittersweet", "passionate", "poetic", "poetic", "smooth", "lush", "soft", "ballad", "anthemic"],
-  "descriptorsB": ["male vocalist", "vocal group", "melodic", "melodic", "optimistic", "money", "warm", "evening", "romantic", "sentimental", "longing", "bittersweet", "passionate", "poetic", "poetic", "smooth", "lush", "soft", "ballad", "anthemic"],
+  "descriptorsB": ["male vocalist", "vocal group", "melodic", "melodic", "optimistic", "money", "warm", "evening", "romantic", "sentimental", "longing", "bittersweet", "passionate", "poetic", "poetic", "smooth", "lush", "soft", "ballad", "anthemic", "cover"],
   "GenresB":["Standards", "Traditional Pop", "Easy Listening", "Vocal Group"],
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 3.22, "votes": 90 },
   "trackRatingA": { "score": 3.39, "votes": 39 },
   "singleRatingB": { "score": 2.76, "votes": 46 },
-  "trackRatingB": { "score": 2.74, "votes": 8 }
+  "trackRatingB": { "score": 2.74, "votes": 8 },
+  "coverByoutubeid": "B1FZpyUfM5g"
 },
 {
   "id": "1954-14",
@@ -446,7 +469,12 @@
   "peakPos": 1,
   "weeksOnChart": 1,
   "singleRatingA": { "score": 3.60, "votes": 102 },
-  "trackRatingA": { "score": 3.52, "votes": 24 }
+  "trackRatingA": { "score": 3.52, "votes": 24 },
+  "coverartist": "Pablo Beltrán Ruiz",
+  "coveryear": 1953,
+  "covercountry": "Mexico",
+  "covertitle": "¿Quién será?",
+  "coveryoutubeid": "hti_DB9nyZM"
 },
 {
   "id": "1954-15",
@@ -472,7 +500,7 @@
   "genretaxonomy": "jazztraditionalpop",
   "primarygenre": "Opera",
   "subgenres": ["Traditional Pop", "Classical Crossover", "Easy Listening", "Standards"],
-  "descriptors": ["male vocalist", "choral", "orchestral", "longing", "lush", "romantic", "passionate", "melodic", "sentimental", "theatrical", "triumphant", "warm", "cover"],
+  "descriptors": ["male vocalist", "choral", "orchestral", "longing", "lush", "romantic", "passionate", "melodic", "sentimental", "theatrical", "triumphant", "warm"],
   "peakPos": 1,
   "weeksOnChart": 8,
   "singleRatingA": { "score": 2.29, "votes": 55 },
@@ -509,7 +537,8 @@
   "singleRatingA": { "score": 2.19, "votes": 41 },
   "trackRatingA": { "score": null, "votes": null },
   "singleRatingB": { "score": 3.13, "votes": 7 },
-  "trackRatingB": { "score": null, "votes": null }
+  "trackRatingB": { "score": null, "votes": null },
+  "coverByoutubeid": "ksfUG6zHBgc"
 },
 {
   "id": "1955-2",
@@ -539,7 +568,12 @@
   "peakPos": 1,
   "weeksOnChart": 6,
   "singleRatingA": { "score": 3.80, "votes": 898 },
-  "trackRatingA": { "score": 4.08, "votes": 235 }
+  "trackRatingA": { "score": 4.08, "votes": 235 },
+  "coverartist": "Sonny Dae & His Knights",
+  "coveryear": 1954,
+  "covercountry": "USA",
+  "covertitle": "Rock Around the Clock",
+  "coveryoutubeid": "J61wRKVq26k"
 },
 {
   "id": "1955-3",
@@ -573,7 +607,17 @@
   "singleRatingA": { "score": 2.24, "votes": 16 },
   "trackRatingA": { "score": null, "votes": null },
   "singleRatingB": { "score": 2.78, "votes": 27 },
-  "trackRatingB": { "score": 2.53, "votes": 5 }
+  "trackRatingB": { "score": 2.53, "votes": 5 },
+  "coverartist": "Hans Engelmann",
+  "coveryear": 1903,
+  "covercountry": "Germany",
+  "covertitle": "Melody of Love",
+  "coveryoutubeid": "-mi5wOENc8w",
+    "coverBartist": "Hans Engelmann",
+  "coverByear": 1903,
+  "coverBcountry": "Germany",
+  "coverBtitle": "Melody of Love",
+  "coverByoutubeid": "-mi5wOENc8w"
 },
 {
   "id": "1955-4",
@@ -607,7 +651,17 @@
   "singleRatingA": { "score": 2.95, "votes": 50 },
   "trackRatingA": { "score": 3.43, "votes": 8 },
   "singleRatingB": { "score": 3.11, "votes": 67 },
-  "trackRatingB": { "score": 2.99, "votes": 14 }
+  "trackRatingB": { "score": 2.99, "votes": 14 },
+  "coverartist": "Todd Duncan",
+  "coveryear": 1955,
+  "covercountry": "USA",
+  "covertitle": "Unchained Melody",
+  "coveryoutubeid": "G11mDi_LXe8",
+  "coverBartist": "Todd Duncan",
+  "coverByear": 1955,
+  "coverBcountry": "USA",
+  "coverBtitle": "Unchained Melody",
+  "coverByoutubeid": "G11mDi_LXe8"
 },
 {
   "id": "1955-5",
@@ -667,7 +721,12 @@
   "peakPos": 1,
   "weeksOnChart": 3,
   "singleRatingA": { "score": 2.99, "votes": 71 },
-  "trackRatingA": { "score": 3.14, "votes": 22 }
+  "trackRatingA": { "score": 3.14, "votes": 22 },
+  "coverartist": "Cast of Kismet",
+  "coveryear": 1953,
+  "covercountry": "USA",
+  "covertitle": "Stranger in Paradise",
+  "coveryoutubeid": "rcMhAKq0dMI"
 },
 {
   "id": "1955-7",
@@ -701,7 +760,8 @@
   "singleRatingA": { "score": 3.77, "votes": 807 },
   "trackRatingA": { "score": 4.05, "votes": 167 },
   "singleRatingB": { "score": 3.28, "votes": 40 },
-  "trackRatingB": { "score": 3.19, "votes": 5 }
+  "trackRatingB": { "score": 3.19, "votes": 5 },
+  "coverByoutubeid": "CX45pYvxDiA"
 },
 {
   "id": "1955-8",
@@ -734,7 +794,8 @@
   "singleRatingA": { "score": 2.34, "votes": 42 },
   "trackRatingA": { "score": 3.13, "votes": 7 },
   "singleRatingB": { "score": 3.05, "votes": 18 },
-  "trackRatingB": { "score": 2.82, "votes": 3 }
+  "trackRatingB": { "score": 2.82, "votes": 3 },
+  "coverByoutubeid": "K4GwQPX53DQ"
 },
 {
   "id": "1955-9",
@@ -768,7 +829,8 @@
   "singleRatingA": { "score": 2.70, "votes": 28 },
   "trackRatingA": { "score": 3.04, "votes": 7 },
   "singleRatingB": { "score": 2.70, "votes": 31 },
-  "trackRatingB": { "score": 2.77, "votes": 3 }
+  "trackRatingB": { "score": 2.77, "votes": 3 },
+  "coverByoutubeid": "16o4Ua1kCaM"
 },
 {
   "id": "1955-10",
@@ -802,7 +864,17 @@
   "singleRatingA": { "score": 3.30, "votes": 117 },
   "trackRatingA": { "score": 3.44, "votes": 28 },
   "singleRatingB": { "score": 3.10, "votes": 7 },
-  "trackRatingB": { "score": 3.76, "votes": 2 }
+  "trackRatingB": { "score": 3.76, "votes": 2 },
+    "coverartist": "Louiguy",
+    "coveryear": 1950,
+    "covercountry": "France",
+    "covertitle": "Cerisier rose et pommier blanc",
+    "coveryoutubeid": "BKuqd6Uy4lo",
+        "coverBartist": "Louiguy",
+    "coverByear": 1950,
+    "coverBcountry": "France",
+    "coverBtitle": "Cerisier rose et pommier blanc",
+    "coverByoutubeid": "BKuqd6Uy4lo"
 },
 {
   "id": "1955-12",
@@ -832,7 +904,12 @@
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 2.37, "votes": 4 },
-  "trackRatingA": { "score": 2.50, "votes": 1 }
+  "trackRatingA": { "score": 2.50, "votes": 1 },
+  "coverartist": "Alfred Newman",
+  "coveryear": 1955,
+  "covercountry": "USA",
+  "covertitle": "A Man Called Peter",
+  "coveryoutubeid": "9S9AlBTJcBw"
 },
 {
   "id": "1955-13",
@@ -892,7 +969,13 @@
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 2.74, "votes": 16 },
-  "trackRatingA": { "score": 2.35, "votes": 2 }
+  "trackRatingA": { "score": 2.35, "votes": 2 },
+  "coverartist": "Bulawayo Sweet Rhythm Band",
+  "coveryear": 1947,
+  "covercountry": "Zimbabwe",
+  "covertitle": "Skokiaan",
+  "coveryoutubeid": "oxnXcBBdUBU"
+
 },
 {
   "id": "1955-15",
@@ -926,7 +1009,17 @@
   "singleRatingA": { "score": 3.67, "votes": 15 },
   "trackRatingA": { "score": null, "votes": null },
   "singleRatingB": { "score": 2.78, "votes": 89 },
-  "trackRatingB": { "score": 3.40, "votes": 15 }
+  "trackRatingB": { "score": 3.40, "votes": 15 },
+  "coverartist": "Sammy Fain",
+  "coveryear": 1955,
+  "covercountry": "USA",
+  "covertitle": "Love Is A Many Splendored Thing",
+  "coveryoutubeid": "hG-t3UzQsKA",
+   "coverBartist": "Sammy Fain",
+  "coverByear": 1955,
+  "coverBcountry": "USA",
+  "coverBtitle": "Love Is A Many Splendored Thing",
+  "coverByoutubeid": "hG-t3UzQsKA"
 },
 {
   "id": "1955-11",
@@ -952,7 +1045,7 @@
   "genretaxonomy": "jazztraditionalpop",
   "primarygenre": "Easy Listening",
   "subgenres": ["Orchestral Music", "Film Soundtrack", "Standards"],
-  "descriptors": ["whistling", "orchestral", "lush", "melodic", "sentimental", "triumphant", "warm", "atmospheric", "epic", "uplifting", "instrumental"],
+  "descriptors": ["whistling", "orchestral", "lush", "melodic", "sentimental", "triumphant", "warm", "atmospheric", "epic", "uplifting", "instrumental", "cover"],
   "descriptorsB": ["cover", "choral", "orchestral", "lush", "atmospheric", "epic", "melodic", "instrumental", "sentimental", "warm", "uplifting", "triumphant"],
   "GenresB":["Easy Listening", "Film Soundtrack", "Space Age Pop", "Lounge"],
   "peakPos": 1,
@@ -960,7 +1053,19 @@
   "singleRatingA": { "score": 3.55, "votes": 9 },
   "trackRatingA": { "score": 2.72, "votes": 2 },
   "singleRatingB": { "score": 2.50, "votes": 2 },
-  "trackRatingB": { "score": 3.39, "votes": 3 }
+  "trackRatingB": { "score": 3.39, "votes": 3 },
+      "coverartist": "Dimitri Tiomkin",
+    "coveryear": 1953,
+    "covercountry": "Ukraine",
+    "covertitle": "The High And The Mighty",
+    "coveryoutubeid": "DJb5rizD6ao",
+          "coverBartist": "Dimitri Tiomkin",
+    "coverByear": 1953,
+    "coverBcountry": "Ukraine",
+    "coverBtitle": "The High And The Mighty",
+    "coverByoutubeid": "DJb5rizD6ao"
+
+
 },
 {
   "id": "1956-1",
@@ -990,7 +1095,12 @@
   "peakPos": 1,
   "weeksOnChart": 9,
   "singleRatingA": { "score": 3.10, "votes": 100 },
-  "trackRatingA": { "score": 3.37, "votes": 15 }
+  "trackRatingA": { "score": 3.37, "votes": 15 },
+    "coverartist": "The Prisonaires",
+  "coveryear": 1953,
+  "covercountry": "USA",
+  "covertitle": "Just Walkin' in the Rain",
+  "coveryoutubeid": "mZujmuFqh_s"
 },
 {
   "id": "1956-2",
@@ -1084,7 +1194,17 @@
   "singleRatingA": { "score": 3.90, "votes": 482 },
   "trackRatingA": { "score": 4.16, "votes": 110 },
   "singleRatingB": { "score": 3.11, "votes": 13 },
-  "trackRatingB": { "score": 3.08, "votes": 3 }
+  "trackRatingB": { "score": 3.08, "votes": 3 },
+  "coverartist": "Merle Travis",
+  "coveryear": 1946,
+  "covercountry": "USA",
+  "covertitle": "Sixteen Tons",
+  "coveryoutubeid": "5pfVvqLM_e4",
+  "coverBartist": "Merle Travis",
+  "coverByear": 1946,
+  "coverBcountry": "USA",
+  "coverBtitle": "Sixteen Tons",
+  "coverByoutubeid": "5pfVvqLM_e4"
 },
 {
   "id": "1956-5",
@@ -1144,7 +1264,12 @@
   "peakPos": 1,
   "weeksOnChart": 4,
   "singleRatingA": { "score": 3.67, "votes": 119 },
-  "trackRatingA": { "score": 3.68, "votes": 40 }
+  "trackRatingA": { "score": 3.68, "votes": 40 },
+  "coverartist": "Kurt Weill",
+  "coveryear": 1928,
+  "covercountry": "Germany",
+  "covertitle": "Die Moritat von Mackie Messer",
+  "coveryoutubeid": "GsXvdPSw_pI"
 },
 {
   "id": "1956-9",
@@ -1204,7 +1329,12 @@
   "peakPos": 1,
   "weeksOnChart": 1,
   "singleRatingA": { "score": 2.98, "votes": 58 },
-  "trackRatingA": { "score": 3.39, "votes": 6 }
+  "trackRatingA": { "score": 3.39, "votes": 6 },
+    "coverartist": "Édith Piaf",
+  "coveryear": 1956,
+  "covercountry": "France",
+  "covertitle": "La goualante du pauvre Jean",
+  "coveryoutubeid": "CennR3YJIb4"
 },
 {
   "id": "1956-11",
@@ -1234,7 +1364,12 @@
   "peakPos": 1,
   "weeksOnChart": 3,
   "singleRatingA": { "score": 2.84, "votes": 18 },
-  "trackRatingA": { "score": 2.83, "votes": 3 }
+  "trackRatingA": { "score": 2.83, "votes": 3 },
+     "coverartist": "Jacqueline François",
+  "coveryear": 1955,
+  "covercountry": "France",
+  "covertitle": "Les Lavandières du Portugal",
+  "coveryoutubeid": "z23tjuSLKNc"
 },
 {
   "id": "1956-12",
@@ -1260,7 +1395,7 @@
   "genretaxonomy": "jazztraditionalpop",
   "primarygenre": "Traditional Pop",
   "subgenres": ["Gospel", "Easy Listening"],
-  "descriptors": ["male vocalist", "Christian", "sentimental", "religious", "melodic", "optimistic", "orchestral", "cover", "crooning", "warm", "lush", "compassionate", "spiritual", "soft", "peaceful"],
+  "descriptors": ["male vocalist", "Christian", "sentimental", "religious", "melodic", "optimistic", "orchestral", "crooning", "warm", "lush", "compassionate", "spiritual", "soft", "peaceful"],
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 2.72, "votes": 15 },
@@ -1290,11 +1425,16 @@
   "genretaxonomy": "jazztraditionalpop",
   "primarygenre": "Cool Jazz",
   "subgenres": ["Easy Listening", "Film Soundtrack", "Lounge"],
-  "descriptors": ["lush", "romantic", "melodic", "smooth", "warm", "sentimental", "atmospheric", "soft", "nocturnal", "instrumental", "orchestral", "cover", "medley"],
+  "descriptors": ["moon", "lush", "romantic", "melodic", "smooth", "warm", "sentimental", "atmospheric", "soft", "nocturnal", "instrumental", "orchestral", "cover", "medley"],
   "peakPos": 1,
   "weeksOnChart": 1,
   "singleRatingA": { "score": 3.05, "votes": 41 },
-  "trackRatingA": { "score": 3.16, "votes": 7 }
+  "trackRatingA": { "score": 3.16, "votes": 7 },
+    "coverartist": "Joe Venuti",
+  "coveryear": 1933,
+  "covercountry": "USA",
+  "covertitle": "Moonglow",
+  "coveryoutubeid": "YX12PGHmsp8"
 },
 {
   "id": "1956-14",
@@ -1327,7 +1467,8 @@
   "singleRatingA": { "score": 2.73, "votes": 8 },
   "trackRatingA": { "score": null, "votes": null },
   "singleRatingB": { "score": 2.72, "votes": 56 },
-  "trackRatingB": { "score": 2.37, "votes": 9 }
+  "trackRatingB": { "score": 2.37, "votes": 9 },
+  "coveryoutubeid": "fPQhqUvTHW0"
 },
 {
   "id": "1956-15",
@@ -1451,7 +1592,18 @@
   "singleRatingA": { "score": 3.21, "votes": 9 },
   "trackRatingA": { "score": 3.20, "votes": 2 },
   "singleRatingB": { "score": 3.07, "votes": 26 },
-  "trackRatingB": { "score": 3.12, "votes": 5 }
+  "trackRatingB": { "score": 3.12, "votes": 5 },
+    "coverartist": "Victor Young",
+  "coveryear": 1956,
+  "covercountry": "USA",
+  "covertitle": "Around The World",
+  "coveryoutubeid": "r3llx6XK0Ew",
+      "coverBartist": "Victor Young",
+  "coverByear": 1956,
+  "coverBcountry": "USA",
+  "coverBtitle": "Around The World",
+  "coverByoutubeid": "r3llx6XK0Ew"
+
 },
 {
   "id": "1957-2",
@@ -1511,7 +1663,14 @@
   "peakPos": 1,
   "weeksOnChart": 5,
   "singleRatingA": { "score": 2.91, "votes": 124 },
-  "trackRatingA": { "score": 3.12, "votes": 25 }
+  "trackRatingA": { "score": 3.12, "votes": 25 },
+        "coverartist": ["First documented recording by", "Majestic Dance Orchestra", "Helen Rowland"],
+  "coveryear": 1931,
+  "covercountry": ["null", "USA", "USA"],
+  "covertitle": "Love Letters in the Sand",
+  "coveryoutubeid": "j9k1cHb1LKo"
+
+
 },
 {
   "id": "1957-4",
@@ -1545,7 +1704,8 @@
   "singleRatingA": { "score": 3.13, "votes": 57 },
   "trackRatingA": { "score": 3.06, "votes": 9 },
   "singleRatingB": { "score": 2.61, "votes": 4 },
-  "trackRatingB": { "score": null, "votes": null }
+  "trackRatingB": { "score": null, "votes": null },
+  "coverByoutubeid": "p390Aog0Ffc"
 },
 {
   "id": "1957-5",
@@ -1575,7 +1735,12 @@
   "peakPos": 1,
   "weeksOnChart": 6,
   "singleRatingA": { "score": 3.41, "votes": 156 },
-  "trackRatingA": { "score": 3.45, "votes": 27 }
+  "trackRatingA": { "score": 3.45, "votes": 27 },
+    "coverartist": "Marty Robbins",
+  "coveryear": 1956,
+  "covercountry": "USA",
+  "covertitle": "Singing the Blues",
+  "coveryoutubeid": "gR7z9SBZwr4"
 },
 {
   "id": "1957-6",
@@ -1605,7 +1770,12 @@
   "peakPos": 1,
   "weeksOnChart": 4,
   "singleRatingA": { "score": 3.21, "votes": 57 },
-  "trackRatingA": { "score": 3.38, "votes": 8 }
+  "trackRatingA": { "score": 3.38, "votes": 8 },
+    "coverartist": "John Raitt",
+  "coveryear": 1954,
+  "covercountry": "USA",
+  "covertitle": "Hey There",
+  "coveryoutubeid": "CkwXDgwwpsE"
 },
 {
   "id": "1957-7",
@@ -1698,7 +1868,12 @@
   "singleRatingA": { "score": 3.26, "votes": 92 },
   "trackRatingA": { "score": 3.56, "votes": 20 },
   "singleRatingB": { "score": 2.73, "votes": 100 },
-  "trackRatingB": { "score": 3.09, "votes": 19 }
+  "trackRatingB": { "score": 3.09, "votes": 19 },
+    "coverartist": ["Ric Cartey", "Jiva-Tones"],
+  "coveryear": 1956,
+  "covercountry": "USA",
+  "covertitle": "Young love",
+  "coveryoutubeid": "GHfzSNlS8pM"
 },
 {
   "id": "1957-10",
@@ -1728,7 +1903,13 @@
   "peakPos": 1,
   "weeksOnChart": 3,
   "singleRatingA": { "score": 2.80, "votes": 27 },
-  "trackRatingA": { "score": 3.00, "votes": 5 }
+  "trackRatingA": { "score": 3.00, "votes": 5 },
+        "coverartist": ["First documented recording by", "Roaring Lion"],
+  "coveryear": 1945,
+  "covercountry": ["null", "Trinidad and Tobago"],
+  "covertitle": "Mary Ann",
+  "coveryoutubeid": "Hyd2658Q-xs"
+
 },
 {
   "id": "1957-11",
@@ -1762,7 +1943,8 @@
   "singleRatingA": { "score": 3.28, "votes": 110 },
   "trackRatingA": { "score": 3.49, "votes": 31 },
   "singleRatingB": { "score": 2.79, "votes": 18 },
-  "trackRatingB": { "score": 2.71, "votes": 4 }
+  "trackRatingB": { "score": 2.71, "votes": 4 },
+  "coverByoutubeid": "etExP7050GI"
 },
 {
   "id": "1957-12",
@@ -1822,7 +2004,12 @@
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 2.83, "votes": 36 },
-  "trackRatingA": { "score": 2.97, "votes": 5 }
+  "trackRatingA": { "score": 2.97, "votes": 5 },
+    "coverartist": ["Vince Martin", "The Tarriers"],
+  "coveryear": 1956,
+  "covercountry": "USA",
+  "covertitle": "Cindy, Oh Cindy",
+  "coveryoutubeid": "FUrEXiSYFkE"
 },
 {
   "id": "1957-14",
@@ -1848,7 +2035,7 @@
   "genretaxonomy": "jazztraditionalpop",
   "primarygenre": "Traditional Pop",
   "subgenres": ["Brill Building", "Easy Listening", "Vocal Jazz", "Standards"],
-  "descriptors": ["male vocalist", "lush", "romantic", "melodic", "love", "soothing", "ethereal", "soft", "cover", "warm", "sentimental", "smooth", "crooning", "passionate"],
+  "descriptors": ["male vocalist", "lush", "romantic", "melodic", "love", "soothing", "ethereal", "soft", "warm", "sentimental", "smooth", "crooning", "passionate"],
   "peakPos": 1,
   "weeksOnChart": 1,
   "singleRatingA": { "score": 3.52, "votes": 69 },
@@ -1912,7 +2099,13 @@
   "peakPos": 1,
   "weeksOnChart": 8,
   "singleRatingA": { "score": 3.12, "votes": 216 },
-  "trackRatingA": { "score": 3.59, "votes": 56 }
+  "trackRatingA": { "score": 3.59, "votes": 56 },
+      "coverartist": ["First documented recording by", "Grayson & Whitter"],
+  "coveryear": 1929,
+  "covercountry": ["null", "USA"],
+  "covertitle": "Tom Dooley",
+  "coveryoutubeid": "WWd1rNmDAgg"
+
 },
 {
   "id": "1958-2",
@@ -1976,7 +2169,8 @@
   "singleRatingA": { "score": 3.42, "votes": 101 },
   "trackRatingA": { "score": 3.83, "votes": 26 },
   "singleRatingB": { "score": 3.53, "votes": 90 },
-  "trackRatingB": { "score": 3.13, "votes": 15 }
+  "trackRatingB": { "score": 3.13, "votes": 15 },
+  "coveryoutubeid": "6jWsIpAbo-8"
 },
 {
   "id": "1958-4",
@@ -2062,7 +2256,7 @@
   "genretaxonomy": "countryfolk",
   "primarygenre": "Country Pop",
   "subgenres": ["Close Harmony", "Traditional Pop","Teen Pop", "Rock & Roll"],
-  "descriptors": ["male vocalist", "melodic", "playful", "humorous", "animals", "love", "romantic", "rhythmic", "happy", "vocal group", "adolescence"],
+  "descriptors": ["dogs", "male vocalist", "melodic", "playful", "humorous", "animals", "love", "romantic", "rhythmic", "happy", "vocal group", "adolescence"],
   "peakPos": 1,
   "weeksOnChart": 3,
   "singleRatingA": { "score": 3.41, "votes": 214 },
@@ -2126,7 +2320,12 @@
   "peakPos": 1,
   "weeksOnChart": 4,
   "singleRatingA": { "score": 3.81, "votes": 340 },
-  "trackRatingA": { "score": 4.06, "votes": 77 }
+  "trackRatingA": { "score": 4.06, "votes": 77 },
+    "coverartist": "The Three Suns",
+  "coveryear": 1944,
+  "covercountry": "USA",
+  "covertitle": "Twilight Time",
+  "coveryoutubeid": "j13FnFuQVT0"
 },
 {
   "id": "1958-9",
@@ -2152,7 +2351,7 @@
   "genretaxonomy": "jazztraditionalpop",
   "primarygenre": "Traditional Pop",
   "subgenres": ["Easy Listening", "Vocal Jazz", "Standards"],
-  "descriptors": ["melodic", "romantic", "ethereal", "bittersweet", "lush", "soothing", "male vocalist", "soft", "cover", "love", "passionate", "sentimental", "warm", "smooth", "crooning"],
+  "descriptors": ["melodic", "romantic", "ethereal", "bittersweet", "lush", "soothing", "male vocalist", "soft", "love", "passionate", "sentimental", "warm", "smooth", "crooning"],
   "peakPos": 1,
   "weeksOnChart": 1,
   "singleRatingA": { "score": 3.37, "votes": 106 },
@@ -2182,7 +2381,7 @@
   "genretaxonomy": "countryfolk",
   "primarygenre": "Traditional Country",
   "subgenres": ["Australian Folk Music"],
-  "descriptors": ["alcohol", "humorous", "quirky", "rhythmic", "male vocalist", "acoustic", "melodic", "pastoral", "narrative", "failure", "nocturnal", "cover", "community"],
+  "descriptors": ["alcohol", "humorous", "quirky", "rhythmic", "male vocalist", "acoustic", "melodic", "pastoral", "narrative", "failure", "nocturnal", "community"],
   "peakPos": 1,
   "weeksOnChart": 1,
   "singleRatingA": { "score": 3.02, "votes": 45 },
@@ -2212,11 +2411,12 @@
   "genretaxonomy": "jazztraditionalpop",
   "primarygenre": "Traditional Pop",
   "subgenres": ["Jazz Pop", "Doo-Wop", "Easy Listening"],
-  "descriptors": ["love", "uplifting", "warm", "melodic", "male vocalist", "cover", "romantic", "sentimental", "bittersweet", "smooth", "soft", "crooning", "longing"],
+  "descriptors": ["love", "uplifting", "warm", "melodic", "male vocalist", "romantic", "sentimental", "bittersweet", "smooth", "soft", "crooning", "longing"],
   "peakPos": 1,
   "weeksOnChart": 1,
   "singleRatingA": { "score": 3.35, "votes": 132 },
   "trackRatingA": { "score": 3.39, "votes": 40 }
+
 
 },
 {
@@ -2273,7 +2473,7 @@
   "genretaxonomy": "rock",
   "primarygenre": "Rock & Roll",
   "subgenres": ["Pop Rock", "Doo-Wop", "Vocal Group"],
-  "descriptors": ["playful", "rhythmic", "happy", "melodic", "love", "male vocalist", "longing", "cover", "romantic", "sentimental", "uplifting", "vocal group", "warm", "bouncy"],
+  "descriptors": ["playful", "rhythmic", "happy", "melodic", "love", "male vocalist", "longing", "romantic", "sentimental", "uplifting", "vocal group", "warm", "bouncy"],
   "peakPos": 1,
   "weeksOnChart": 1,
   "singleRatingA": { "score": 3.28, "votes": 116 },
@@ -2337,7 +2537,13 @@
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 3.33, "votes": 107 },
-  "trackRatingA": { "score": 3.38, "votes": 12 }
+  "trackRatingA": { "score": 3.38, "votes": 12 },
+    "coverartist": ["First documented recording by", "Pathé Frères Orchestre"],
+  "coveryear": 1905,
+  "covercountry": ["null", "France"],
+  "covertitle": "Fascination",
+  "coveryoutubeid": "ft_MQIMYB0M"
+
 },
 {
   "id": "1959-1",
@@ -2367,7 +2573,12 @@
   "peakPos": 1,
   "weeksOnChart": 10,
   "singleRatingA": { "score": 3.93, "votes": 863 },
-  "trackRatingA": { "score": 4.27, "votes": 178 }
+  "trackRatingA": { "score": 4.27, "votes": 178 },
+    "coverartist": "Gertrude Niesen",
+  "coveryear": 1933,
+  "covercountry": "USA",
+  "covertitle": "Smoke Gets in Your Eyes",
+  "coveryoutubeid": "33Ctd5ZyeBQ"
 },
 {
   "id": "1959-2",
@@ -2427,7 +2638,12 @@
   "peakPos": 1,
   "weeksOnChart": 6,
   "singleRatingA": { "score": 3.47, "votes": 213 },
-  "trackRatingA": { "score": 3.70, "votes": 170 }
+  "trackRatingA": { "score": 3.70, "votes": 170 },
+    "coverartist": "Hank Snow",
+  "coveryear": 1952,
+  "covercountry": "Canada",
+  "covertitle": "(Now and Then There's) A Fool Such as I",
+  "coveryoutubeid": "qtJz_Wm-gG0"
 },
 {
   "id": "1959-4",
@@ -2457,7 +2673,12 @@
   "peakPos": 1,
   "weeksOnChart": 6,
   "singleRatingA": { "score": 3.01, "votes": 267 },
-  "trackRatingA": { "score": 3.43, "votes": 60 }
+  "trackRatingA": { "score": 3.43, "votes": 60 },
+    "coverartist": "Jimmie Driftwood",
+  "coveryear": 1957,
+  "covercountry": "USA",
+  "covertitle": "The Battle of New Orleans",
+  "coveryoutubeid": "qTfAidqlFV4"
 },
 {
   "id": "1959-5",
@@ -2547,7 +2768,12 @@
   "peakPos": 1,
   "weeksOnChart": 5,
   "singleRatingA": { "score": 3.06, "votes": 163 },
-  "trackRatingA": { "score": 3.49, "votes": 18 }
+  "trackRatingA": { "score": 3.49, "votes": 18 },
+    "coverartist": "Édith Piaf",
+  "coveryear": 1946,
+  "covercountry": "France",
+  "covertitle": "Les Trois Cloches",
+  "coveryoutubeid": "rVuKLxx-ETY"
 },
 {
   "id": "1959-8",
@@ -2637,7 +2863,12 @@
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 3.34, "votes": 60 },
-  "trackRatingA": { "score": 3.32, "votes": 15 }
+  "trackRatingA": { "score": 3.32, "votes": 15 },
+    "coverartist": "Nat King Coles",
+  "coveryear": 1950,
+  "covercountry": "USA",
+  "covertitle": "Mona Lisa",
+  "coveryoutubeid": "G2vgJ0MGOlg"
 },
 {
   "id": "1959-11",
@@ -2667,7 +2898,12 @@
   "peakPos": 1,
   "weeksOnChart": 1,
   "singleRatingA": { "score": 3.55, "votes": 37 },
-  "trackRatingA": { "score": 3.88, "votes": 5 }
+  "trackRatingA": { "score": 3.88, "votes": 5 },
+    "coverartist": "Sidney Bechet",
+  "coveryear": 1952,
+  "covercountry": "USA",
+  "covertitle": "Petite Fleur",
+  "coveryoutubeid": "w65HE7yarRk"
 
 },
 {
@@ -2724,7 +2960,7 @@
   "genretaxonomy": "jazztraditionalpop",
   "primarygenre": "Schlager",
   "subgenres": ["Traditional Pop", "Easy Listening"],
-  "descriptors": ["male vocalist", "melodic", "romantic", "love", "longing", "sentimental", "warm", "soft", "smooth", "crooning", "optimistic", "cover"],
+  "descriptors": ["male vocalist", "melodic", "romantic", "love", "longing", "sentimental", "warm", "soft", "smooth", "crooning", "optimistic"],
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 2.78, "votes": 44 },
@@ -2784,7 +3020,7 @@
   "genretaxonomy": "countryfolk",
   "primarygenre": "Folk Pop",
   "subgenres": ["Traditional Pop", "Vocal Group"],
-  "descriptors": ["male vocalist", "vocal group", "travel", "melodic", "playful", "happy", "warm", "uplifting", "rhythmic", "tropical", "cover"],
+  "descriptors": ["male vocalist", "vocal group", "travel", "melodic", "playful", "happy", "warm", "uplifting", "rhythmic", "tropical"],
   "peakPos": 3,
   "weeksOnChart": null,
   "singleRatingA": { "score": 2.71, "votes": 18 },
@@ -2844,7 +3080,7 @@
   "genretaxonomy": "rock",
   "primarygenre": "Rock & Roll",
   "subgenres": ["Rockabilly", "Teen Pop"],
-  "descriptors": ["male vocalist", "playful", "melodic", "flirting", "bouncy", "cover", "energetic", "rhythmic", "happy", "romantic", "uplifting"],
+  "descriptors": ["male vocalist", "playful", "melodic", "flirting", "bouncy", "energetic", "rhythmic", "happy", "romantic", "uplifting"],
   "peakPos": 1,
   "weeksOnChart": 4,
   "singleRatingA": { "score": 3.13, "votes": 14 },
@@ -2913,7 +3149,12 @@
   "singleRatingA": { "score": 3.47, "votes": 480 },
   "trackRatingA": { "score": 3.72, "votes": 96 },
   "singleRatingB": { "score": null, "votes": null },
-  "trackRatingB": { "score": 3.64, "votes": 53 }
+  "trackRatingB": { "score": 3.64, "votes": 53 },
+    "coverartist": "Charles Hart",
+  "coveryear": 1927,
+  "covercountry": "USA",
+  "covertitle": "Are You Lonesome Tonight?",
+  "coveryoutubeid": "ZfYmMAi27S8"
 },
 {
   "id": "1960-5",
@@ -2972,7 +3213,12 @@
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 2.60, "votes": 14 },
-  "trackRatingA": { "score": 2.50, "votes": 1 }
+  "trackRatingA": { "score": 2.50, "votes": 1 },
+    "coverartist": ["First documented recording by", "Selah Jubilee Singers"],
+  "coveryear": 1941,
+  "covercountry": ["null", "USA"],
+  "covertitle": "Just a Closer Walk with Thee",
+  "coveryoutubeid": "yORlvaVQE9A"
 },
 {
   "id": "1960-7",
@@ -3062,7 +3308,12 @@
   "peakPos": 1,
   "weeksOnChart": 4,
   "singleRatingA": { "score": 3.09, "votes": 143 },
-  "trackRatingA": { "score": 3.12, "votes": 20 }
+  "trackRatingA": { "score": 3.12, "votes": 20 },
+    "coverartist": ["First documented recording by", "Ada Jones", "Billy Murray"],
+  "coveryear": 1917,
+  "covercountry": ["null", "UK", "USA"],
+  "covertitle": "What Do You Want to Make Those Eyes at Me For?",
+  "coveryoutubeid": "aVbqturoAgA"
 },
 {
   "id": "1960-10",
@@ -3088,7 +3339,7 @@
   "genretaxonomy": "jazztraditionalpop",
   "primarygenre": "Musical Comedy",
   "subgenres": ["Skiffle", "Music Hall"],
-  "descriptors": ["humorous", "playful", "family", "poverty", "male vocalist", "work", "narrative", "cover", "melodic", "rhythmic"],
+  "descriptors": ["humorous", "playful", "family", "poverty", "male vocalist", "work", "narrative", "melodic", "rhythmic"],
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 2.81, "votes": 69 },
@@ -3252,7 +3503,12 @@
   "peakPos": 3,
   "weeksOnChart": null,
   "singleRatingA": { "score": 3.80, "votes": 130 },
-  "trackRatingA": { "score": 3.93, "votes": 48 }
+  "trackRatingA": { "score": 3.93, "votes": 48 },
+    "coverartist": "Henry Mancini",
+  "coveryear": 1959,
+  "covercountry": "USA",
+  "covertitle": "Peter Gunn",
+  "coveryoutubeid": "Emg_6ANjWzo"
 },
 {
   "id": "1961-1",
@@ -3342,7 +3598,13 @@
   "peakPos": 1,
   "weeksOnChart": 4,
   "singleRatingA": { "score": 2.81, "votes": 166 },
-  "trackRatingA": { "score": 3.21, "votes": 188 }
+  "trackRatingA": { "score": 3.21, "votes": 188 },
+    "coverartist": "Friedrich Silcher",
+  "coveryear": 1827,
+  "covercountry": "Germany",
+  "covertitle": "Muss i denn",
+  "coveryoutubeid": "0cw4xTAi7H4"
+
 },
 {
   "id": "1961-4",
@@ -3428,7 +3690,7 @@
   "genretaxonomy": "countryfolk",
   "primarygenre": "Scottish Folk Music",
   "subgenres": ["Traditional Pop", "Pipe Band"],
-  "descriptors": ["homesickness","war", "melodic", "male vocalist", "rhythmic", "narrative", "patriotic", "martial", "cover", "sentimental", "history"],
+  "descriptors": ["homesickness","war", "melodic", "male vocalist", "rhythmic", "narrative", "patriotic", "martial", "sentimental", "history"],
   "peakPos": 1,
   "weeksOnChart": 1,
   "singleRatingA": { "score": 2.96, "votes": 31 },
@@ -3462,7 +3724,12 @@
   "peakPos": 1,
   "weeksOnChart": 3,
   "singleRatingA": { "score": 2.87, "votes": 11 },
-  "trackRatingA": { "score": 3.00, "votes": 2 }
+  "trackRatingA": { "score": 3.00, "votes": 2 },
+    "coverartist": "Johnny Nash",
+  "coveryear": 1961,
+  "covercountry": "USA",
+  "covertitle": "I'm Counting on You",
+  "coveryoutubeid": "BhSOb7aVLGo"
 },
 {
   "id": "1961-8",
@@ -3522,7 +3789,12 @@
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 3.51, "votes": 13 },
-  "trackRatingA": { "score": 4.28, "votes": 2 }
+  "trackRatingA": { "score": 4.28, "votes": 2 },
+    "coverartist": "Ernest Gold",
+  "coveryear": 1960,
+  "covercountry": "Austria",
+  "covertitle": "Theme of Exodus",
+  "coveryoutubeid": "cT3-mOHqva8"
 },
 {
   "id": "1961-10",
@@ -3676,8 +3948,13 @@
   "descriptors": ["male vocalist", "love", "romantic", "passionate", "longing", "melodic", "ballad", "sentimental", "lush", "warm", "cover"],
   "peakPos": 1,
   "weeksOnChart": 3,
-  "singleRatingA": { "score": 3.51, "votes": 250 },
-  "trackRatingA": { "score": 2.73, "votes": 188 }
+  "singleRatingA": { "score": 3.52, "votes": 255 },
+  "trackRatingA": { "score": 3.76, "votes": 196 },
+    "coverartist": "Giambattista & Ernesto de Curtis",
+  "coveryear": 1902,
+  "covercountry": "Italy",
+  "covertitle": "Torna a Surriento",
+  "coveryoutubeid": "6Vdt3eVrsNs"
 },
 {
   "id": "1961-15",
@@ -3932,7 +4209,12 @@
   "peakPos": 1,
   "weeksOnChart": 4,
   "singleRatingA": { "score": 3.52, "votes": 285 },
-  "trackRatingA": { "score": 3.80, "votes": 235 }
+  "trackRatingA": { "score": 3.80, "votes": 235 },
+    "coverartist": "Don Gibson",
+  "coveryear": 1957,
+  "covercountry": "USA",
+  "covertitle": "I Can't Stop Loving You",
+  "coveryoutubeid": "wdSeO6HywQc"
 },
 {
   "id": "1962-8",
@@ -4082,7 +4364,12 @@
   "peakPos": 1,
   "weeksOnChart": 1,
   "singleRatingA": { "score": 3.46, "votes": 82 },
-  "trackRatingA": { "score": 3.47, "votes": 16 }
+  "trackRatingA": { "score": 3.47, "votes": 16 },
+    "coverartist": "Vladimir Troshin",
+  "coveryear": 1956,
+  "covercountry": "Russia",
+  "covertitle": "Moscow Nights",
+  "coveryoutubeid": "fRFScbISKDg"
 },
 {
   "id": "1962-13",
@@ -4112,7 +4399,12 @@
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 3.17, "votes": 115 },
-  "trackRatingA": { "score": 3.19, "votes": 23 }
+  "trackRatingA": { "score": 3.19, "votes": 23 },
+    "coverartist": "Jimmy Dorsey",
+  "coveryear": 1942,
+  "covercountry": "USA",
+  "covertitle": "I Remember You",
+  "coveryoutubeid": "jNrg3ZpRXFo"
 },
 {
   "id": "1962-14",
@@ -4412,7 +4704,12 @@
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 3.52, "votes":354 },
-  "trackRatingA": { "score": 3.81, "votes": 87 }
+  "trackRatingA": { "score": 3.81, "votes": 87 },
+    "coverartist": "Franck Pourcel",
+  "coveryear": 1961,
+  "covercountry": "France",
+  "covertitle": "Chariot",
+  "coveryoutubeid": "r0cy_m3Mg0c"
 },
 {
   "id": "1963-9",
@@ -4507,7 +4804,12 @@
   "peakPos": 1,
   "weeksOnChart": 4,
   "singleRatingA": { "score": 3.07, "votes": 10 },
-  "trackRatingA": { "score": null, "votes": null }
+  "trackRatingA": { "score": null, "votes": null },
+    "coverartist": "Dimitri Tiomkin",
+  "coveryear": 1963,
+  "covercountry": "Ukraine",
+  "covertitle": "The Peking Theme ",
+  "coveryoutubeid": "WenvgYSNhZ8"
 },
 {
   "id": "1963-12",
@@ -4537,7 +4839,12 @@
   "peakPos": 1,
   "weeksOnChart": 3,
   "singleRatingA": { "score": 2.76, "votes": 20 },
-  "trackRatingA": { "score": 2.66, "votes": 4 }
+  "trackRatingA": { "score": 2.66, "votes": 4 },
+    "coverartist": "The Shadows",
+  "coveryear": 1962,
+  "covercountry": "UK",
+  "covertitle": "Dance On",
+  "coveryoutubeid": "gWmQRkV7RGg"
 },
 {
   "id": "1963-13",
@@ -4789,7 +5096,7 @@
   "genretaxonomy": "rock",
   "primarygenre": "Merseybeat",
   "subgenres": ["Rock & Roll", "Skiffle", "Rockabilly", "Nashville Sound", "British Beat Boom"],
-  "descriptors": ["love", "melodic", "bittersweet", "male vocalist", "sentimental", "romantic", "passionate", "vocal group", "longing", "energetic", "warm", "optimistic"],
+  "descriptors": ["kissing","love", "melodic", "bittersweet", "male vocalist", "sentimental", "romantic", "passionate", "vocal group", "longing", "energetic", "warm", "optimistic"],
   "peakPos": 1,
   "weeksOnChart": 3,
   "singleRatingA": { "score": 3.83, "votes": 824 },
@@ -4853,7 +5160,7 @@
   "genretaxonomy": "rock",
   "primarygenre": "Rock & Roll",
   "subgenres": ["Blue-Eyed Soul", "Rhythm & Blues"],
-  "descriptors": ["romantic", "ballad", "love", "male vocalist", "soothing", "cover", "melodic", "warm", "sentimental", "crooning"],
+  "descriptors": ["romantic", "ballad", "love", "male vocalist", "soothing", "melodic", "warm", "sentimental", "crooning"],
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 3.21, "votes": 81 },
@@ -4917,7 +5224,12 @@
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 3.37, "votes": 133 },
-  "trackRatingA": { "score": 3.67, "votes": 29 }
+  "trackRatingA": { "score": 3.67, "votes": 29 },
+    "coverartist": "Umberto Bindi",
+  "coveryear": 1963,
+  "covercountry": "Italy",
+  "covertitle": "Il mio mondo",
+  "coveryoutubeid": "Vq7bN7i3tLw"
 },
 {
   "id": "1964-10",
@@ -4981,7 +5293,12 @@
   "singleRatingA": { "score": 3.20, "votes": 571 },
   "trackRatingA": { "score": 3.32, "votes": 3035 },
   "singleRatingB": { "score": null, "votes": null },
-  "trackRatingB": { "score": 3.23, "votes": 2926 }
+  "trackRatingB": { "score": 3.23, "votes": 2926 },
+    "coverartist": "Chuck Berry",
+  "coveryear": 1956,
+  "covercountry": "USA",
+  "covertitle": "Roll Over Beethoven",
+  "coveryoutubeid": "LvcROx4cxng"
 },
 {
   "id": "1964-12",
@@ -5041,7 +5358,12 @@
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 3.70, "votes": 23 },
-  "trackRatingA": { "score": 3.47, "votes": 4 }
+  "trackRatingA": { "score": 3.47, "votes": 4 },
+    "coverartist": "The Senators",
+  "coveryear": 1964,
+  "covercountry": "UK",
+  "covertitle": "She's a Mod",
+  "coveryoutubeid": "lPgv7d7SQc0"
 },
 {
   "id": "1964-14",
@@ -5071,7 +5393,12 @@
   "peakPos": 1,
   "weeksOnChart": 1,
   "singleRatingA": { "score": 3.28, "votes": 360 },
-  "trackRatingA": { "score": 3.67, "votes": 3036 }
+  "trackRatingA": { "score": 3.67, "votes": 3036 },
+  "coverartist": "The Marvelettes",
+  "coveryear": 1961,
+  "covercountry": "USA",
+  "covertitle": "Please Mr. Postman",
+  "coveryoutubeid": "425GpjTSlS4"
 },
 {
   "id": "1964-15",
@@ -5134,7 +5461,14 @@
   "singleRatingA": { "score": 3.72, "votes": 31 },
   "trackRatingA": { "score": 3.31, "votes": 5 },
   "singleRatingB": { "score": null, "votes": null },
-  "trackRatingB": { "score": 3.74, "votes": 5 }
+  "trackRatingB": { "score": 3.74, "votes": 5 },
+  "coveryoutubeid": "SdhAfMor9BM",
+    "coverBartist": "Johnny Kidd & the Pirates",
+  "coverByear": 1960,
+  "coverBcountry": "UK",
+  "coverBtitle": "Shakin' All Over",
+  "coverByoutubeid": "eiOs02YatUg"
+
 },
 {
   "id": "1965-2",
@@ -5164,7 +5498,12 @@
   "peakPos": 1,
   "weeksOnChart": 6,
   "singleRatingA": { "score": 3.45, "votes": 135 },
-  "trackRatingA": { "score": 3.75, "votes": 27 }
+  "trackRatingA": { "score": 3.75, "votes": 27 },
+    "coverartist": ["First documented (<1938) recording by", "Feodor Chaliapin"],
+  "coveryear": "1938",
+  "covercountry": ["null", "Russia"],
+  "covertitle": "Stenka Razin",
+  "coveryoutubeid": "94wgWfPM5Lk"
 },
 {
   "id": "1965-3",
@@ -5228,7 +5567,17 @@
   "singleRatingA": { "score": 3.46, "votes": 420 },
   "trackRatingA": { "score": 3.35, "votes": 2556 },
   "singleRatingB": { "score": null, "votes": null },
-  "trackRatingB": { "score": 2.83, "votes": 2429 }
+  "trackRatingB": { "score": 2.83, "votes": 2429 },
+    "coverartist": "Chuck Berry",
+  "coveryear": 1957,
+  "covercountry": "USA",
+  "covertitle": "Rock and Roll Music",
+  "coveryoutubeid": "2wOZbMjzJsQ",
+      "coverBartist": "Carl Perkins",
+  "coverByear": 1956,
+  "coverBcountry": "USA",
+  "coverBtitle": "Honey Don't",
+  "coverByoutubeid": "Gjxb3Z6aAW4"
 },
 {
   "id": "1965-5",
@@ -5258,7 +5607,12 @@
   "peakPos": 1,
   "weeksOnChart": 6,
   "singleRatingA": { "score": 3.34, "votes": 191 },
-  "trackRatingA": { "score": 3.49, "votes": 176 }
+  "trackRatingA": { "score": 3.49, "votes": 176 },
+    "coverartist": "Darrell Glenn",
+  "coveryear": 1953,
+  "covercountry": "USA",
+  "covertitle": "Crying in the Chapel",
+  "coveryoutubeid": "XM1PzEWnZZ0"
 },
 {
   "id": "1965-6",
@@ -5318,7 +5672,12 @@
   "peakPos": 1,
   "weeksOnChart": 1,
   "singleRatingA": { "score": 2.70, "votes": 48 },
-  "trackRatingA": { "score": 2.60, "votes": 7 }
+  "trackRatingA": { "score": 2.60, "votes": 7 },
+    "coverartist": "Antonio Prieto",
+  "coveryear": 1961,
+  "covercountry": "Chile",
+  "covertitle": "La Novia",
+  "coveryoutubeid": "0m_fMYy111k"
 },
 {
   "id": "1965-8",
@@ -5345,14 +5704,24 @@
   "primarygenre": "British Rhythm & Blues",
   "subgenres": ["Doo-Wop", "British Beat Boom"],
   "descriptors": ["male vocalist", "rhythmic", "melodic", "romantic", "punchy", "beach", "sentimental", "repetitive", "cover", "summer", "warm", "playful"],
-  "descriptorsB": ["male vocalist", "melodic", "rhythmic", "cover", "playful", "raw","energetic","humorous"],
+  "descriptorsB": ["dogs","male vocalist", "melodic", "rhythmic", "cover", "playful", "raw","energetic","humorous"],
   "GenresB": ["British Rhythm & Blues", "Blues Rock", "Rock & Roll", "Mod", "British Beat Boom"],
   "peakPos": 1,
   "weeksOnChart": 3,
   "singleRatingA": { "score": 3.02, "votes": 132 },
   "trackRatingA": { "score": 3.18, "votes": 422 },
   "singleRatingB": { "score": null, "votes": null },
-  "trackRatingB": { "score": 3.27, "votes": 567 }
+  "trackRatingB": { "score": 3.27, "votes": 567 },
+    "coverartist": "The Drifters",
+  "coveryear": 1964,
+  "covercountry": "USA",
+  "covertitle": "Under the Boardwalk",
+  "coveryoutubeid": "PSddD6w5SKc",
+      "coverBartist": "Rufus Thomas",
+  "coverByear": 1963,
+  "coverBcountry": "USA",
+  "coverBtitle": "Walking the Dog",
+  "coverByoutubeid": "GOHofU8CQYs"
 },
 {
   "id": "1965-9",
@@ -5382,7 +5751,12 @@
   "peakPos": 1,
   "weeksOnChart": 4,
   "singleRatingA": { "score": 2.79, "votes": 209 },
-  "trackRatingA": { "score": 3.23, "votes": 61 }
+  "trackRatingA": { "score": 3.23, "votes": 61 },
+    "coverartist": "Tom Courtenay",
+  "coveryear": 1963,
+  "covercountry": "UK",
+  "covertitle": "Mrs. Brown, You've Got a Lovely Daughter",
+  "coveryoutubeid": "NsaXnZSipBA"
 },
 {
   "id": "1965-10",
@@ -5476,7 +5850,12 @@
   "singleRatingA": { "score": 3.03, "votes": 11 },
   "trackRatingA": { "score": 3.76, "votes": 2 },
   "singleRatingB":{"score": null, "votes": null },
-  "trackRatingB":{"score": null, "votes": null }
+  "trackRatingB":{"score": null, "votes": null },
+    "coverartist": "Marty Robbins",
+  "coveryear": 1961,
+  "covercountry": "USA",
+  "covertitle": "I Told the Brook",
+  "coveryoutubeid": "scSvUtSgCuo"
 },
 {
   "id": "1965-13",
@@ -5506,7 +5885,12 @@
   "peakPos": 3,
   "weeksOnChart": null,
   "singleRatingA": { "score": 3.84, "votes": 4 },
-  "trackRatingA": { "score": null, "votes": null }
+  "trackRatingA": { "score": null, "votes": null },
+    "coverartist": "Chuck Jackson",
+  "coveryear": 1963,
+  "covercountry": "USA",
+  "covertitle": "Tell Him I'm Not Home",
+  "coveryoutubeid": "XRlYz5KDeAA"
 },
 {
   "id": "1965-14",
@@ -5627,7 +6011,7 @@
   "genretaxonomy": "rock",
   "primarygenre": "Pop Rock",
   "subgenres": ["Folk Rock", "Baroque Pop", "Folk Pop", "Progressive Pop", "Waltz"],
-  "descriptors": ["melodic", "male vocalist", "uplifting", "optimistic", "bittersweet", "energetic", "breakup", "progressive", "romantic", "quirky", "triple metre", "psychedelic", "anthemic","love","passionate"],
+  "descriptors": ["mixed meter", "melodic", "male vocalist", "uplifting", "optimistic", "bittersweet", "energetic", "breakup", "progressive", "romantic", "quirky", "triple metre", "psychedelic", "anthemic","love","passionate"],
   "descriptorsB": ["male vocalist", "melodic", "uplifting", "hedonism", "psychedelic", "energetic", "rhythmic", "drugs", "cannabis", "passionate","playful"],
   "GenresB": ["Pop Rock", "British Rhythm & Blues", "Freakbeat", "Mod", "Merseybeat", "Garage Rock", "Power Pop", "Rock & Roll"],
   "peakPos": 1,
@@ -5730,7 +6114,12 @@
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 2.63, "votes": 38 },
-  "trackRatingA": { "score": 2.63, "votes": 6 }
+  "trackRatingA": { "score": 2.63, "votes": 6 },
+    "coverartist": "Maurice Jarre",
+  "coveryear": 1965,
+  "covercountry": "France",
+  "covertitle": "Lara's Theme",
+  "coveryoutubeid": "5MJc3u5rSZ4"
 },
 {
   "id": "1966-6",
@@ -5939,7 +6328,7 @@
   "genretaxonomy": "rock",
   "primarygenre": "Raga Rock",
   "subgenres": ["Psychedelic Rock", "Freakbeat", "Blues Rock", "Garage Rock", "Proto-Punk"],
-  "descriptors": ["melodic", "dark", "death", "male vocalist", "psychedelic", "existential", "serious", "energetic", "pessimistic", "passionate", "sombre", "introspective", "depressive", "melodic", "melancholic", "rebellious", "raw", "alienation", "nihilistic", "misanthropic", "rhythmic", "funereal", "longing", "hypnotic", "grief", "cold", "ominous", "cynical", "mental health", "angry", "manic", "nocturnal", "color"],
+  "descriptors": ["gothic","melodic", "dark", "death", "male vocalist", "psychedelic", "existential", "serious", "energetic", "pessimistic", "passionate", "sombre", "introspective", "depressive", "melodic", "melancholic", "rebellious", "raw", "alienation", "nihilistic", "misanthropic", "rhythmic", "funereal", "longing", "hypnotic", "grief", "cold", "ominous", "cynical", "mental health", "angry", "manic", "nocturnal", "color"],
   "peakPos": 1,
   "weeksOnChart": 3,
   "singleRatingA": { "score": 4.27, "votes": 2691 },
@@ -6159,7 +6548,12 @@
   "peakPos": 1,
   "weeksOnChart": 3,
   "singleRatingA": { "score": 3.15, "votes": 192 },
-  "trackRatingA": { "score": 3.70, "votes": 49 }
+  "trackRatingA": { "score": 3.70, "votes": 49 },
+    "coverartist": "Johnny Darrell",
+  "coveryear": 1965,
+  "covercountry": "USA",
+  "covertitle": "Green, Green Grass of Home",
+  "coveryoutubeid": "azjqb4SLzyw"
 },
 {
   "id": "1967-5",
@@ -6186,7 +6580,7 @@
   "primarygenre": "Psychedelic Pop",
   "subgenres": ["Baroque Pop", "Sunshine Pop", "Progressive Pop", "Music Hall", "Art Pop", "British Brass Band", "Brill Building", "Toytown Pop", "Piano Rock"],
   "descriptors": ["male vocalist", "summer", "lush", "uplifting", "melodic", "playful", "warm", "optimistic", "longing", "humorous", "bright", "suburban", "theatrical", "love", "sentimental", "everyday life", "community", "nostalgia", "mellow", "complex", "progressive", "quirky", "urban", "list song", "childhood"],
-  "descriptorsB": ["psychedelic", "melodic", "surreal", "lush", "warm", "playful", "male vocalist", "progressive", "longing", "spring", "poetic", "quirky", "summer", "bittersweet", "abstract", "complex", "optimistic", "uplifting", "cryptic", "nostalgia", "childhood", "dense", "hypnotic", "philosophical", "community", "atmospheric", "urban", "passionate", "pitched-down vocals", "bright", "introspective", "sentimental", "escapism", "dreams","alienation"],
+  "descriptorsB": ["psychedelic", "melodic", "surreal", "lush", "warm", "playful", "male vocalist", "progressive", "longing", "spring", "poetic", "quirky", "summer", "bittersweet", "abstract", "complex", "optimistic", "uplifting", "cryptic", "nostalgia", "childhood", "dense", "hypnotic", "philosophical", "community", "atmospheric", "urban", "passionate", "pitched-down vocals", "bright", "introspective", "sentimental", "escapism", "dreams","alienation", "reversing"],
   "GenresB": ["Psychedelic Pop", "Psychedelic Rock", "Art Rock", "Progressive Pop", "Baroque Pop", "Experimental Rock", "Art Pop", "Raga Rock", "Tape Music", "Sound Collage"],
   "peakPos": 1,
   "weeksOnChart": 5,
@@ -6279,7 +6673,7 @@
   "genretaxonomy": "rock",
   "primarygenre": "Baroque Pop",
   "subgenres": ["Pop Rock", "Psychedelic Pop", "Sunshine Pop", "Fanfare", "British Brass Band"],
-  "descriptors": ["love", "happy", "uplifting", "male vocalist", "lush", "optimistic", "melodic", "anthemic", "uncommon time signatures", "mellow", "summer", "peaceful", "triumphant", "callback", "philosophical", "spiritual", "progressive", "dense", "altruistic", "psychedelic", "pacifism", "warm", "orchestral", "playful", "compassionate", "bright", "antidiscrimination"],
+  "descriptors": ["mixed meter", "love", "happy", "uplifting", "male vocalist", "lush", "optimistic", "melodic", "anthemic", "uncommon time signatures", "mellow", "summer", "peaceful", "triumphant", "callback", "philosophical", "spiritual", "progressive", "dense", "altruistic", "psychedelic", "pacifism", "warm", "orchestral", "playful", "compassionate", "bright", "antidiscrimination"],
   "descriptorsB": ["humorous", "quirky", "melodic", "male vocalist", "playful", "psychedelic", "sarcastic", "warm", "satirical", "anthemic", "money", "hedonism", "bright"],
   "GenresB":["Psychedelic Pop", "Pop Rock", "Art Rock", "Art Pop", "Raga Rock", "Piano Rock", "Psychedelic Rock", "Funk Rock"],
   "peakPos": 1,
@@ -6381,7 +6775,12 @@
   "peakPos": 1,
   "weeksOnChart": 3,
   "singleRatingA": { "score": 3.21, "votes": 61 },
-  "trackRatingA": { "score": 3.52, "votes": 15 }
+  "trackRatingA": { "score": 3.52, "votes": 15 },
+    "coverartist": "Gilbert Bécaud",
+  "coveryear": 1966,
+  "covercountry": "France",
+  "covertitle": "Seul Sur Son Étoile",
+  "coveryoutubeid": "BfmTundyc0Y"
 },
 {
   "id": "1967-12",
@@ -6595,7 +6994,12 @@
   "peakPos": 1,
   "weeksOnChart": 5,
   "singleRatingA": { "score": 3.41, "votes": 210 },
-  "trackRatingA": { "score": 3.28, "votes": 26 }
+  "trackRatingA": { "score": 3.28, "votes": 26 },
+    "coverartist": "Vicky Leandros",
+  "coveryear": 1967,
+  "covercountry": "Greece",
+  "covertitle": "L'amour Est Bleu",
+  "coveryoutubeid": "nD4ib9-laGY"
 },
 {
   "id": "1968-4",
@@ -6655,7 +7059,12 @@
   "peakPos": 1,
   "weeksOnChart": 4,
   "singleRatingA": { "score": 2.89, "votes": 50 },
-  "trackRatingA": { "score": 2.91, "votes": 14 }
+  "trackRatingA": { "score": 2.91, "votes": 14 },
+    "coverartist": "Shel Silverstein",
+  "coveryear": 1962,
+  "covercountry": "USA",
+  "covertitle": "The Unicorn",
+  "coveryoutubeid": "pRSk38W-xIs"
 },
 {
   "id": "1968-6",
@@ -6685,7 +7094,12 @@
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 3.65, "votes": 390 },
-  "trackRatingA": { "score": 3.80, "votes": 65 }
+  "trackRatingA": { "score": 3.80, "votes": 65 },
+    "coverartist": ["First documented recording by", "Tamara Tsereteli"],
+  "coveryear": 1925,
+  "covercountry": ["null", "Russia"],
+  "covertitle": "Dorogoi dlinnoyu",
+  "coveryoutubeid": "avigOkImt3o"
 },
 {
   "id": "1968-7",
@@ -6774,7 +7188,7 @@
   "genretaxonomy": "jazztraditionalpop",
   "primarygenre": "Baroque Pop",
   "subgenres": ["Progressive Pop", "Art Pop", "Easy Listening", "Classical Crossover", "Progressive Rock"],
-  "descriptors": ["surreal", "epic", "male vocalist", "lush", "sentimental", "progressive", "wall of sound", "melodic", "dense", "sarcastic", "poetic", "serious", "rain", "longing", "suite", "lonely", "uncommon time signatures", "food", "complex", "romantic", "breakup", "orchestral", "theatrical", "atmospheric","bittersweet"],
+  "descriptors": ["mixed meter", "surreal", "epic", "male vocalist", "lush", "sentimental", "progressive", "wall of sound", "melodic", "dense", "sarcastic", "poetic", "serious", "rain", "longing", "suite", "lonely", "uncommon time signatures", "food", "complex", "romantic", "breakup", "orchestral", "theatrical", "atmospheric","bittersweet"],
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 3.38, "votes": 372 },
@@ -6962,7 +7376,12 @@
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 3.39, "votes": 108 },
-  "trackRatingA": { "score": 3.65, "votes": 27 }
+  "trackRatingA": { "score": 3.65, "votes": 27 },
+    "coverartist": "Dino",
+  "coveryear": 1968,
+  "covercountry": "Italy",
+  "covertitle": "Gli Occhi Miei",
+  "coveryoutubeid": "NHwcvHgTSZI"
 },
 {
   "id": "1969-1",
@@ -7247,7 +7666,12 @@
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 3.12, "votes": 135 },
-  "trackRatingA": { "score": 2.79, "votes": 17 }
+  "trackRatingA": { "score": 2.79, "votes": 17 },
+    "coverartist": "Original Broadway Cast",
+  "coveryear": 1967,
+  "covercountry": "USA",
+  "covertitle": "Hair",
+  "coveryoutubeid": "gdLLyDTgNIU"
 },
 {
   "id": "1969-10",
@@ -7517,7 +7941,12 @@
   "peakPos": 1,
   "weeksOnChart": 6,
   "singleRatingA": { "score": 3.03, "votes": 12 },
-  "trackRatingA": { "score": 3.52, "votes": 2 }
+  "trackRatingA": { "score": 3.52, "votes": 2 },
+    "coverartist": "Mungo Jerry",
+  "coveryear": 1970,
+  "covercountry": "UK",
+  "covertitle": "In The Summertime",
+  "coveryoutubeid": "wvUQcnfwUUM"
 },
 {
   "id": "1970-4",
@@ -7641,7 +8070,12 @@
   "peakPos": 1,
   "weeksOnChart": 4,
   "singleRatingA": { "score": 3.78, "votes": 491 },
-  "trackRatingA": { "score": 4.18, "votes": 1804 }
+  "trackRatingA": { "score": 4.18, "votes": 1804 },
+    "coverartist": "Daniel Alomía Robles",
+  "coveryear": 1913,
+  "covercountry": "Peru",
+  "covertitle": "El Condor Pasa",
+  "coveryoutubeid": "w-rZxLQg3Io"
 },
 {
   "id": "1970-8",
@@ -7705,7 +8139,12 @@
   "peakPos": 1,
   "weeksOnChart": 1,
   "singleRatingA": { "score": 2.75, "votes": 7 },
-  "trackRatingA": { "score": 3.00, "votes": 1 }
+  "trackRatingA": { "score": 3.00, "votes": 1 },
+    "coverartist": "Mary Hopkin",
+  "coveryear": 1970,
+  "covercountry": "UK",
+  "covertitle": "Knock Knock Who's There",
+  "coveryoutubeid": "lb0dBVWozRo"
 },
 {
   "id": "1970-10",
@@ -7735,7 +8174,13 @@
   "peakPos": 1,
   "weeksOnChart": 7,
   "singleRatingA": { "score": 2.73, "votes": 15 },
-  "trackRatingA": { "score": 2.32, "votes": 3 }
+  "trackRatingA": { "score": 2.32, "votes": 3 },
+    "coverartist": "B. J. Thomas",
+  "coveryear": 1969,
+  "covercountry": "USA",
+  "covertitle": "Raindrops Keep Fallin' on My Head",
+  "coveryoutubeid": "sySlY1XKlhM"
+
 },
 {
   "id": "1970-11",
@@ -7825,7 +8270,12 @@
   "peakPos": 1,
   "weeksOnChart": 1,
   "singleRatingA": { "score": 3.29, "votes": 193 },
-  "trackRatingA": { "score": 3.34, "votes": 547 }
+  "trackRatingA": { "score": 3.34, "votes": 547 },
+    "coverartist": "Lead Belly",
+  "coveryear": 1940,
+  "covercountry": "USA",
+  "covertitle": "Cottonfields",
+  "coveryoutubeid": "hSnuMaA7duo"
 },
 {
   "id": "1970-14",
@@ -7889,7 +8339,12 @@
   "peakPos": 3,
   "weeksOnChart": null,
   "singleRatingA": { "score": 3.25, "votes": 204 },
-  "trackRatingA": { "score": 3.85, "votes": 156 }
+  "trackRatingA": { "score": 3.85, "votes": 156 },
+    "coverartist": "Ray Peterson",
+  "coveryear": 1959,
+  "covercountry": "USA",
+  "covertitle": "The Wonder of You",
+  "coveryoutubeid": "vYYOFNeLZEg"
 },
 {
   "id": "1971-1",
@@ -8009,7 +8464,12 @@
   "peakPos": 1,
   "weeksOnChart": 7,
   "singleRatingA": { "score": 2.28, "votes": 13 },
-  "trackRatingA": { "score": 1.50, "votes": 1 }
+  "trackRatingA": { "score": 1.50, "votes": 1 },
+    "coverartist": "The Rays",
+  "coveryear": 1957,
+  "covercountry": "USA",
+  "covertitle": "Daddy Cool",
+  "coveryoutubeid": "abB9wLz0VOM"
 },
 {
   "id": "1971-5",
@@ -8035,7 +8495,7 @@
   "genretaxonomy": "countryfolk",
   "primarygenre": "Country Pop",
   "subgenres": ["Bakersfield Sound"],
-  "descriptors": ["female vocalist", "melodic", "travel", "narrative", "bouncy", "rhythmic", "vehicles", "bittersweet", "sentimental", "breakup", "longing","nostalgia"],
+  "descriptors": ["female vocalist", "melodic", "travel", "narrative", "bouncy", "rhythmic", "vehicles", "bittersweet", "sentimental", "breakup", "longing","nostalgia", "aviation"],
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 3.20, "votes": 28 },
@@ -8069,7 +8529,12 @@
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 2.91, "votes": 46 },
-  "trackRatingA": { "score": 3.38, "votes": 14 }
+  "trackRatingA": { "score": 3.38, "votes": 14 },
+    "coverartist": "Yvonne Elliman",
+  "coveryear": 1971,
+  "covercountry": "USA",
+  "covertitle": "I Don't Know How to Love Him",
+  "coveryoutubeid": "6L49YHy-xms"
 },
 {
   "id": "1971-7",
@@ -8129,7 +8594,12 @@
   "peakPos": 1,
   "weeksOnChart": 5,
   "singleRatingA": { "score": 2.76, "votes": 44 },
-  "trackRatingA": { "score": 3.35, "votes": 20 }
+  "trackRatingA": { "score": 3.35, "votes": 20 },
+    "coverartist": ["First documented recording by", "Clarence Greene"],
+  "coveryear": 1927,
+  "covercountry": ["null", "USA"],
+  "covertitle": "Banks of the Ohio",
+  "coveryoutubeid": "kkEK6s5QdT8"
 },
 {
   "id": "1971-9",
@@ -8159,7 +8629,12 @@
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 3.37, "votes": 252 },
-  "trackRatingA": { "score": 3.62, "votes": 70 }
+  "trackRatingA": { "score": 3.62, "votes": 70 },
+    "coverartist": "Billy Joe Royal",
+  "coveryear": 1967,
+  "covercountry": "USA",
+  "covertitle": "I Never Promised You a Rose Garden",
+  "coveryoutubeid": "Qm_y4aVnCkM"
 },
 {
   "id": "1971-10",
@@ -8189,7 +8664,8 @@
   "peakPos": 4,
   "weeksOnChart": null,
   "singleRatingA": { "score": 3.71, "votes": 112 },
-  "trackRatingA": { "score": 3.65, "votes": 22 }
+  "trackRatingA": { "score": 3.65, "votes": 22 },
+  "coveryoutubeid": "HuS5NuXRb5Y"
 },
 {
   "id": "1971-11",
@@ -8335,7 +8811,7 @@
   "genretaxonomy": "soulrnb",
   "primarygenre": "Pop Soul",
   "subgenres": ["Motown Sound"],
-  "descriptors": ["rejection","female vocalist", "longing", "breakup", "melodic", "passionate", "bittersweet", "angry", "divorce","love","sentimental","melancholic","romantic","lush","orchestral","anxious","lonely","betrayal","marriage","ballad","warm"],
+  "descriptors": ["jewelry", "rejection","female vocalist", "longing", "breakup", "melodic", "passionate", "bittersweet", "angry", "divorce","love","sentimental","melancholic","romantic","lush","orchestral","anxious","lonely","betrayal","marriage","ballad","warm"],
   "peakPos": 5,
   "weeksOnChart": null,
   "singleRatingA": { "score": 3.74, "votes": 430 },
@@ -8365,11 +8841,16 @@
   "genretaxonomy": "jazztraditionalpop",
   "primarygenre": "Brill Building",
   "subgenres": ["Teen Pop", "Bubblegum"],
-  "descriptors": ["love", "romantic", "male vocalist", "melodic", "longing", "soft", "ballad", "orchestral", "sentimental", "cover","adolescence","warm","mellow","bittersweet"],
+  "descriptors": ["dogs", "love", "romantic", "male vocalist", "melodic", "longing", "soft", "ballad", "orchestral", "sentimental", "cover","adolescence","warm","mellow","bittersweet"],
   "peakPos": 1,
   "weeksOnChart": 6,
   "singleRatingA": { "score": 1.51, "votes": 178 },
-  "trackRatingA": { "score": 1.66, "votes": 27 }
+  "trackRatingA": { "score": 1.66, "votes": 27 },
+    "coverartist": "Paul Anka",
+  "coveryear": 1960,
+  "covercountry": "Canada",
+  "covertitle": "Puppy Love",
+  "coveryoutubeid": "gyshr1hhv3E"
 },
 {
   "id": "1972-2",
@@ -8399,7 +8880,12 @@
   "peakPos": 1,
   "weeksOnChart": 5,
   "singleRatingA": { "score": 3.89, "votes": 616 },
-  "trackRatingA": { "score": 4.26, "votes": 519 }
+  "trackRatingA": { "score": 4.26, "votes": 519 },
+    "coverartist": "Badfinger",
+  "coveryear": 1970,
+  "covercountry": "UK",
+  "covertitle": "Without You",
+  "coveryoutubeid": "9aTnwArYjoM"
 },
 {
   "id": "1972-3",
@@ -8519,7 +9005,12 @@
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 3.08, "votes": 13 },
-  "trackRatingA": { "score": 3.50, "votes": 2 }
+  "trackRatingA": { "score": 3.50, "votes": 2 },
+    "coverartist": "Carl Perkins",
+  "coveryear": 1956,
+  "covercountry": "USA",
+  "covertitle": "Boppin' the Blues",
+  "coveryoutubeid": "Yhe3LkbSIPw"
 },
 {
   "id": "1972-7",
@@ -8579,7 +9070,12 @@
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 3.73, "votes": 432 },
-  "trackRatingA": { "score": 4.07, "votes": 247 }
+  "trackRatingA": { "score": 4.07, "votes": 247 },
+  "coverartist": "Peggy Seeger",
+  "coveryear": 1957,
+  "covercountry": "USA",
+  "covertitle": "The First Time Ever I Saw Your Face",
+  "coveryoutubeid": "cXYPb0rrwbA"
 },
 {
   "id": "1972-9",
@@ -8609,7 +9105,12 @@
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 2.57, "votes": 36 },
-  "trackRatingA": { "score": 3.05, "votes": 14 }
+  "trackRatingA": { "score": 3.05, "votes": 14 },
+    "coverartist": "The Association",
+  "coveryear": 1966,
+  "covercountry": "USA",
+  "covertitle": "Cherish",
+  "coveryoutubeid": "ZWQgT2YeV1k"
 },
 {
   "id": "1972-10",
@@ -8849,7 +9350,12 @@
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 3.15, "votes": 38 },
-  "trackRatingA": { "score": 3.40, "votes": 5 }
+  "trackRatingA": { "score": 3.40, "votes": 5 },
+    "coverartist": "Mina",
+  "coveryear": 1972,
+  "covercountry": "Italy",
+  "covertitle": "Grande, grande, grande",
+  "coveryoutubeid": "0f2OIs5cRWU"
 },
 {
   "id": "1973-3",
@@ -8909,7 +9415,12 @@
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 2.56, "votes": 12 },
-  "trackRatingA": { "score": 2.73, "votes": 2 }
+  "trackRatingA": { "score": 2.73, "votes": 2 },
+    "coverartist": "Val Doonican",
+  "coveryear": 1973,
+  "covercountry": "Ireland",
+  "covertitle": "Heaven is My Woman's Love",
+  "coveryoutubeid": "VBXuv2sp5P4"
 },
 {
   "id": "1973-5",
@@ -8969,7 +9480,12 @@
   "peakPos": 1,
   "weeksOnChart": 5,
   "singleRatingA": { "score": 2.72, "votes": 83 },
-  "trackRatingA": { "score": 2.98, "votes": 22 }
+  "trackRatingA": { "score": 2.98, "votes": 22 },
+    "coverartist": "Alex Harvey",
+  "coveryear": 1971,
+  "covercountry": "USA",
+  "covertitle": "Delta Dawn",
+  "coveryoutubeid": "5g3I6oVLecg"
 },
 {
   "id": "1973-7",
@@ -9059,7 +9575,12 @@
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 3.02, "votes": 43 },
-  "trackRatingA": { "score": 3.12, "votes": 16 }
+  "trackRatingA": { "score": 3.12, "votes": 16 },
+    "coverartist": "Don Mclean",
+  "coveryear": 1971,
+  "covercountry": "USA",
+  "covertitle": "And I Love You So",
+  "coveryoutubeid": "qarnzcRbPMk"
 },
 {
   "id": "1973-10",
@@ -9239,7 +9760,12 @@
   "peakPos": 3,
   "weeksOnChart": null,
   "singleRatingA": { "score": 2.61, "votes": 7 },
-  "trackRatingA": { "score": null, "votes": null }
+  "trackRatingA": { "score": null, "votes": null },
+    "coverartist": "Tammy Wynette",
+  "coveryear": 1967,
+  "covercountry": "USA",
+  "covertitle": "I Don't Wanna Play House",
+  "coveryoutubeid": "uCc9tJlRUZ4"
 },
 {
   "id": "1974-1",
@@ -9385,11 +9911,16 @@
   "genretaxonomy": "countryfolk",
   "primarygenre": "Folk Pop",
   "subgenres": ["Sunshine Pop", "Baroque Pop", "Soft Rock"],
-  "descriptors": ["death", "sentimental", "bittersweet", "funereal", "male vocalist", "sombre", "melancholic", "daytime", "soft", "nostalgia", "melodic", "spring", "sad", "lush", "mellow", "lyrical dissonance", "serious", "cover", "farewell","family","friendship","death"],
+  "descriptors": ["sun", "death", "sentimental", "bittersweet", "funereal", "male vocalist", "sombre", "melancholic", "daytime", "soft", "nostalgia", "melodic", "spring", "sad", "lush", "mellow", "lyrical dissonance", "serious", "cover", "farewell","family","friendship","death"],
   "peakPos": 1,
   "weeksOnChart": 4,
   "singleRatingA": { "score": 2.84, "votes": 442 },
-  "trackRatingA": { "score": 3.33, "votes": 107 }
+  "trackRatingA": { "score": 3.33, "votes": 107 },
+    "coverartist": "Jacques Brel",
+  "coveryear": 1961,
+  "covercountry": "Belgium",
+  "covertitle": "Le moribond",
+  "coveryoutubeid": "7dENI7urpQo"
 },
 {
   "id": "1974-6",
@@ -9835,7 +10366,7 @@
   "genretaxonomy": "rock",
   "primarygenre": "Glam Rock",
   "subgenres": ["Psychedelic Rock", "Funk Rock"],
-  "descriptors": ["male vocalist", "melodic", "psychedelic", "film", "ominous", "horror", "stomping", "surreal", "television", "rhythmic", "vocal group", "anxious", "chaotic", "violence", "dark humor", "suspenseful"],
+  "descriptors": ["fear", "male vocalist", "melodic", "psychedelic", "film", "ominous", "horror", "stomping", "surreal", "television", "rhythmic", "vocal group", "anxious", "chaotic", "violence", "dark humor", "suspenseful"],
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 3.48, "votes": 78 },
@@ -9899,7 +10430,12 @@
   "peakPos": 1,
   "weeksOnChart": 5,
   "singleRatingA": { "score": 2.93, "votes": 208 },
-  "trackRatingA": { "score": 3.21, "votes": 49 }
+  "trackRatingA": { "score": 3.21, "votes": 49 },
+    "coverartist": "The Marvelettes",
+  "coveryear": 1961,
+  "covercountry": "USA",
+  "covertitle": "Please Mr. Postman",
+  "coveryoutubeid": "425GpjTSlS4"
 },
 {
   "id": "1975-8",
@@ -9989,7 +10525,12 @@
   "peakPos": 4,
   "weeksOnChart": null,
   "singleRatingA": { "score": 2.83, "votes": 15 },
-  "trackRatingA": { "score": 2.75, "votes": 2 }
+  "trackRatingA": { "score": 2.75, "votes": 2 },
+    "coverartist": "Larry Williams",
+  "coveryear": 1957,
+  "covercountry": "USA",
+  "covertitle": "Bony Moronie",
+  "coveryoutubeid": "5725Xf1F090"
 },
 {
   "id": "1975-11",
@@ -10195,7 +10736,7 @@
   "genretaxonomy": "rock",
   "primarygenre": "Progressive Rock",
   "subgenres": ["Art Rock", "Rock Opera", "Piano Rock", "Hard Rock", "Glam Rock", "Vocal Group", "Progressive Pop", "Operetta", "Heavy Metal"],
-  "descriptors": ["epic", "eclectic", "male vocalist", "passionate", "progressive", "anthemic", "suite", "quirky", "melodic", "energetic", "death", "theatrical", "bittersweet", "crime", "triumphant", "lonely", "cryptic", "playful", "melancholic", "violence", "complex", "lush", "existential", "through-composed", "technical", "homicide", "pessimistic", "introspective", "sentimental", "narrative", "maximalist", "poetic", "family", "mysterious", "sombre", "poverty", "vocal group", "pastiche", "religious"],
+  "descriptors": ["mixed meter", "epic", "eclectic", "male vocalist", "passionate", "progressive", "anthemic", "suite", "quirky", "melodic", "energetic", "death", "theatrical", "bittersweet", "crime", "triumphant", "lonely", "cryptic", "playful", "melancholic", "violence", "complex", "lush", "existential", "through-composed", "technical", "homicide", "pessimistic", "introspective", "sentimental", "narrative", "maximalist", "poetic", "family", "mysterious", "sombre", "poverty", "vocal group", "pastiche", "religious"],
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 3.77, "votes": 3282 },
@@ -10559,7 +11100,12 @@
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 3.62, "votes": 268 },
-  "trackRatingA": { "score": 3.54, "votes": 11 }
+  "trackRatingA": { "score": 3.54, "votes": 11 },
+    "coverartist": "Wilbert Harrison",
+  "coveryear": 1962,
+  "covercountry": "USA",
+  "covertitle": "Let's Stick Together",
+  "coveryoutubeid": "ayWbi9CMvek"
 },
 {
   "id": "1976-10",
@@ -10709,7 +11255,12 @@
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 2.63, "votes": 45 },
-  "trackRatingA": { "score": 2.26, "votes": 6 }
+  "trackRatingA": { "score": 2.26, "votes": 6 },
+    "coverartist": "Eric Carmen",
+  "coveryear": 1975,
+  "covercountry": "USA",
+  "covertitle": "That's Rock 'n' Roll",
+  "coveryoutubeid": "_qVTr0Ao8ps"
 },
 {
   "id": "1977-5",
@@ -10829,7 +11380,12 @@
   "peakPos": 1,
   "weeksOnChart": 5,
   "singleRatingA": { "score": 2.71, "votes": 34 },
-  "trackRatingA": { "score": 2.78, "votes": 12 }
+  "trackRatingA": { "score": 2.78, "votes": 12 },
+    "coverartist": "Cannon's Jug Stompers",
+  "coveryear": 1929,
+  "covercountry": "USA",
+  "covertitle": "Walk Right In",
+  "coveryoutubeid": "X3qnDXRukoM"
 },
 {
   "id": "1977-9",
@@ -11039,7 +11595,7 @@
   "genretaxonomy": "rock",
   "primarygenre": "Adult Contemporary",
   "subgenres": ["Soft Rock", "Blue-Eyed Soul", "Yacht Rock"],
-  "descriptors": ["melodic", "ballad", "love", "male vocalist", "romantic", "soft", "mellow", "lush", "sentimental", "warm", "smooth", "longing", "cover"],
+  "descriptors": ["melodic", "ballad", "love", "male vocalist", "romantic", "soft", "mellow", "lush", "sentimental", "warm", "smooth", "longing"],
   "peakPos": 8,
   "weeksOnChart": null,
   "singleRatingA": { "score": 2.76, "votes": 161 },
@@ -11133,7 +11689,12 @@
   "peakPos": 1,
   "weeksOnChart": 6,
   "singleRatingA": { "score": 2.96, "votes": 374 },
-  "trackRatingA": { "score": 3.57, "votes": 163 }
+  "trackRatingA": { "score": 3.57, "votes": 163 },
+    "coverartist": "The Melodians",
+  "coveryear": 1970,
+  "covercountry": "Jamaica",
+  "covertitle": "Rivers of Babylon",
+  "coveryoutubeid": "BXf1j8Hz2bU"
 },
 {
   "id": "1978-4",
@@ -11193,7 +11754,12 @@
   "peakPos": 1,
   "weeksOnChart": 1,
   "singleRatingA": { "score": 2.92, "votes": 91 },
-  "trackRatingA": { "score": 3.09, "votes": 11 }
+  "trackRatingA": { "score": 3.09, "votes": 11 },
+    "coverartist": "Los Bravos",
+  "coveryear": 1966,
+  "covercountry": "Spain",
+  "covertitle": "Black Is Black",
+  "coveryoutubeid": "LkgyV_tTQfQ"
 },
 {
   "id": "1978-6",
@@ -11369,7 +11935,7 @@
   "genretaxonomy": "rock",
   "primarygenre": "Art Pop",
   "subgenres": ["Baroque Pop", "Progressive Pop", "Piano Rock", "Soft Rock"],
-  "descriptors": [	"passionate", "ethereal", "romantic", "love", "female vocalist", "lush", "epic", "melodic", "warm", "poetic", "bittersweet", "longing", "progressive", "melancholic", "literature", "uplifting", "paranormal", "quirky", "lonely", "sentimental", "playful", "uncommon time signatures", "theatrical", "soothing", "soft", "afterlife", "ballad", "technical", "bright", "ghosts", "twinkling", "winter", "falsetto", "atmospheric"],
+  "descriptors": ["gothic",	"passionate", "ethereal", "romantic", "love", "female vocalist", "lush", "epic", "melodic", "warm", "poetic", "bittersweet", "longing", "progressive", "melancholic", "literature", "uplifting", "paranormal", "quirky", "lonely", "sentimental", "playful", "uncommon time signatures", "theatrical", "soothing", "soft", "afterlife", "ballad", "technical", "bright", "ghosts", "twinkling", "winter", "falsetto", "atmospheric"],
   "peakPos": 1,
   "weeksOnChart": 3,
   "singleRatingA": { "score": 4.37, "votes": 3256 },
@@ -11403,7 +11969,12 @@
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 1.37, "votes": 50 },
-  "trackRatingA": { "score": 1.44, "votes": 6 }
+  "trackRatingA": { "score": 1.44, "votes": 6 },
+    "coverartist": "The Beach Boys",
+  "coveryear": 1963,
+  "covercountry": "USA",
+  "covertitle": "Surfin' USA",
+  "coveryoutubeid": "H0bhSGfKTs4"
 },
 {
   "id": "1978-13",
@@ -11733,7 +12304,12 @@
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 3.48, "votes": 402 },
-  "trackRatingA": { "score": 3.47, "votes": 69 }
+  "trackRatingA": { "score": 3.47, "votes": 69 },
+  "coverartist": "Eddie Floyd",
+  "coveryear": 1966,
+  "covercountry": "USA",
+  "covertitle": "Knock on Wood",
+  "coveryoutubeid": "Kceiks__PsE"
 },
 {
   "id": "1979-2",
@@ -11849,7 +12425,7 @@
   "genretaxonomy": "dance",
   "primarygenre": "Disco",
   "subgenres": ["Euro-Disco"],
-  "descriptors": ["female vocalist", "sensual", "sexual", "anthemic", "melodic", "rhythmic", "energetic", "passionate", "romantic", "repetitive", "lush", "nightlife", "nocturnal", "bouncy", "love", "cover", "four on the floor"],
+  "descriptors": ["female vocalist", "sensual", "sexual", "anthemic", "melodic", "rhythmic", "energetic", "passionate", "romantic", "repetitive", "lush", "nightlife", "nocturnal", "bouncy", "love", "four on the floor"],
   "peakPos": 5,
   "weeksOnChart": null,
   "singleRatingA": { "score": 2.65, "votes": 9 },
@@ -12183,7 +12759,12 @@
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 3.05, "votes": 146 },
-  "trackRatingA": { "score": 3.50, "votes": 37 }
+  "trackRatingA": { "score": 3.50, "votes": 37 },
+    "coverartist": "The Crickets",
+  "coveryear": 1960,
+  "covercountry": "USA",
+  "covertitle": "More Than I Can Say",
+  "coveryoutubeid": "A3pMJ_GW4Yo"
 },
 {
   "id": "1980-9",
@@ -12363,7 +12944,12 @@
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 2.98, "votes": 9 },
-  "trackRatingA": { "score": null, "votes": null }
+  "trackRatingA": { "score": null, "votes": null },
+    "coverartist": "Waylon Jennings",
+  "coveryear": 1975,
+  "covercountry": "USA",
+  "covertitle": "Dreaming My Dreams With You",
+  "coveryoutubeid": "iChaEFS0HGo"
 },
 {
   "id": "1980-15",
@@ -12449,11 +13035,19 @@
   "genretaxonomy": "dance",
   "primarygenre": "Disco",
   "subgenres": ["Mashup", "Merseybeat", "Novelty"],
-  "descriptors": ["remix", "medley", "repetitive", "vocal group", "novelty", "melodic", "female vocalist", "male vocalist", "sampling", "energetic", "rhythmic", "bouncy", "list song", "cover", "pastiche", "playful", "four on the floor"],
+  "descriptors": ["remix", "medley", "repetitive", "vocal group", "novelty", "melodic", "female vocalist", "male vocalist", "sampling", "energetic", "rhythmic", "bouncy", "list song", "pastiche", "playful", "four on the floor"],
   "peakPos": 1,
   "weeksOnChart": 4,
   "singleRatingA": { "score": 2.43, "votes": 202 },
-  "trackRatingA": { "score": 2.28, "votes": 15 }
+  "trackRatingA": { "score": 2.28, "votes": 15 },
+  "relatedyoutubeid": "Qyclqo_AV2M",
+  "related2youtubeid": "5en2JMLA8Z0",
+  "related3youtubeid": "8scSwaKbE64",
+         "related4artist": "The Archies",
+  "related4year": 1969,
+  "related4country": "USA",
+  "related4title": "Sugar, Sugar",
+  "related4youtubeid": "Sj0pzxGyvUQ"
 },
 {
   "id": "1981-3",
@@ -12513,7 +13107,12 @@
   "peakPos": 1,
   "weeksOnChart": 4,
   "singleRatingA": { "score": 3.65, "votes": 445 },
-  "trackRatingA": { "score": 3.91, "votes": 77 }
+  "trackRatingA": { "score": 3.91, "votes": 77 },
+    "coverartist": "John Lennon",
+  "coveryear": 1971,
+  "covercountry": "UK",
+  "covertitle": "Jealous Guy",
+  "coveryoutubeid": "wADRRYNHhOA"
 },
 {
   "id": "1981-5",
@@ -12573,7 +13172,12 @@
   "peakPos": 1,
   "weeksOnChart": 5,
   "singleRatingA": { "score": 3.64, "votes": 982 },
-  "trackRatingA": { "score": 3.96, "votes": 209 }
+  "trackRatingA": { "score": 3.96, "votes": 209 },
+    "coverartist": "Jackie DeShannon",
+  "coveryear": 1974,
+  "covercountry": "USA",
+  "covertitle": "Bette Davis Eyes",
+  "coveryoutubeid": "FAQsOJbs-yo"
 },
 {
   "id": "1981-7",
@@ -12723,7 +13327,12 @@
   "peakPos": 1,
   "weeksOnChart": 1,
   "singleRatingA": { "score": 2.58, "votes": 121 },
-  "trackRatingA": { "score": 2.86, "votes": 16 }
+  "trackRatingA": { "score": 2.86, "votes": 16 },
+    "coverartist": "Stuart Hamblen",
+  "coveryear": 1954,
+  "covercountry": "USA",
+  "covertitle": "This Ole House",
+  "coveryoutubeid": "0WhLhF12TBE"
 },
 {
   "id": "1981-12",
@@ -12874,6 +13483,7 @@
   "weeksOnChart": 6,
   "singleRatingA": { "score": 3.03, "votes": 1055 },
   "trackRatingA": { "score": 3.98, "votes": 345 }
+
 },
 {
   "id": "1982-2",
@@ -12933,7 +13543,12 @@
   "peakPos": 1,
   "weeksOnChart": 3,
   "singleRatingA": { "score": 4.03, "votes": 2229 },
-  "trackRatingA": { "score": 4.45, "votes": 980 }
+  "trackRatingA": { "score": 4.45, "votes": 980 },
+    "coverartist": "Gloria Jones",
+  "coveryear": 1964,
+  "covercountry": "USA",
+  "covertitle": "Tainted Love",
+  "coveryoutubeid": "EH4yq-goqiA"
 },
 {
   "id": "1982-4",
@@ -13023,7 +13638,12 @@
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 2.86, "votes": 599 },
-  "trackRatingA": { "score": 3.26, "votes": 120 }
+  "trackRatingA": { "score": 3.26, "votes": 120 },
+    "coverartist": "Racey",
+  "coveryear": 1979,
+  "covercountry": "UK",
+  "covertitle": "Kitty",
+  "coveryoutubeid": "cQv7IgGPXLY"
 },
 {
   "id": "1982-7",
@@ -13053,7 +13673,12 @@
   "peakPos": 1,
   "weeksOnChart": 5,
   "singleRatingA": { "score": 3.07, "votes": 873 },
-  "trackRatingA": { "score": 3.75, "votes": 292 }
+  "trackRatingA": { "score": 3.75, "votes": 292 },
+    "coverartist": "Arrows",
+  "coveryear": 1975,
+  "covercountry": "UK",
+  "covertitle": "I Love Rock 'n' Roll",
+  "coveryoutubeid": "8AT_Pbtyid0"
 },
 {
   "id": "1982-8",
@@ -13353,7 +13978,12 @@
   "peakPos": 1,
   "weeksOnChart": 7,
   "singleRatingA": { "score": 3.54, "votes": 467 },
-  "trackRatingA": { "score": 3.84, "votes": 124 }
+  "trackRatingA": { "score": 3.84, "votes": 124 },
+    "coverartist": "Umberto Tozzi",
+  "coveryear": 1979,
+  "covercountry": "Italy",
+  "covertitle": "Gloria",
+  "coveryoutubeid": "8Zs7VWqNGHg"
 },
 {
   "id": "1983-3",
@@ -13439,7 +14069,7 @@
   "genretaxonomy": "rock",
   "primarygenre": "Pop Rock",
   "subgenres": ["AOR", "Rock Opera", "Adult Contemporary", "Progressive Pop", "Rock Musical"],
-  "descriptors": ["passionate", "female vocalist", "ballad", "love", "anthemic", "triumphant", "wall of sound", "epic", "lush", "rain", "theatrical", "longing", "bittersweet", "melancholic", "nocturnal", "sentimental", "melodic", "romantic", "mysterious", "vampires", "maximalist", "uplifting", "poetic", "obsession"],
+  "descriptors": ["gothic","passionate", "female vocalist", "ballad", "love", "anthemic", "triumphant", "wall of sound", "epic", "lush", "rain", "theatrical", "longing", "bittersweet", "melancholic", "nocturnal", "sentimental", "melodic", "romantic", "mysterious", "vampires", "maximalist", "uplifting", "poetic", "obsession"],
   "peakPos": 1,
   "weeksOnChart": 6,
   "singleRatingA": { "score": 3.57, "votes": 1248 },
@@ -13799,7 +14429,7 @@
   "genretaxonomy": "dance",
   "primarygenre": "Dance-Pop",
   "subgenres": ["Film Soundtrack", "Minneapolis Sound", "Halloween Music", "Synth Funk"],
-  "descriptors": ["paranormal", "halloween", "nocturnal", "triumphant", "anthemic", "male vocalist", "melodic", "suspenseful", "ghosts", "playful", "energetic", "party", "repetitive", "humorous", "optimistic", "fantasy", "bouncy", "uplifting", "horror", "pastiche", "rhythmic", "call and response", "film", "four on the floor"],
+  "descriptors": ["fear", "paranormal", "halloween", "nocturnal", "triumphant", "anthemic", "male vocalist", "melodic", "suspenseful", "ghosts", "playful", "energetic", "party", "repetitive", "humorous", "optimistic", "fantasy", "bouncy", "uplifting", "horror", "pastiche", "rhythmic", "call and response", "film", "four on the floor"],
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 3.37, "votes": 852 },
@@ -13983,7 +14613,12 @@
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 3.73, "votes": 1558 },
-  "trackRatingA": { "score": 4.31, "votes": 928 }
+  "trackRatingA": { "score": 4.31, "votes": 928 },
+    "coverartist": "Robert Hazard",
+  "coveryear": 1979,
+  "covercountry": "USA",
+  "covertitle": "Girls Just Want to Have Fun",
+  "coveryoutubeid": "5aLNwOxPsjg"
 },
 {
   "id": "1984-9",
@@ -14189,7 +14824,7 @@
   "genretaxonomy": "dance",
   "primarygenre": "Synthpop",
   "subgenres": ["Dance-Pop", "Hi-NRG", "New Wave", "New Pop", "EBM"],
-  "descriptors": ["sexual", "LGBTQ", "energetic", "male vocalist", "anthemic", "hedonism", "party", "gay", "dense", "melodic", "repetitive", "lush", "rhythmic", "mechanical", "sensual", "nocturnal", "playful", "passionate", "provocative", "squelchy", "bassy", "four on the floor"],
+  "descriptors": ["kink", "sexual", "LGBTQ", "energetic", "male vocalist", "anthemic", "hedonism", "party", "gay", "dense", "melodic", "repetitive", "lush", "rhythmic", "mechanical", "sensual", "nocturnal", "playful", "passionate", "provocative", "squelchy", "bassy", "four on the floor"],
   "peakPos": 5,
   "weeksOnChart": null,
   "singleRatingA": { "score": 3.68, "votes": 1142 },
@@ -14437,7 +15072,12 @@
   "peakPos": 1,
   "weeksOnChart": 3,
   "singleRatingA": { "score": 2.59, "votes": 277 },
-  "trackRatingA": { "score": 2.95, "votes": 58 }
+  "trackRatingA": { "score": 2.95, "votes": 58 },
+    "coverartist": ["Sonny Bono", "Cher"],
+  "coveryear": 1965,
+  "covercountry": "USA",
+  "covertitle": "I Got You Babe",
+  "coveryoutubeid": "HKGjCPBSG38"
 },
 {
   "id": "1985-9",
@@ -14527,7 +15167,12 @@
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 2.33, "votes": 883 },
-  "trackRatingA": { "score": 2.96, "votes": 84 }
+  "trackRatingA": { "score": 2.96, "votes": 84 },
+    "coverartist": "Martha and The Vandellas",
+  "coveryear": 1964,
+  "covercountry": "USA",
+  "covertitle": "Dancing In The Street",
+  "coveryoutubeid": "GuCBXTfoVq8"
 },
 {
   "id": "1985-12",
@@ -14767,7 +15412,12 @@
   "peakPos": 1,
   "weeksOnChart": 7,
   "singleRatingA": { "score": 3.08, "votes": 645 },
-  "trackRatingA": { "score": 3.53, "votes": 157 }
+  "trackRatingA": { "score": 3.53, "votes": 157 },
+  "coverartist": ["Shocking Blue"],
+  "covertitle": ["Venus"], 
+  "covercountry": ["Netherlands"],
+  "coveryear": [1969],
+  "coveryoutubeid": ["8LhkyyCvUHk"]
 },
 {
   "id": "1986-5",
@@ -14857,7 +15507,12 @@
   "peakPos": 1,
   "weeksOnChart": 6,
   "singleRatingA": { "score": 2.83, "votes": 116 },
-  "trackRatingA": { "score": 2.44, "votes": 14 }
+  "trackRatingA": { "score": 2.44, "votes": 14 },
+  "coverartist": ["Cliff Richard"],
+  "covertitle": ["Living Doll"],
+  "coveryear": [1959],
+  "covercountry": ["UK"],
+  "coveryoutubeid": ["bYo8v6GAYGU"]
 },
 {
   "id": "1986-8",
@@ -15127,7 +15782,12 @@
   "peakPos": 1,
   "weeksOnChart": 7,
   "singleRatingA": { "score": 2.53, "votes": 431 },
-  "trackRatingA": { "score": 2.88, "votes": 470 }
+  "trackRatingA": { "score": 2.88, "votes": 470 },
+    "coverartist": "Little Eva",
+  "coveryear": 1961,
+  "covercountry": "USA",
+  "covertitle": "The Loco-Motion",
+  "coveryoutubeid": "eKpVQm41f8Y"
 },
 {
   "id": "1987-2",
@@ -15157,7 +15817,12 @@
   "peakPos": 1,
   "weeksOnChart": 7,
   "singleRatingA": { "score": 3.28, "votes": 416 },
-  "trackRatingA": { "score": 3.74, "votes": 88 }
+  "trackRatingA": { "score": 3.74, "votes": 88 },
+    "coverartist": "Richie Valens",
+  "coveryear": "1958",
+  "covercountry": "USA",
+  "covertitle": "La Bamba",
+  "coveryoutubeid": "0ymdjg9v8zM"
 },
 {
   "id": "1987-3",
@@ -15183,7 +15848,7 @@
   "genretaxonomy": "rock",
   "primarygenre": "Heartland Rock",
   "subgenres": ["Pop Rock", "Boogie Rock", "Blues Rock", "Rock & Roll"],
-  "descriptors": ["sentimental", "male vocalist", "nostalgia", "rhythmic", "repetitive", "about music", "longing", "melodic", "passionate", "anthemic", "energetic", "punchy", "pastiche", "cover", "happy", "uplifting"],
+  "descriptors": ["sentimental", "male vocalist", "nostalgia", "rhythmic", "repetitive", "about music", "longing", "melodic", "passionate", "anthemic", "energetic", "punchy", "pastiche", "happy", "uplifting"],
   "peakPos": 3,
   "weeksOnChart": null,
   "singleRatingA": { "score": 2.04, "votes": 525 },
@@ -15277,7 +15942,12 @@
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 3.40, "votes": 513 },
-  "trackRatingA": { "score": 3.90, "votes": 94 }
+  "trackRatingA": { "score": 3.90, "votes": 94 },
+    "coverartist": "The Supremes",
+  "coveryear": 1966,
+  "covercountry": "USA",
+  "covertitle": "You Keep Me Hangin' On",
+  "coveryoutubeid": "pi00f6oiMu4"
 },
 {
   "id": "1987-7",
@@ -15517,7 +16187,12 @@
   "peakPos": 1,
   "weeksOnChart": 1,
   "singleRatingA": { "score": 2.53, "votes": 103 },
-  "trackRatingA": { "score": 2.90, "votes": 25 }
+  "trackRatingA": { "score": 2.90, "votes": 25 },
+    "coverartist": "Mac Davis",
+  "coveryear": 1980,
+  "covercountry": "USA",
+  "covertitle": "I Want to Wake Up With You",
+  "coveryoutubeid": "b7oFO78pwps"
 },
 {
   "id": "1987-14",
@@ -15547,7 +16222,12 @@
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 2.90, "votes": 24 },
-  "trackRatingA": { "score": 2.78, "votes": 7 }
+  "trackRatingA": { "score": 2.78, "votes": 7 },
+    "coverartist": "John Kongos",
+  "coveryear": 1971,
+  "covercountry": "South Africa",
+  "covertitle": "He's Gonna Step On You Again",
+  "coveryoutubeid": "4N2Ul7ll-FM"
 },
 {
   "id": "1988-1",
@@ -15937,7 +16617,12 @@
   "peakPos": 5,
   "weeksOnChart": null,
   "singleRatingA": { "score": 2.82, "votes": 91 },
-  "trackRatingA": { "score": 3.45, "votes": 77 }
+  "trackRatingA": { "score": 3.45, "votes": 77 },
+    "coverartist": "Elvis Presley",
+  "coveryear": 1957,
+  "covercountry": "USA",
+  "covertitle": "Don't Be Cruel",
+  "coveryoutubeid": "CpKyFTYvhpU"
 },
 {
   "id": "1988-14",
@@ -15997,7 +16682,12 @@
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 3.21, "votes": 417 },
-  "trackRatingA": { "score": 3.46, "votes": 51 }
+  "trackRatingA": { "score": 3.46, "votes": 51 },
+      "remixartist": "Doctor Who Theme",
+  "remixyear": 1963,
+  "remixcountry": "UK",
+  "remixtitle": "Doctor Who ",
+  "remixyoutubeid": "75V4ClJZME4"
 },
 {
   "id": "1989-1",
@@ -16327,7 +17017,12 @@
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 2.09, "votes": 223 },
-  "trackRatingA": { "score": 2.72, "votes": 45 }
+  "trackRatingA": { "score": 2.72, "votes": 45 },
+  "coverartist": "Roger Whittaker",
+  "coveryear": 1981,
+  "covercountry": "Kenya",
+  "covertitle": "Wind Beneath My Wings",
+  "coveryoutubeid": "EKoaW7C1BMY"
 },
 {
   "id": "1989-12",
@@ -16387,7 +17082,12 @@
   "peakPos": 1,
   "weeksOnChart": 1,
   "singleRatingA": { "score": 2.73, "votes": 297 },
-  "trackRatingA": { "score": 3.59, "votes": 101 }
+  "trackRatingA": { "score": 3.59, "votes": 101 },
+    "coverartist": "Harold Melvin & The Blue Notes",
+  "coveryear": 1972,
+  "covercountry": "USA",
+  "covertitle": "If You Don't Know Me by Now",
+  "coveryoutubeid": "C1Qgh0_JF5o"
 },
 {
   "id": "1989-14",
@@ -16687,7 +17387,12 @@
   "peakPos": 1,
   "weeksOnChart": 5,
   "singleRatingA": { "score": 3.99, "votes": 796 },
-  "trackRatingA": { "score": 4.24, "votes": 280 }
+  "trackRatingA": { "score": 4.24, "votes": 280 },
+  "coverartist": "Todd Duncan",
+  "coveryear": 1955,
+  "covercountry": "USA",
+  "covertitle": "Unchained Melody",
+  "coveryoutubeid": "G11mDi_LXe8"
 },
 {
   "id": "1990-9",
@@ -16807,7 +17512,12 @@
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 2.68, "votes": 135 },
-  "trackRatingA": { "score": 3.03, "votes": 38 }
+  "trackRatingA": { "score": 3.03, "votes": 38 },
+    "coverartist": "Barry Mann",
+  "coveryear": 1980,
+  "covercountry": "USA",
+  "covertitle": "Don't Know Much",
+  "coveryoutubeid": "a5p7Z6uianA"
 },
 {
   "id": "1990-13",
@@ -16987,7 +17697,8 @@
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 2.91, "votes": 56 },
-  "trackRatingA": { "score": 2.74, "votes": 6 }
+  "trackRatingA": { "score": 2.74, "votes": 6 },
+  "relatedyoutubeid": "e__Pp4FxsjU"
 },
 {
   "id": "1991-4",
@@ -17017,7 +17728,12 @@
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 2.57, "votes": 66 },
-  "trackRatingA": { "score": 2.87, "votes": 10 }
+  "trackRatingA": { "score": 2.87, "votes": 10 },
+    "coverartist": "Rickie Lee Jones",
+  "coveryear": 1989,
+  "covercountry": "USA",
+  "covertitle": "The Horses",
+  "coveryoutubeid": "S-dMuyk5Pfc"
 },
 {
   "id": "1991-5",
@@ -17197,7 +17913,12 @@
   "peakPos": 4,
   "weeksOnChart": null,
   "singleRatingA": { "score": 2.74, "votes": 286 },
-  "trackRatingA": { "score": 3.49, "votes": 84 }
+  "trackRatingA": { "score": 3.49, "votes": 84 },
+  "coverartist": "Betty Everett",
+  "coveryear": 1964,
+  "covercountry": "USA",
+  "covertitle": "The Shoop Shoop Song (It's in His Kiss)",
+  "coveryoutubeid": "5XOVJsJAIW0"
 },
 {
   "id": "1991-11",
@@ -17557,7 +18278,8 @@
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 2.74, "votes": 135 },
-  "trackRatingA": { "score": 3.13, "votes": 18 }
+  "trackRatingA": { "score": 3.13, "votes": 18 },
+  "coveryoutubeid": "PwrVePMx6t0"
 },
 {
   "id": "1992-8",
@@ -17857,7 +18579,12 @@
   "peakPos": 1,
   "weeksOnChart": 10,
   "singleRatingA": { "score": 2.70, "votes": 1086 },
-  "trackRatingA": { "score": 3.66, "votes": 222 }
+  "trackRatingA": { "score": 3.66, "votes": 222 },
+    "coverartist": "Dolly Parton",
+  "coveryear": 1974,
+  "covercountry": "USA",
+  "covertitle": "I Will Always Love You",
+  "coveryoutubeid": "lKsQR72HY0s"
 },
 {
   "id": "1993-3",
@@ -17947,7 +18674,8 @@
   "peakPos": 1,
   "weeksOnChart": 7,
   "singleRatingA": { "score": 2.14, "votes": 357 },
-  "trackRatingA": { "score": 2.59, "votes": 70 }
+  "trackRatingA": { "score": 2.59, "votes": 70 },
+  "coveryoutubeid": "vGJTaP6anOU"
 },
 {
   "id": "1993-6",
@@ -18037,7 +18765,12 @@
   "peakPos": 1,
   "weeksOnChart": 1,
   "singleRatingA": { "score": 2.91, "votes": 235 },
-  "trackRatingA": { "score": 3.72, "votes": 110 }
+  "trackRatingA": { "score": 3.72, "votes": 110 },
+    "coverartist": "Harry Chapin",
+  "coveryear": 1974,
+  "covercountry": "USA",
+  "covertitle": "Cat's in the Cradle",
+  "coveryoutubeid": "KUwjNBjqR-c"
 },
 {
   "id": "1993-9",
@@ -18157,7 +18890,12 @@
   "peakPos": 3,
   "weeksOnChart": null,
   "singleRatingA": { "score": 2.34, "votes": 11 },
-  "trackRatingA": { "score": null, "votes": null }
+  "trackRatingA": { "score": null, "votes": null },
+  "coverartist": "Brenton Wood",
+  "coveryear": 1967,
+  "covercountry": "USA",
+  "covertitle": "Gimme Little Sign",
+  "coveryoutubeid": "W79LIAy_qp8"
 },
 {
   "id": "1993-13",
@@ -18277,7 +19015,12 @@
   "peakPos": 1,
   "weeksOnChart": 6,
   "singleRatingA": { "score": 2.50, "votes": 267 },
-  "trackRatingA": { "score": 3.16, "votes": 55 }
+  "trackRatingA": { "score": 3.16, "votes": 55 },
+  "coverartist": "The Troggs",
+  "covercountry": ["UK"],
+  "covertitle": "Love Is All Around",
+  "coveryear": 1967,
+  "coveryoutubeid": "WO6glz0wpmo"
 },
 {
   "id": "1994-2",
@@ -18307,7 +19050,12 @@
   "peakPos": 1,
   "weeksOnChart": 5,
   "singleRatingA": { "score": 2.36, "votes": 325 },
-  "trackRatingA": { "score": 2.80, "votes": 52 }
+  "trackRatingA": { "score": 2.80, "votes": 52 },
+  "coverartist": "John Michael Montgomery",
+  "covertitle": "I Swear",
+  "coveryear": 1993,
+  "covercountry": "USA",
+  "coveryoutubeid": "PnJav69UbI8"
 },
 {
   "id": "1994-3",
@@ -18427,7 +19175,12 @@
   "peakPos": 1,
   "weeksOnChart": 1,
   "singleRatingA": { "score": 2.53, "votes": 280 },
-  "trackRatingA": { "score": 3.77, "votes": 81 }
+  "trackRatingA": { "score": 3.77, "votes": 81 },
+  "coverartist": "Jennifer Rush",
+  "coveryear": 1985,
+  "covercountry": "USA",
+  "covertitle": "The Power of Love",
+  "coveryoutubeid": "b_zHQ6kFuQ0"
 },
 {
   "id": "1994-7",
@@ -18637,7 +19390,12 @@
   "peakPos": 1,
   "weeksOnChart": 4,
   "singleRatingA": { "score": 2.72, "votes": 30 },
-  "trackRatingA": { "score": 2.88, "votes": 11 }
+  "trackRatingA": { "score": 2.88, "votes": 11 },
+  "coverartist": ["KC and the Sunshine Band"],
+  "covercountry": ["USA"],
+  "covertitle": ["Give It Up"],
+  "coveryear": [1973],
+  "coveryoutubeid": "UBsIGF-KZZw"
 },
 {
   "id": "1994-14",
@@ -18940,7 +19698,12 @@
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 3.11, "votes": 14 },
-  "trackRatingA": { "score": 2.48, "votes": 2 }
+  "trackRatingA": { "score": 2.48, "votes": 2 },
+  "coverartist": "Earth, Wind & Fire",
+  "covercountry": ["USA"],
+  "coveryear": 1981,
+  "covertitle": "Let's Groove",
+  "coveryoutubeid": "Lrle0x_DHBM"
 },
 {
   "id": "1995-9",
@@ -19151,7 +19914,7 @@
   "weeksOnChart": null,
   "singleRatingA": { "score": 3.16, "votes": 3 },
   "trackRatingA": { "score": null, "votes": null },
-  "coveryoutubeid":"Z6qnRS36EgE"
+  "remixyoutubeid":"Z6qnRS36EgE"
 },
 {
   "id": "1996-1",
@@ -19185,7 +19948,8 @@
   "remixtitle":"Macarena",
   "remixartist":"Los Del Rio",
   "remixcountry":"Spain",
-  "remixyoutubeid": "Z7EsuR5I8SE"
+  "remixyoutubeid": "Z7EsuR5I8SE",
+  "remixyear": 1993
 
 },
 {
@@ -19195,7 +19959,7 @@
   "rank": 2,
   "tracks": [
     {
-      "title": "Killing Me Softly",
+      "title": "Killing Me Softly With His Song",
       "youtubeId": "oKOtzIo-uYw",
       "spotifyId": "https://open.spotify.com/track/0Q0IVlqMV64kNLlwjPj0Hl?si=c0b553e732e94315",
       "popularity": "83"
@@ -19216,7 +19980,12 @@
   "peakPos": 1,
   "weeksOnChart": 7,
   "singleRatingA": { "score": 3.58, "votes": 791 },
-  "trackRatingA": { "score": 4.41, "votes": 861 }
+  "trackRatingA": { "score": 4.41, "votes": 861 },
+  "coverartist": "Lori Lieberman",
+  "coveryear": 1992,
+  "covercountry": "USA",
+  "covertitle": "Killing Me Softly With His Song",
+  "coveryoutubeid": "ua4n_sTa9f4"
 },
 {
   "id": "1996-3",
@@ -19366,7 +20135,12 @@
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 3.95, "votes": 914 },
-  "trackRatingA": { "score": 4.18, "votes": 270 }
+  "trackRatingA": { "score": 4.18, "votes": 270 },
+      "remixartist": "Everything but the Girl",
+  "remixyear": 1994,
+  "remixcountry": "UK",
+  "remixtitle": "Missing",
+  "remixyoutubeid": "YLLLJjYNyzM"
 },
 {
   "id": "1996-8",
@@ -19422,11 +20196,16 @@
   "genretaxonomy": "hiphop",
   "primarygenre": "Pop Rap",
   "subgenres": ["G-Funk", "West Coast Hip Hop"],
-  "descriptors": ["interpolation", "boastful", "male vocalist", "female vocalist", "rhythmic", "melodic", "bouncy", "smooth", "warm", "nocturnal", "mellow", "flirting", "sampling", "entertainment industry", "pessimistic", "money", "remix", "playful","party","repetitive"],
+  "descriptors": ["interpolation", "boastful", "male vocalist", "female vocalist", "rhythmic", "melodic", "bouncy", "smooth", "warm", "nocturnal", "mellow", "flirting", "sampling", "entertainment industry", "pessimistic", "money", "playful","party","repetitive"],
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 3.11, "votes": 65 },
-  "trackRatingA": { "score": 4.19, "votes": 11 }
+  "trackRatingA": { "score": 4.19, "votes": 11 },
+      "relatedartist": "Tina Turner",
+  "relatedyear": 1984,
+  "relatedcountry": "USA",
+  "relatedtitle": "What's Love Got to Do with It",
+  "relatedyoutubeid": "oGpFcHTxjZs"
 },
 {
   "id": "1996-10",
@@ -19647,7 +20426,8 @@
   "covertitle":"Candle in the Wind",
   "coveryoutubeid":"MYU3F8uUGiw",
   "coverartist":"Elton John",
-  "covercountry":"UK"
+  "covercountry":"UK",
+  "coveryear": 1973
 
 },
 {
@@ -19739,7 +20519,7 @@
   "weeksOnChart": 5,
   "singleRatingA": { "score": 2.22, "votes": 609 },
   "trackRatingA": { "score": 2.44, "votes": 62 },
-  "remixyoutubeid": "OMOGaugKpzs"
+  "relatedyoutubeid": "OMOGaugKpzs"
 },
 {
   "id": "1997-5",
@@ -19799,7 +20579,13 @@
   "peakPos": 1,
   "weeksOnChart": 4,
   "singleRatingA": { "score": 2.89, "votes": 475 },
-  "trackRatingA": { "score": 3.71, "votes": 128 }
+  "trackRatingA": { "score": 3.71, "votes": 128 },
+        "relatedartist": "Patrice Rushen",
+  "relatedyear": 1982,
+  "relatedcountry": "USA",
+  "relatedtitle": "Forget Me Nots",
+  "relatedyoutubeid": "jtMHsNhQBvI"
+
 },
 {
   "id": "1997-7",
@@ -19919,7 +20705,12 @@
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 2.96, "votes": 40 },
-  "trackRatingA": { "score": 4.23, "votes": 3 }
+  "trackRatingA": { "score": 4.23, "votes": 3 },
+  "coverartist":"Matthew Wilder",
+  "covercountry":"USA",
+  "covertitle":"Break My Stride",
+  "coveryear": 1983,
+  "coveryoutubeid": "B4c_SkROzzo"
 },
 {
   "id": "1997-11",
@@ -20100,7 +20891,12 @@
   "peakPos": 1,
   "weeksOnChart": 1,
   "singleRatingA": { "score": 3.39, "votes": 259 },
-  "trackRatingA": { "score": 3.51, "votes": 25 }
+  "trackRatingA": { "score": 3.51, "votes": 25 },
+      "remixartist": "RUN DMC",
+  "remixyear": 1983,
+  "remixcountry": "USA",
+  "remixtitle": "It's Like That",
+  "remixyoutubeid": "lMuZBjQqhlw"
 },
 {
   "id": "1998-1",
@@ -20472,7 +21268,8 @@
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 3.23, "votes": 361 },
-  "trackRatingA": { "score": 3.89, "votes": 44 }
+  "trackRatingA": { "score": 3.89, "votes": 44 },
+  "relatedyoutubeid": "UaNGtgYwSsU"
 },
 {
   "id": "1998-14",
@@ -20562,7 +21359,12 @@
   "peakPos": 1,
   "weeksOnChart": 8,
   "singleRatingA": { "score": 2.26, "votes": 1187 },
-  "trackRatingA": { "score": 2.94, "votes": 84 }
+  "trackRatingA": { "score": 2.94, "votes": 84 },
+  "coverartist": "Perez Prado",
+  "coveryear": 1949,
+  "covercountry": "Cuba",
+  "covertitle": "Mambo No. 5",
+  "coveryoutubeid": "7CADAUKiieQ"
 },
 {
   "id": "1999-2",
@@ -20648,11 +21450,16 @@
   "genretaxonomy": "rock",
   "primarygenre": "Alternative Rock",
   "subgenres": ["Pop Rock", "Heartland Rock"],
-  "descriptors": ["cover", "male vocalist", "yarling", "ballad", "death", "grief", "trauma", "cars", "rain", "afterlife", "religious", "narrative", "sad", "melancholic", "longing", "bittersweet", "melodic"],
+  "descriptors": ["kissing","cover", "male vocalist", "yarling", "ballad", "death", "grief", "trauma", "cars", "rain", "afterlife", "religious", "narrative", "sad", "melancholic", "longing", "bittersweet", "melodic"],
   "peakPos": 1,
   "weeksOnChart": 7,
   "singleRatingA": { "score": 3.25, "votes": 646 },
-  "trackRatingA": { "score": 3.49, "votes": 166 }
+  "trackRatingA": { "score": 3.49, "votes": 166 },
+  "coverartist": "Wayne Cochran",
+  "coveryear": 1961,
+  "covercountry": "USA",
+  "covertitle": "Last Kiss",
+  "coveryoutubeid": "yKDMRZv4SYc"
 },
 {
   "id": "1999-5",
@@ -20678,11 +21485,16 @@
   "genretaxonomy": "rock",
   "primarygenre": "Pop Punk",
   "subgenres": ["Alternative Rock", "Comedy Rock", "Rap Rock", "Satire", "Reggae Rock"],
-  "descriptors": ["male vocalist", "satirical", "humorous", "sarcastic", "playful", "quirky", "anthemic", "energetic", "melodic", "rhythmic", "urban", "dishonesty", "interpolation"],
+  "descriptors": ["male vocalist", "satirical", "humorous", "sarcastic", "playful", "quirky", "anthemic", "energetic", "melodic", "rhythmic", "urban", "dishonesty", "sampling"],
   "peakPos": 1,
   "weeksOnChart": 6,
   "singleRatingA": { "score": 2.55, "votes": 1029 },
-  "trackRatingA": { "score": 3.53, "votes": 707 }
+  "trackRatingA": { "score": 3.53, "votes": 707 },
+        "relatedartist": "Def Leppard",
+  "relatedyear": 1983,
+  "relatedcountry": "UK",
+  "relatedtitle": "Rock Of Ages",
+  "relatedyoutubeid": "nhSdljm909Y"
 },
 {
   "id": "1999-6",
@@ -20802,7 +21614,8 @@
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 2.39, "votes": 609 },
-  "trackRatingA": { "score": 3.34, "votes": 609 }
+  "trackRatingA": { "score": 3.34, "votes": 609 },
+  "relatedyoutubeid": "_J9NpHKrKMw"
 },
 {
   "id": "1999-10",
@@ -20922,7 +21735,12 @@
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 2.52, "votes": 108 },
-  "trackRatingA": { "score": 3.60, "votes": 12 }
+  "trackRatingA": { "score": 3.60, "votes": 12 },
+        "relatedartist": "Indeep",
+  "relatedyear": 1982,
+  "relatedcountry": "USA",
+  "relatedtitle": "Last Night A DJ Saved My Life",
+  "relatedyoutubeid": "GtfZbj4J71A"
 },
 {
   "id": "1999-14",
@@ -20982,7 +21800,12 @@
   "peakPos": 3,
   "weeksOnChart": null,
   "singleRatingA": { "score": 2.48, "votes": 166 },
-  "trackRatingA": { "score": 3.33, "votes": 33 }
+  "trackRatingA": { "score": 3.33, "votes": 33 },
+  "coverartist": ["Keith Whitley"],
+  "covercountry": ["USA"],
+  "covertitle": "When You Say Nothing at All",
+  "coveryear": 1988,
+  "coveryoutubeid": "xNU7iIdw7Ss"
 },
 {
   "id": "2000-1",
@@ -21342,7 +22165,12 @@
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 2.47, "votes": 27 },
-  "trackRatingA": { "score": 2.28, "votes": 2 }
+  "trackRatingA": { "score": 2.28, "votes": 2 },
+  "relatedyoutubeid":"_ivt_N2Zcts",
+  "relatedtitle":"Bitch",
+  "relatedartist":["Meredith Brooks"],
+  "relatedyear":1997,
+  "relatedcountry":["USA"]
 },
 {
   "id": "2000-13",
@@ -21372,7 +22200,12 @@
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 2.54, "votes": 180 },
-  "trackRatingA": { "score": 3.31, "votes": 22 }
+  "trackRatingA": { "score": 3.31, "votes": 22 },
+        "relatedartist": "Johann Pachelbel",
+  "relatedyear": 1680,
+  "relatedcountry": "Germany",
+  "relatedtitle": "Canon in D Major",
+  "relatedyoutubeid": "9nX_ReyaetE"
 },
 {
   "id": "2000-14",
@@ -21458,7 +22291,7 @@
   "genretaxonomy": "dance",
   "primarygenre": "Teen Pop",
   "subgenres": ["Dance-Pop", "Contemporary R&B", "Film Soundtrack"],
-  "descriptors": ["female vocalist", "passionate", "melodic", "love", "longing", "lush", "energetic", "rhythmic", "poetic", "romantic", "anthemic", "smooth", "warm", "nocturnal"],
+  "descriptors": ["moon","female vocalist", "passionate", "melodic", "love", "longing", "lush", "energetic", "rhythmic", "poetic", "romantic", "anthemic", "smooth", "warm", "nocturnal"],
   "peakPos": 1,
   "weeksOnChart": 6,
   "singleRatingA": { "score": 3.13, "votes": 358 },
@@ -21552,7 +22385,17 @@
   "peakPos": 1,
   "weeksOnChart": 8,
   "singleRatingA": { "score": 2.75, "votes": 489 },
-  "trackRatingA": { "score": 3.79, "votes": 70 }
+  "trackRatingA": { "score": 3.79, "votes": 70 },
+        "relatedartist": "Chip Taylor",
+  "relatedyear": 1967,
+  "relatedcountry": "USA",
+  "relatedtitle": "Angel of the Morning",
+  "relatedyoutubeid": "AUTgGwfYucg",
+        "related2artist": "Steve Miller Band",
+  "related2year": 1973,
+  "related2country": "USA",
+  "related2title": "The Joker",
+  "related2youtubeid": "dV3AziKTBUo"
 },
 {
   "id": "2001-5",
@@ -21672,7 +22515,12 @@
   "peakPos": 1,
   "weeksOnChart": 8,
   "singleRatingA": { "score": 2.92, "votes": 925 },
-  "trackRatingA": { "score": 3.70, "votes": 306 }
+  "trackRatingA": { "score": 3.70, "votes": 306 },
+  "coverartist": "Michael Jackson",
+  "covercountry": ["USA"],
+  "covertitle": "Smooth Criminal",
+  "coveryear": 1988,
+  "coveryoutubeid": "h_D3VFfhvs4"
 },
 {
   "id": "2001-9",
@@ -21822,7 +22670,12 @@
   "peakPos": 1,
   "weeksOnChart": 3,
   "singleRatingA": { "score": 2.67, "votes": 876 },
-  "trackRatingA": { "score": 3.14, "votes": 115 }
+  "trackRatingA": { "score": 3.14, "votes": 115 },
+  "coverartist": ["Labelle"],
+  "coveryear": 1974,
+  "covertitle": "Lady Marmalade",
+  "coveryoutubeid": "t4LWIP7SAjY",
+  "covercountry": ["USA"]
 },
 {
   "id": "2001-14",
@@ -21912,7 +22765,17 @@
   "peakPos": 1,
   "weeksOnChart": 5,
   "singleRatingA": { "score": 3.54, "votes": 1752 },
-  "trackRatingA": { "score": 4.33, "votes": 2000 }
+  "trackRatingA": { "score": 4.33, "votes": 2000 },
+        "relatedartist": "Malcom McLaren",
+  "relatedyear": 1982,
+  "relatedcountry": "UK",
+  "relatedtitle": "Buffalo Gals",
+  "relatedyoutubeid": "HCBN7lyLT4w",
+        "related2artist": ["Obie Trice", "Eminem"],
+  "related2year": 2002,
+  "related2country": "USA",
+  "related2title": "Rap Name",
+  "related2youtubeid": "k0CukaaPmpk"
 },
 {
   "id": "2002-2",
@@ -21972,7 +22835,12 @@
   "peakPos": 1,
   "weeksOnChart": 3,
   "singleRatingA": { "score": 2.45, "votes": 767 },
-  "trackRatingA": { "score": 2.92, "votes": 69 }
+  "trackRatingA": { "score": 2.92, "votes": 69 },
+        "relatedartist": "The Sugarhill Gang",
+  "relatedyear": 1979,
+  "relatedcountry": "USA",
+  "relatedtitle": "Rapper's Delight",
+  "relatedyoutubeid": "mcCK99wHrk0"
 },
 {
   "id": "2002-4",
@@ -22002,7 +22870,17 @@
   "peakPos": 1,
   "weeksOnChart": 4,
   "singleRatingA": { "score": 3.31, "votes": 905 },
-  "trackRatingA": { "score": 3.72, "votes": 149 }
+  "trackRatingA": { "score": 3.72, "votes": 149 },
+    "relatedartist": "Patti LaBelle",
+  "relatedyear": 1989,
+  "relatedcountry": "USA",
+  "relatedtitle": "Love, Need and Want You ",
+  "relatedyoutubeid": "2yUIdWKSHeg",
+  "related2artist": "D-Train",
+  "related2year": 1986,
+  "related2country": "USA",
+  "related2title": "Misunderstanding",
+  "related2youtubeid": "vqw51nodTDY"
 },
 {
   "id": "2002-5",
@@ -22032,7 +22910,12 @@
   "peakPos": 1,
   "weeksOnChart": 4,
   "singleRatingA": { "score": 3.42, "votes": 589 },
-  "trackRatingA": { "score": 3.69, "votes": 61 }
+  "trackRatingA": { "score": 3.69, "votes": 61 },
+      "remixartist": "Elvis Presley",
+  "remixyear": 1968,
+  "remixcountry": "USA",
+  "remixtitle": "A Little Less Conversation",
+  "remixyoutubeid": "KThbNtVCFs4"
 },
 {
   "id": "2002-6",
@@ -22178,11 +23061,16 @@
   "genretaxonomy": "dance",
   "primarygenre": "Dance-Pop",
   "subgenres": ["Turkish Pop", "Contemporary R&B", "Europop"],
-  "descriptors": ["cover", "female vocalist", "love", "romantic", "longing", "warm", "energetic", "passionate", "party", "sensual", "rhythmic", "flirting", "sexual", "playful", "bouncy", "melodic", "four on the floor"],
+  "descriptors": ["kissing","cover", "female vocalist", "love", "romantic", "longing", "warm", "energetic", "passionate", "party", "sensual", "rhythmic", "flirting", "sexual", "playful", "bouncy", "melodic", "four on the floor"],
   "peakPos": 1,
   "weeksOnChart": 1,
   "singleRatingA": { "score": 2.64, "votes": 135 },
-  "trackRatingA": { "score": 3.67, "votes": 25 }
+  "trackRatingA": { "score": 3.67, "votes": 25 },
+  "coverartist": ["Tarkan"],
+  "coveryear": 1999,
+  "covercountry": ["Turkey"],
+  "covertitle": "Şımarık",
+  "coveryoutubeid": "c9r1Vfb51X8"
 },
 {
   "id": "2002-11",
@@ -22208,7 +23096,7 @@
   "genretaxonomy": "rock",
   "primarygenre": "Pop Rock",
   "subgenres": ["Adult Contemporary","Soft Rock", "Latin Pop"],
-  "descriptors": ["female vocalist", "ballad", "love", "romantic", "sentimental", "passionate", "soft", "melodic", "lush", "warm", "longing", "sensual", "uplifting", "bittersweet"],
+  "descriptors": ["kissing","female vocalist", "ballad", "love", "romantic", "sentimental", "passionate", "soft", "melodic", "lush", "warm", "longing", "sensual", "uplifting", "bittersweet"],
   "peakPos": 1,
   "weeksOnChart": 1,
   "singleRatingA": { "score": 2.83, "votes": 402 },
@@ -22302,7 +23190,12 @@
   "peakPos": 1,
   "weeksOnChart": 4,
   "singleRatingA": { "score": 1.70, "votes": 279 },
-  "trackRatingA": { "score": 2.34, "votes": 10 }
+  "trackRatingA": { "score": 2.34, "votes": 10 },
+  "coverartist": "Bruce Channel",
+  "coveryear": 1961,
+  "covercountry": "USA",
+  "coveryoutubeid": "Ync7jflOzuA",
+  "covertitle": "Hey! Baby"
 },
 {
   "id": "2002-15",
@@ -22512,7 +23405,12 @@
   "peakPos": 1,
   "weeksOnChart": 3,
   "singleRatingA": { "score": 2.45, "votes": 767 },
-  "trackRatingA": { "score": 2.92, "votes": 69 }
+  "trackRatingA": { "score": 2.92, "votes": 69 },
+          "relatedartist": "The Sugarhill Gang",
+  "relatedyear": 1979,
+  "relatedcountry": "USA",
+  "relatedtitle": "Rapper's Delight",
+  "relatedyoutubeid": "mcCK99wHrk0"
 },
 {
   "id": "2003-5",
@@ -22568,7 +23466,7 @@
   "genretaxonomy": "rock",
   "primarygenre": "Nu Metal",
   "subgenres": ["Rap Metal", "Gothic Metal", "Christian Rock"],
-  "descriptors": ["female vocalist", "male vocalist", "duet", "passionate", "nocturnal", "lonely", "dark", "epic", "energetic", "melodic", "longing", "cold", "anthemic", "existential", "melancholic", "introspective", "heavy", "rhythmic", "depressive", "atmospheric", "sombre", "spiritual", "Christian"],
+  "descriptors": ["gothic","female vocalist", "male vocalist", "duet", "passionate", "nocturnal", "lonely", "dark", "epic", "energetic", "melodic", "longing", "cold", "anthemic", "existential", "melancholic", "introspective", "heavy", "rhythmic", "depressive", "atmospheric", "sombre", "spiritual", "Christian"],
   "peakPos": 1,
   "weeksOnChart": 6,
   "singleRatingA": { "score": 3.04, "votes": 1773 },
@@ -22632,7 +23530,12 @@
   "peakPos": 1,
   "weeksOnChart": 6,
   "singleRatingA": { "score": 3.53, "votes": 1009 },
-  "trackRatingA": { "score": 4.38, "votes": 76 }
+  "trackRatingA": { "score": 4.38, "votes": 76 },
+      "remixartist": "R. Kelly",
+  "remixyear": 2002,
+  "remixcountry": "USA",
+  "remixtitle": "Ignition",
+  "remixyoutubeid": "7WBaZuSbRww"
 },
 {
   "id": "2003-11",
@@ -22662,7 +23565,12 @@
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 2.73, "votes": 249 },
-  "trackRatingA": { "score": 3.17, "votes": 68 }
+  "trackRatingA": { "score": 3.17, "votes": 68 },
+        "relatedartist": "Debra Laws",
+  "relatedyear": 1981,
+  "relatedcountry": "USA",
+  "relatedtitle": "Very Special",
+  "relatedyoutubeid": "bLRBVE98Bv4"
 },
 {
   "id": "2003-12",
@@ -22748,7 +23656,7 @@
   "genretaxonomy": "rock",
   "primarygenre": "Pop Rock",
   "subgenres": ["Alternative Rock", "Alternative Dance", "Industrial Rock", "Downtempo", "Post-Grunge"],
-  "descriptors": ["female vocalist", "duet", "LGBTQ", "lesbian", "longing", "passionate", "anxious", "love", "rebellious", "alienation", "melodic", "bittersweet", "dense", "introspective", "cold", "dark", "melancholic", "rhythmic", "anthemic", "sentimental", "rain", "lush", "energetic"],
+  "descriptors": ["kissing","female vocalist", "duet", "LGBTQ", "lesbian", "longing", "passionate", "anxious", "love", "rebellious", "alienation", "melodic", "bittersweet", "dense", "introspective", "cold", "dark", "melancholic", "rhythmic", "anthemic", "sentimental", "rain", "lush", "energetic"],
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 3.71, "votes": 1726 },
@@ -22782,7 +23690,12 @@
   "peakPos": 3,
   "weeksOnChart": null,
   "singleRatingA": { "score": 1.94, "votes": 336 },
-  "trackRatingA": { "score": 2.26, "votes": 31 }
+  "trackRatingA": { "score": 2.26, "votes": 31 },
+  "coverartist": ["Joni Mitchell"],
+  "coveryear": 1970,
+  "covercountry": ["Canada"],
+  "coveryoutubeid": "2595abcvh2M",
+  "covertitle": "Big Yellow Taxi"
 },
 {
   "id": "2004-1",
@@ -22812,7 +23725,8 @@
   "peakPos": 1,
   "weeksOnChart": 4,
   "singleRatingA": { "score": 2.19, "votes": 41 },
-  "trackRatingA": { "score": 2.80, "votes": 6 }
+  "trackRatingA": { "score": 2.80, "votes": 6 },
+  "coveryoutubeid": "OzQKECQgjW8"
 },
 {
   "id": "2004-2",
@@ -22872,7 +23786,12 @@
   "peakPos": 1,
   "weeksOnChart": 3,
   "singleRatingA": { "score": 2.96, "votes": 163 },
-  "trackRatingA": { "score": 3.72, "votes": 56 }
+  "trackRatingA": { "score": 3.72, "votes": 56 },
+  "coverartist": ["First documented recording by", "James \"Iron Head\" Baker"],
+  "coveryear": 1933,
+  "covercountry": ["null", "USA"],
+  "coveryoutubeid": "c4XFXJSQQOI",
+  "covertitle": "Black Betty"
 },
 {
   "id": "2004-4",
@@ -22962,7 +23881,12 @@
   "peakPos": 1,
   "weeksOnChart": 1,
   "singleRatingA": { "score": 3.48, "votes": 323 },
-  "trackRatingA": { "score": 3.80, "votes": 33 }
+  "trackRatingA": { "score": 3.80, "votes": 33 },
+    "coverartist": "Christine Milton",
+  "coveryear": 2003,
+  "covercountry": "Denmark",
+  "covertitle": "Superstar",
+  "coveryoutubeid": "6Gy6FMoFczo"
 },
 {
   "id": "2004-7",
@@ -23078,7 +24002,7 @@
   "genretaxonomy": "hiphop",
   "primarygenre": "Pop Rap",
   "subgenres": ["Contemporary R&B", "Hip Hop Soul", "West Coast Hip Hop", "Bay Area Hip Hop"],
-  "descriptors": ["interpolation", "male vocalist", "love", "romantic", "sensual", "melodic", "lush", "summer", "cannabis", "rhythmic", "smooth", "warm", "soft", "mellow", "longing", "peaceful", "calm", "duet", "flirting"],
+  "descriptors": ["male vocalist", "love", "romantic", "sensual", "melodic", "lush", "summer", "cannabis", "rhythmic", "smooth", "warm", "soft", "mellow", "longing", "peaceful", "calm", "duet", "flirting"],
   "peakPos": 3,
   "weeksOnChart": null,
   "singleRatingA": { "score": 3.30, "votes": 353 },
@@ -23268,7 +24192,12 @@
   "peakPos": 1,
   "weeksOnChart": 5,
   "singleRatingA": { "score": 2.34, "votes": 27 },
-  "trackRatingA": { "score": 2.20, "votes": 2 }
+  "trackRatingA": { "score": 2.20, "votes": 2 },
+  "coverartist": ["Céline Dion", "Andrea Bocelli"],
+  "covercountry": ["Canada", "Italy"],
+  "coveryear": 1998,
+  "covertitle": "The Prayer",
+  "coveryoutubeid": "W8DGuvab_Lc"
 },
 {
   "id": "2005-2",
@@ -23298,7 +24227,12 @@
   "peakPos": 1,
   "weeksOnChart": 7,
   "singleRatingA": { "score": 2.35, "votes": 770 },
-  "trackRatingA": { "score": 3.74, "votes": 169 }
+  "trackRatingA": { "score": 3.74, "votes": 169 },
+  "coverartist": "Tori Alamaze",
+  "covercountry": "USA",
+  "coveryear": 2005,
+  "covertitle": "Don't Cha",
+  "coveryoutubeid": "ySE3s-JibUI"
 },
 {
   "id": "2005-3",
@@ -23324,11 +24258,16 @@
   "genretaxonomy": "soulrnb",
   "primarygenre": "Contemporary R&B",
   "subgenres": ["Chipmunk Soul", "Pop Rap", "Pop Soul", "Midwest Hip Hop"],
-  "descriptors": ["sampling", "interpolation", "male vocalist", "lonely", "breakup", "regret", "introspective", "mellow", "melancholic", "rhythmic", "love", "bittersweet", "sad", "pitched-up vocals", "passionate", "melodic"],
+  "descriptors": ["sampling", "male vocalist", "lonely", "breakup", "regret", "introspective", "mellow", "melancholic", "rhythmic", "love", "bittersweet", "sad", "pitched-up vocals", "passionate", "melodic"],
   "peakPos": 1,
   "weeksOnChart": 3,
   "singleRatingA": { "score": 2.30, "votes": 702 },
-  "trackRatingA": { "score": 3.89, "votes": 88 }
+  "trackRatingA": { "score": 3.89, "votes": 88 },
+        "relatedartist": "Bobby Vinton",
+  "relatedyear": 1964,
+  "relatedcountry": "USA",
+  "relatedtitle": "Mr. Lonely",
+  "relatedyoutubeid": "djU4Lq_5EaM"
 },
 {
   "id": "2005-4",
@@ -23358,7 +24297,12 @@
   "peakPos": 1,
   "weeksOnChart": 3,
   "singleRatingA": { "score": 2.00, "votes": 1469 },
-  "trackRatingA": { "score": 2.69, "votes": 160 }
+  "trackRatingA": { "score": 2.69, "votes": 160 },
+  "coverartist": "Harold Faltermeyer",
+  "covercountry": "Germany",
+  "coveryear": 1984,
+  "covertitle": "Axel F",
+  "coveryoutubeid": "V4kWpi2HnPU"
 },
 {
   "id": "2005-5",
@@ -23478,7 +24422,12 @@
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 2.21, "votes": 39 },
-  "trackRatingA": { "score": 3.15, "votes": 3 }
+  "trackRatingA": { "score": 3.15, "votes": 3 },
+        "relatedartist": "The Archies",
+  "relatedyear": 1969,
+  "relatedcountry": "USA",
+  "relatedtitle": "Sugar, Sugar",
+  "relatedyoutubeid": "Sj0pzxGyvUQ"
 },
 {
   "id": "2005-9",
@@ -23538,7 +24487,18 @@
   "peakPos": 1,
   "weeksOnChart": 3,
   "singleRatingA": { "score": 2.58, "votes": 667 },
-  "trackRatingA": { "score": 3.35, "votes": 250 }
+  "trackRatingA": { "score": 3.35, "votes": 250 },
+        "relatedartist": "Asha Bhosle",
+  "relatedyear": 1972,
+  "relatedcountry": "India",
+  "relatedtitle": "Ae Naujawan Sab Kuchh Yahan",
+  "relatedyoutubeid": "wZOImfYUsGo",
+        "related2artist": "Lisa Lisa and Cult Jam",
+  "related2year": 1984,
+  "related2country": "USA",
+  "related2title": "I Wonder If I Take You Home",
+  "related2youtubeid": "P5m8lj5DCtI"
+
 },
 {
   "id": "2005-11",
@@ -23594,11 +24554,16 @@
   "genretaxonomy": "hiphop",
   "primarygenre": "Pop Rap",
   "subgenres": ["Conscious Hip Hop", "West Coast Hip Hop"],
-  "descriptors": ["sampling", "interpolation", "male vocalist", "conscious", "urban", "political", "religious", "spiritual", "poverty", "violence", "crime", "death", "serious", "melancholic", "bittersweet", "atmospheric", "anthemic", "uplifting", "passionate", "melodic"],
+  "descriptors": ["sampling", "male vocalist", "conscious", "urban", "political", "religious", "spiritual", "poverty", "violence", "crime", "death", "serious", "melancholic", "bittersweet", "atmospheric", "anthemic", "uplifting", "passionate", "melodic"],
   "peakPos": 1,
   "weeksOnChart": 1,
   "singleRatingA": { "score": 2.97, "votes": 249 },
-  "trackRatingA": { "score": 3.51, "votes": 95 }
+  "trackRatingA": { "score": 3.51, "votes": 95 },
+        "relatedartist": "Elton John",
+  "relatedyear": 1971,
+  "relatedcountry": "UK",
+  "relatedtitle": "Indian Sunset",
+  "relatedyoutubeid": "qmTx_K_m4fU"
 },
 {
   "id": "2005-13",
@@ -23778,7 +24743,17 @@
   "peakPos": 1,
   "weeksOnChart": 9,
   "singleRatingA": { "score": 3.05, "votes": 1395 },
-  "trackRatingA": { "score": 3.27, "votes": 114 }
+  "trackRatingA": { "score": 3.27, "votes": 114 },
+        "related2artist": "Jerry Rivera",
+  "related2year": 1993,
+  "related2country": "USA",
+  "related2title": "Amores Como el Nuestro",
+  "related2youtubeid": "sJqDmVekMWU",
+        "relatedartist": ["Wyclef Jean", "Claudette Ortiz"],
+  "relatedyear": 2004,
+  "relatedcountry": ["Haiti", "USA"],
+  "relatedtitle": "What's Love Got to Do with It",
+  "relatedyoutubeid": "BjHqv3cGJcE"
 },
 {
   "id": "2006-4",
@@ -23804,7 +24779,7 @@
   "genretaxonomy": "dance",
   "primarygenre": "Electropop",
   "subgenres": ["Dance-Pop", "Electroclash", "Contemporary R&B", "Electro Hop", "Crunk"],
-  "descriptors": ["melodic","sexual", "futuristic", "mechanical", "rhythmic", "male vocalist", "minimalistic", "sensual", "hedonism", "party", "boastful", "repetitive", "energetic", "call and response", "playful", "raw", "nocturnal", "punchy", "angular", "suspenseful", "androgynous vocals", "buzzy", "nightlife"],
+  "descriptors": ["kink", "melodic","sexual", "futuristic", "mechanical", "rhythmic", "male vocalist", "minimalistic", "sensual", "hedonism", "party", "boastful", "repetitive", "energetic", "call and response", "playful", "raw", "nocturnal", "punchy", "angular", "suspenseful", "androgynous vocals", "buzzy", "nightlife"],
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 3.41, "votes": 1756 },
@@ -23868,7 +24843,13 @@
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 3.09, "votes": 16 },
-  "trackRatingA": { "score": 3.00, "votes": 1 }
+  "trackRatingA": { "score": 3.00, "votes": 1 },
+  "coverartist": "Donna Summer",
+  "covercountry": ["USA"],
+  "coveryear": 1989,
+  "covertitle": "This Time I Know It's for Real",
+  "coveryoutubeid": "U4_X2p6rPJI"
+
 },
 {
   "id": "2006-7",
@@ -23898,7 +24879,12 @@
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 3.62, "votes": 102 },
-  "trackRatingA": { "score": 3.61, "votes": 13 }
+  "trackRatingA": { "score": 3.61, "votes": 13 },
+  "coverartist": "Alphaville",
+  "covercountry": ["Germany"],
+  "coveryear": 1984,
+  "covertitle": "Forever Young",
+  "coveryoutubeid": "oNjQXmoxiQ8"
 },
 {
   "id": "2006-8",
@@ -23931,7 +24917,8 @@
   "singleRatingA": { "score": 1.96, "votes": 35 },
   "trackRatingA": { "score": 2.92, "votes": 6 },
   "singleRatingB": { "score": 1.96, "votes": 35 },
-  "trackRatingB": { "score": 3.50, "votes": 3 }
+  "trackRatingB": { "score": 3.50, "votes": 3 },
+  "coverByoutubeid": "btPJPFnesV4"
 },
 {
   "id": "2006-9",
@@ -24082,7 +25069,7 @@
   "weeksOnChart": 8,
   "singleRatingA": { "score": 3.28, "votes": 1140 },
   "trackRatingA": { "score": 3.89, "votes": 304 },
-  "remixyoutubeid": "XZVpR3Pk-r8"
+  "relatedyoutubeid": "XZVpR3Pk-r8"
 },
 {
   "id": "2006-14",
@@ -24112,7 +25099,12 @@
   "peakPos": 3,
   "weeksOnChart": null,
   "singleRatingA": { "score": 1.68, "votes": 123 },
-  "trackRatingA": { "score": 2.26, "votes": 18 }
+  "trackRatingA": { "score": 2.26, "votes": 18 },
+  "coverartist": "Secret Garden",
+  "coveryear": 2001,
+  "covercountry": "Norway",
+  "covertitle": "You Raise Me Up",
+  "coveryoutubeid": "9vdkqeshXJM"
 },
 {
   "id": "2006-15",
@@ -24228,7 +25220,7 @@
   "genretaxonomy": "soulrnb",
   "primarygenre": "Contemporary R&B",
   "subgenres": ["Pop Rap", "Electropop", "Hip Hop Soul"],
-  "descriptors": ["stuttering vocals", "rain", "female vocalist", "male vocalist", "love", "loyalty", "friendship", "compassionate", "melodic", "uplifting", "repetitive", "sentimental", "urban", "rhythmic", "optimistic", "passionate", "anthemic", "dense", "romantic", "warm", "apocalyptic"],
+  "descriptors": ["sun", "stuttering vocals", "rain", "female vocalist", "male vocalist", "love", "loyalty", "friendship", "compassionate", "melodic", "uplifting", "repetitive", "sentimental", "urban", "rhythmic", "optimistic", "passionate", "anthemic", "dense", "romantic", "warm", "apocalyptic"],
   "peakPos": 1,
   "weeksOnChart": 6,
   "singleRatingA": { "score": 3.46, "votes": 2378 },
@@ -24322,7 +25314,12 @@
   "peakPos": 1,
   "weeksOnChart": 8,
   "singleRatingA": { "score": 2.64, "votes": 888 },
-  "trackRatingA": { "score": 3.08, "votes": 62 }
+  "trackRatingA": { "score": 3.08, "votes": 62 },
+      "remixartist": "OneRepublic",
+  "remixyear": 2007,
+  "remixcountry": "USA",
+  "remixtitle": "Apologize",
+  "remixyoutubeid": "yLut3Rz2ntY"
 },
 {
   "id": "2007-7",
@@ -24378,11 +25375,16 @@
   "genretaxonomy": "jazztraditionalpop",
   "primarygenre": "Swing Revival",
   "subgenres": ["Jazz Pop", "Pop Soul", "Boogie Woogie"],
-  "descriptors": ["melodic","interpolation", "female vocalist", "playful", "sexual", "passionate", "energetic", "happy", "food", "uplifting", "pastiche", "humorous", "party", "hedonism", "rhythmic", "bouncy", "vocal group", "belting"],
+  "descriptors": ["melodic","sampling", "female vocalist", "playful", "sexual", "passionate", "energetic", "happy", "food", "uplifting", "pastiche", "humorous", "party", "hedonism", "rhythmic", "bouncy", "vocal group", "belting"],
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 2.93, "votes": 477 },
-  "trackRatingA": { "score": 3.83, "votes": 245 }
+  "trackRatingA": { "score": 3.83, "votes": 245 },
+        "relatedartist": "U.S. Marine Corps",
+  "relatedyear": 1998,
+  "relatedcountry": "USA",
+  "relatedtitle": "Tarzan & Jane Swingin' on a Vine",
+  "relatedyoutubeid": "_6bG3xXohSM"
 },
 {
   "id": "2007-9",
@@ -24442,7 +25444,12 @@
   "peakPos": 1,
   "weeksOnChart": 5,
   "singleRatingA": { "score": 2.12, "votes": 1088 },
-  "trackRatingA": { "score": 2.77, "votes": 119 }
+  "trackRatingA": { "score": 2.77, "votes": 119 },
+        "relatedartist": "Ben E. King",
+  "relatedyear": 1961,
+  "relatedcountry": "USA",
+  "relatedtitle": "Stand By Me",
+  "relatedyoutubeid": "hwZNL7QVJjE"
 },
 {
   "id": "2007-11",
@@ -24768,7 +25775,7 @@
   "genretaxonomy": "rock",
   "primarygenre": "Pop Rock",
   "subgenres": ["Alternative Dance", "Electropop", "Dance-Pop", "New Rave"],
-  "descriptors": ["LGBTQ", "bisexual", "female vocalist", "rebellious", "playful", "sexual", "energetic", "anthemic", "hedonism", "sensual", "melodic", "rhythmic", "infidelity", "party", "provocative", "nocturnal"],
+  "descriptors": ["kissing","LGBTQ", "bisexual", "female vocalist", "rebellious", "playful", "sexual", "energetic", "anthemic", "hedonism", "sensual", "melodic", "rhythmic", "infidelity", "party", "provocative", "nocturnal"],
   "peakPos": 1,
   "weeksOnChart": 6,
   "singleRatingA": { "score": 2.51, "votes": 2016 },
@@ -24892,7 +25899,17 @@
   "peakPos": 1,
   "weeksOnChart": 3,
   "singleRatingA": { "score": 1.29, "votes": 896 },
-  "trackRatingA": { "score": 2.21, "votes": 109 }
+  "trackRatingA": { "score": 2.21, "votes": 109 },
+        "relatedartist": "Lynyrd Skynyrd",
+  "relatedyear": 1974,
+  "relatedcountry": "USA",
+  "relatedtitle": "Sweet Home Alabama",
+  "relatedyoutubeid": "-p8GXZcdrIk",
+        "related2artist": "Warren Zevon",
+  "related2year": 1978,
+  "related2country": "USA",
+  "related2title": "Werewolves Of London",
+  "related2youtubeid": "qae25976UgA"
 },
 {
   "id": "2008-11",
@@ -24952,7 +25969,12 @@
   "peakPos": 1,
   "weeksOnChart": 4,
   "singleRatingA": { "score": 3.22, "votes": 1323 },
-  "trackRatingA": { "score": 3.99, "votes": 785 }
+  "trackRatingA": { "score": 3.99, "votes": 785 },
+          "relatedartist": "Michael Jackson",
+  "relatedyear": 1982,
+  "relatedcountry": "USA",
+  "relatedtitle": "Wanna Be Startin' Somethin",
+  "relatedyoutubeid": "1XMvPTFzgVU"
 },
 {
   "id": "2008-13",
@@ -25188,12 +26210,12 @@
   "genretaxonomy": "hiphop",
   "primarygenre": "Pop Rap",
   "subgenres": ["Dance-Pop", "Electro Hop", "Electropop", "Electro House", "Futuristic Swag"],
-  "descriptors": ["sampling", "interpolation", "male vocalist", "female vocalist", "repetitive", "hedonism", "sexual", "party", "energetic", "boastful", "anthemic", "money", "nightlife", "provocative", "four on the floor", "bouncy", "melodic"],
+  "descriptors": ["mixed meter", "sampling", "interpolation", "male vocalist", "female vocalist", "repetitive", "hedonism", "sexual", "party", "energetic", "boastful", "anthemic", "money", "nightlife", "provocative", "four on the floor", "bouncy", "melodic"],
   "peakPos": 1,
   "weeksOnChart": 7,
   "singleRatingA": { "score": 2.14, "votes": 886 },
   "trackRatingA": { "score": 2.55, "votes": 110 },
-  "coveryoutubeid": "PGNiXGX2nLU"
+  "relatedyoutubeid": "PGNiXGX2nLU"
 },
 {
   "id": "2009-6",
@@ -25459,7 +26481,7 @@
   "genretaxonomy": "dance",
   "primarygenre": "Dance-Pop",
   "subgenres": ["Contemporary R&B", "Bounce", "Dancehall", "Aquacrunk", "Electropop", "Wonky"],
-  "descriptors": ["melodic","rhythmic", "energetic", "anthemic", "female vocalist", "repetitive", "breakup", "boastful", "mechanical", "quirky", "uplifting", "playful", "party", "triumphant", "eclectic", "call and response", "chaotic", "futuristic", "anxious", "avant-garde", "feminism", "dense", "stomping", "marriage", "sassy", "bouncy", "minimalistic", "angular", "dancing"],
+  "descriptors": ["jewelry", "melodic","rhythmic", "energetic", "anthemic", "female vocalist", "repetitive", "breakup", "boastful", "mechanical", "quirky", "uplifting", "playful", "party", "triumphant", "eclectic", "call and response", "chaotic", "futuristic", "anxious", "avant-garde", "feminism", "dense", "stomping", "marriage", "sassy", "bouncy", "minimalistic", "angular", "dancing"],
   "peakPos": 5,
   "weeksOnChart": null,
   "singleRatingA": { "score": 2.86, "votes": 1726 },
@@ -25493,7 +26515,12 @@
   "peakPos": 1,
   "weeksOnChart": 2,
   "singleRatingA": { "score": 2.62, "votes": 301 },
-  "trackRatingA": { "score": 3.29, "votes": 31 }
+  "trackRatingA": { "score": 3.29, "votes": 31 },
+      "remixartist": ["A.R. Rahman", "Sukhwinder Singh"],
+  "remixyear": 2008,
+  "remixcountry": "India",
+  "remixtitle": "Jai Ho",
+  "remixyoutubeid": "xwwAVRyNmgQ"
 },
 {
   "id": "2010-1",
@@ -25819,7 +26846,7 @@
   "genretaxonomy": "hiphop",
   "primarygenre": "Pop Rap",
   "subgenres": ["Contemporary R&B", "Southern Hip Hop"],
-  "descriptors": ["male vocalist", "female vocalist", "duet", "sentimental", "introspective", "melancholic", "melodic", "longing", "fame", "nocturnal", "passionate", "space", "sombre", "rhythmic", "dreams", "nostalgia", "regret", "bittersweet", "anthemic", "vehicles", "success"],
+  "descriptors": ["aviation", "male vocalist", "female vocalist", "duet", "sentimental", "introspective", "melancholic", "melodic", "longing", "fame", "nocturnal", "passionate", "space", "sombre", "rhythmic", "dreams", "nostalgia", "regret", "bittersweet", "anthemic", "vehicles", "success"],
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 2.75, "votes": 985 },
@@ -25913,7 +26940,12 @@
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 2.13, "votes": 511 },
-  "trackRatingA": { "score": 2.88, "votes": 68 }
+  "trackRatingA": { "score": 2.88, "votes": 68 },
+        "relatedartist": "Lionel Richie",
+  "relatedyear": 1983,
+  "relatedcountry": "USA",
+  "relatedtitle": "All Night Long",
+  "relatedyoutubeid": "nqAvFx3NxUM"
 },
 {
   "id": "2010-15",
@@ -26243,7 +27275,12 @@
   "peakPos": 1,
   "weeksOnChart": 3,
   "singleRatingA": { "score": 2.53, "votes": 892 },
-  "trackRatingA": { "score": 3.44, "votes": 155 }
+  "trackRatingA": { "score": 3.44, "votes": 155 },
+        "relatedartist": "Los Kjarkas",
+  "relatedyear": 1982,
+  "relatedcountry": "Bolivia",
+  "relatedtitle": "Llorando Se Fue",
+  "relatedyoutubeid": "k69DmYvUPD8"
 },
 {
   "id": "2011-11",
@@ -26269,7 +27306,7 @@
   "genretaxonomy": "dance",
   "primarygenre": "Electropop",
   "subgenres": ["Dance-Pop", "Electro House", "Europop"],
-  "descriptors": ["sexual", "sensual", "provocative", "vulgar", "sassy", "party", "female vocalist", "hedonism", "anthemic", "energetic", "mechanical", "rhythmic", "rebellious", "aggressive", "melodic", "passionate", "boastful", "triumphant", "bouncy", "playful", "futuristic", "belting", "nightlife", "bassy", "four on the floor"],
+  "descriptors": ["kink", "sexual", "sensual", "provocative", "vulgar", "sassy", "party", "female vocalist", "hedonism", "anthemic", "energetic", "mechanical", "rhythmic", "rebellious", "aggressive", "melodic", "passionate", "boastful", "triumphant", "bouncy", "playful", "futuristic", "belting", "nightlife", "bassy", "four on the floor"],
   "peakPos": 1,
   "weeksOnChart": 5,
   "singleRatingA": { "score": 3.01, "votes": 1176 },
@@ -26312,7 +27349,7 @@
   "rank": 13,
   "tracks": [
     {
-      "title": "Sweat (Remxi)",
+      "title": "Sweat (Remix)",
       "youtubeId": "KnEXrbAQyIo",
       "spotifyId": "https://open.spotify.com/track/0R7YVi7w41Dr9jU5vblAok?si=7bd8bf0e6ba8498a",
       "popularity": "73"
@@ -26333,7 +27370,12 @@
   "peakPos": 1,
   "weeksOnChart": 1,
   "singleRatingA": { "score": 2.17, "votes": 186 },
-  "trackRatingA": { "score": 2.88, "votes": 10 }
+  "trackRatingA": { "score": 2.88, "votes": 10 },
+      "remixartist": "Snoop Dogg",
+  "remixyear": 2010,
+  "remixcountry": "USA",
+  "remixtitle": "Wet",
+  "remixyoutubeid": "2-Fj33r2qdc"
 },
 {
   "id": "2011-14",
@@ -26393,7 +27435,12 @@
   "peakPos": 5,
   "weeksOnChart": null,
   "singleRatingA": { "score": 2.90, "votes": 1322 },
-  "trackRatingA": { "score": 3.63, "votes": 1293 }
+  "trackRatingA": { "score": 3.63, "votes": 1293 },
+      "remixartist": "Katy Perry",
+  "remixyear": 2010,
+  "remixcountry": "USA",
+  "remixtitle": "E.T.",
+  "remixyoutubeid": "18oYGsmUprM"
 },
 {
   "id": "2012-1",
@@ -26633,7 +27680,12 @@
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 2.67, "votes": 253 },
-  "trackRatingA": { "score": 3.68, "votes": 113 }
+  "trackRatingA": { "score": 3.68, "votes": 113 },
+  "coverartist": "Bon Iver",
+  "covercountry": ["USA"],
+  "covertitle": "Skinny Love",
+  "coveryear": 2007,
+  "coveryoutubeid": "95FyXUHv8hk"
 },
 {
   "id": "2012-9",
@@ -26989,7 +28041,7 @@
   "genretaxonomy": "soulrnb",
   "primarygenre": "Alt-Pop",
   "subgenres": ["Alternative R&B", "Indietronica"],
-  "descriptors": ["anticonsumerism", "minimalistic", "anthemic", "female vocalist", "melodic", "rebellious", "sparse", "alienation", "conscious", "sarcastic", "rhythmic", "urban", "money", "suburban", "friendship", "adolescence", "bassy", "poverty", "atmospheric", "bittersweet", "satirical", "political", "list song", "cold", "deadpan"],
+  "descriptors": ["jewelry","anticonsumerism", "minimalistic", "anthemic", "female vocalist", "melodic", "rebellious", "sparse", "alienation", "conscious", "sarcastic", "rhythmic", "urban", "money", "suburban", "friendship", "adolescence", "bassy", "poverty", "atmospheric", "bittersweet", "satirical", "political", "list song", "cold", "deadpan"],
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 3.19, "votes": 2175 },
@@ -27143,7 +28195,12 @@
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 1.96, "votes": 158 },
-  "trackRatingA": { "score": 3.04, "votes": 20 }
+  "trackRatingA": { "score": 3.04, "votes": 20 },
+  "coverartist": "Shontelle",
+  "covercountry": "Barbados",
+  "covertitle": "Impossible",
+  "coveryear": 2010,
+  "coveryoutubeid": "NWdrO4BoCu8"
 },
 {
   "id": "2013-11",
@@ -27379,7 +28436,7 @@
   "genretaxonomy": "dance",
   "primarygenre": "Dance-Pop",
   "subgenres": ["Pep Band", "Teen Pop"],
-  "descriptors": ["sassy","happy", "female vocalist", "triumphant", "optimistic", "playful", "energetic", "rhythmic", "anthemic", "repetitive", "boastful", "uplifting", "humorous", "passionate", "self-love", "melodic", "escapism", "quirky", "dancing", "rejection", "self-love"],
+  "descriptors": ["sassy","happy", "female vocalist", "triumphant", "optimistic", "playful", "energetic", "rhythmic", "anthemic", "repetitive", "boastful", "uplifting", "humorous", "passionate", "self-love", "melodic", "escapism", "quirky", "dancing", "rejection", "self-love", "talk-singing"],
   "peakPos": 1,
   "weeksOnChart": 3,
   "singleRatingA": { "score": 2.44, "votes": 2419 },
@@ -27803,7 +28860,12 @@
   "peakPos": 1,
   "weeksOnChart": 3,
   "singleRatingA": { "score": 2.38, "votes": 691 },
-  "trackRatingA": { "score": 2.87, "votes": 64 }
+  "trackRatingA": { "score": 2.87, "votes": 64 },
+      "remixartist": "OMI",
+  "remixyear": 2012,
+  "remixcountry": "Jamaica",
+  "remixtitle": "Cheerleader",
+  "remixyoutubeid": "I_NVUZNsh2E"
 },
 {
   "id": "2015-3",
@@ -28253,7 +29315,12 @@
   "peakPos": 1,
   "weeksOnChart": 7,
   "singleRatingA": { "score": 2.66, "votes": 1614 },
-  "trackRatingA": { "score": 3.33, "votes": 1045 }
+  "trackRatingA": { "score": 3.33, "votes": 1045 },
+        "relatedartist": "Kyla",
+  "relatedyear": 2009,
+  "relatedcountry": "Germany",
+  "relatedtitle": "Do You Mind (Crazy Cousinz Remix)",
+  "relatedyoutubeid": "8Vl6H122VCE"
 },
 {
   "id": "2016-3",
@@ -28553,7 +29620,12 @@
   "peakPos": 1,
   "weeksOnChart": 1,
   "singleRatingA": { "score": 1.63, "votes": 306 },
-  "trackRatingA": { "score": 1.33, "votes": 14 }
+  "trackRatingA": { "score": 1.33, "votes": 14 },
+  "coverartist": "Tracy Chapman",
+  "coveryear": 1988,
+  "covercountry": "USA",
+  "covertitle": "Fast Car",
+  "coveryoutubeid": "AIOAlaACuv4"
 },
 {
   "id": "2016-13",
@@ -28673,7 +29745,8 @@
   "peakPos": 1,
   "weeksOnChart": 15,
   "singleRatingA": { "score": 1.44, "votes": 2638 },
-  "trackRatingA": { "score": 2.10, "votes": 807 }
+  "trackRatingA": { "score": 2.10, "votes": 807 },
+  "relatedyoutubeid": "FrLequ6dUdM"
 },
 {
   "id": "2017-2",
@@ -28703,7 +29776,12 @@
   "peakPos": 1,
   "weeksOnChart": 13,
   "singleRatingA": { "score": 1.77, "votes": 527 },
-  "trackRatingA": { "score": 2.36, "votes": 67 }
+  "trackRatingA": { "score": 2.36, "votes": 67 },
+      "remixartist": ["Luis Fonsi", "Daddy Yankee"],
+  "remixyear": 2017,
+  "remixcountry": "Puerto Rico",
+  "remixtitle": "Despacito",
+  "remixyoutubeid": "kJQP7kiw5Fk"
 },
 {
   "id": "2017-3",
@@ -28973,7 +30051,8 @@
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 1.48, "votes": 433 },
-  "trackRatingA": { "score": 1.78, "votes": 120 }
+  "trackRatingA": { "score": 1.78, "votes": 120 },
+  "relatedyoutubeid": "2g5Hz17C4is"
 },
 {
   "id": "2017-12",
@@ -29573,7 +30652,14 @@
   "peakPos": 1,
   "weeksOnChart": 13,
   "singleRatingA": { "score": 3.25, "votes": 2176 },
-  "trackRatingA": { "score": 3.59, "votes": 704 }
+  "trackRatingA": { "score": 3.59, "votes": 704 },
+      "remixartist": "Lil Nas X",
+  "remixyear": 2018,
+  "remixcountry": "USA",
+  "remixtitle": "Old Town Road",
+  "remixyoutubeid": "XG-2Gvq1SvU"
+
+
 },
 {
   "id": "2019-2",
@@ -29839,11 +30925,16 @@
   "genretaxonomy": "soulrnb",
   "primarygenre": "Contemporary R&B",
   "subgenres": ["Pop Rap", "Trap"],
-  "descriptors": ["melodic","interpolation", "success", "sassy", "boastful", "hedonism", "rhythmic", "playful", "female vocalist", "sarcastic", "humorous", "urban", "sampling", "nocturnal", "money", "fashion", "shopping", "sparse", "bouncy", "friendship", "sensual", "sing-rapping", "greed", "interpolation", "sampling", "self-love"],
+  "descriptors": ["jewelry", "melodic","interpolation", "success", "sassy", "boastful", "hedonism", "rhythmic", "playful", "female vocalist", "sarcastic", "humorous", "urban", "sampling", "nocturnal", "money", "fashion", "shopping", "sparse", "bouncy", "friendship", "sensual", "sing-rapping", "greed", "interpolation", "sampling", "self-love"],
   "peakPos": 1,
   "weeksOnChart": 5,
   "singleRatingA": { "score": 2.47, "votes": 1699 },
-  "trackRatingA": { "score": 3.33, "votes": 1952 }
+  "trackRatingA": { "score": 3.33, "votes": 1952 },
+        "relatedartist": "Rodgers and Hammerstein",
+  "relatedyear": 1959,
+  "relatedcountry": "USA",
+  "relatedtitle": "My Favorite Things",
+  "relatedyoutubeid": "mI0YlmqQqTg"
 },
 {
   "id": "2019-11",
@@ -30053,7 +31144,12 @@
   "peakPos": 1,
   "weeksOnChart": 6,
   "singleRatingA": { "score": 2.96, "votes": 491 },
-  "trackRatingA": { "score": 3.19, "votes": 67 }
+  "trackRatingA": { "score": 3.19, "votes": 67 },
+      "remixartist": "SAINt JHN",
+  "remixyear": 2019,
+  "remixcountry": "USA",
+  "remixtitle": "Roses",
+  "remixyoutubeid": "XHA-QM-q-3E"
 },
 {
   "id": "2020-3",
@@ -30353,7 +31449,12 @@
   "peakPos": 1,
   "weeksOnChart": 6,
   "singleRatingA": { "score": 1.38, "votes": 437 },
-  "trackRatingA": { "score": 1.70, "votes": 49 }
+  "trackRatingA": { "score": 1.70, "votes": 49 },
+      "remixartist": "Jawsh 685",
+  "remixyear": 2020,
+  "remixcountry": "New Zealand",
+  "remixtitle": "Laxed (Siren Beat)",
+  "remixyoutubeid": "PFxsG8vLm78"
 },
 {
   "id": "2020-13",
@@ -30709,11 +31810,16 @@
   "genretaxonomy": "dance",
   "primarygenre": "Dance-Pop",
   "subgenres": ["Contemporary R&B", "Nu-Disco", "Pop Rap"],
-  "descriptors": ["sexual", "love", "female vocalist", "longing", "mellow", "playful", "vulgar", "rhythmic", "sensual", "bittersweet", "warm", "melodic", "summer", "bouncy", "sampling", "nocturnal", "four on the floor", "interpolation", "flirting", "sensual", "sassy"],
+  "descriptors": ["kissing", "sexual", "love", "female vocalist", "longing", "mellow", "playful", "vulgar", "rhythmic", "sensual", "bittersweet", "warm", "melodic", "summer", "bouncy", "sampling", "nocturnal", "four on the floor", "interpolation", "flirting", "sensual", "sassy"],
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 3.65, "votes": 1630 },
-  "trackRatingA": { "score": 4.10, "votes": 1043 }
+  "trackRatingA": { "score": 4.10, "votes": 1043 },
+        "relatedartist": "Olivia Newton-John",
+  "relatedyear": 1981,
+  "relatedcountry": "USA",
+  "relatedtitle": "Physical",
+  "relatedyoutubeid": "vWz9VN40nCA"
 },
 {
   "id": "2021-10",
@@ -30833,7 +31939,19 @@
   "peakPos": 1,
   "weeksOnChart": 5,
   "singleRatingA": { "score": 2.69, "votes": 641 },
-  "trackRatingA": { "score": 2.86, "votes": 82 }
+  "trackRatingA": { "score": 2.86, "votes": 82 },
+  "relatedartist": "Elton John",
+  "relatedyear": 1989,
+  "relatedcountry": "UK",
+  "relatedtitle": "Sacrifice",
+  "relatedyoutubeid": "NrLkTZrPZA4",
+  "related2artist": "Elton John",
+  "related2year": 1972,
+  "related2country": "UK",
+  "related2title": "Rocket Man",
+  "related2youtubeid": "DtVBCG6ThDk"
+
+
 },
 {
   "id": "2021-14",
@@ -31013,7 +32131,17 @@
   "peakPos": 1,
   "weeksOnChart": 5,
   "singleRatingA": { "score": 2.69, "votes": 641 },
-  "trackRatingA": { "score": 2.86, "votes": 82 }
+  "trackRatingA": { "score": 2.86, "votes": 82 },
+    "relatedartist": "Elton John",
+  "relatedyear": 1989,
+  "relatedcountry": "UK",
+  "relatedtitle": "Sacrifice",
+  "relatedyoutubeid": "NrLkTZrPZA4",
+  "related2artist": "Elton John",
+  "related2year": 1972,
+  "related2country": "UK",
+  "related2title": "Rocket Man",
+  "related2youtubeid": "DtVBCG6ThDk"
 },
 {
   "id": "2022-5",
@@ -31134,7 +32262,7 @@
   "weeksOnChart": 2,
   "singleRatingA": { "score": 2.05, "votes": 643 },
   "trackRatingA": { "score": 2.47, "votes": 367 },
-  "coveryoutubeid": "q0SyUgw98tE"
+  "relatedyoutubeid": "q0SyUgw98tE"
 },
 {
   "id": "2022-9",
@@ -31704,7 +32832,13 @@
   "peakPos": 11,
   "weeksOnChart": null,
   "singleRatingA": { "score": 2.52, "votes": 328 },
-  "trackRatingA": { "score": 2.88, "votes": 46 }
+  "trackRatingA": { "score": 2.88, "votes": 46 },
+      "remixartist": "Rema",
+  "remixyear": 2022,
+  "remixcountry": "Nigeria",
+  "remixtitle": "Calm Down",
+  "remixyoutubeid": "CQLsdm1ZYAw"
+
 },
 {
   "id": "2023-13",
@@ -31734,7 +32868,12 @@
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 2.58, "votes": 128 },
-  "trackRatingA": { "score": 3.58, "votes": 100 }
+  "trackRatingA": { "score": 3.58, "votes": 100 },
+    "coverartist": "Tracy Chapman",
+  "coveryear": 1988,
+  "covercountry": "USA",
+  "covertitle": "Fast Car",
+  "coveryoutubeid": "AIOAlaACuv4"
 },
 {
   "id": "2023-14",
@@ -31854,7 +32993,12 @@
   "peakPos": 1,
   "weeksOnChart": 5,
   "singleRatingA": { "score": 2.36, "votes": 809 },
-  "trackRatingA": { "score": 3.14, "votes": 159 }
+  "trackRatingA": { "score": 3.14, "votes": 159 },
+        "relatedartist": "J-Kwon",
+  "relatedyear": 2004,
+  "relatedcountry": "USA",
+  "relatedtitle": "Tipsy",
+  "relatedyoutubeid": "Y3H_S65N1b4"
 },
 {
   "id": "2024-3",
@@ -32514,7 +33658,12 @@
   "peakPos": 5,
   "weeksOnChart": null,
   "singleRatingA": { "score": 2.36, "votes": 809 },
-  "trackRatingA": { "score": 3.14, "votes": 159 }
+  "trackRatingA": { "score": 3.14, "votes": 159 },
+          "relatedartist": "J-Kwon",
+  "relatedyear": 2004,
+  "relatedcountry": "USA",
+  "relatedtitle": "Tipsy",
+  "relatedyoutubeid": "Y3H_S65N1b4"
 },
 {
   "id": "2025-10",
@@ -32544,7 +33693,12 @@
   "peakPos": 1,
   "weeksOnChart": null,
   "singleRatingA": { "score": 3.62, "votes": 149 },
-  "trackRatingA": { "score": 3.76, "votes": 18 }
+  "trackRatingA": { "score": 3.76, "votes": 18 },
+    "remixartist": "Chrystal",
+  "remixyear": 2024,
+  "remixcountry": "UK",
+  "remixtitle": "The Days",
+  "remixyoutubeid": "p4uHhfGKz6s"
 },
 {
   "id": "2025-11",
@@ -32634,7 +33788,12 @@
   "peakPos": 2,
   "weeksOnChart": null,
   "singleRatingA": { "score": 3.61, "votes": 164 },
-  "trackRatingA": { "score": 4.06, "votes": 5490 }
+  "trackRatingA": { "score": 4.06, "votes": 5490 },
+        "relatedartist": "Luther Vandross",
+  "relatedyear": 1982,
+  "relatedcountry": "USA",
+  "relatedtitle": "If This World Were Mine",
+  "relatedyoutubeid": "RkFIkubuYns"
 },
 {
   "id": "2025-14",
@@ -37220,6 +38379,11 @@
     "descriptorSubgroup": ["Ensemble"],
     "description": "Played without the use of any electric instruments."
   },
+  "aviation": {
+    "label": "Aviation",
+    "descriptorGroup": ["Theme"],
+    "description": "Building and operating aircraft, air travel, and related aspects of mechanical flight."
+  },
   "adolescence": {
     "label": "Adolescence",
     "descriptorGroup": ["Theme"],
@@ -37633,7 +38797,14 @@
   "dissonant": {
     "label": "Dissonant",
     "descriptorGroup": ["Style"],
+        "descriptorSubgroup": ["Dissonant"],
     "description": "Harsh and/or inharmonious sound."
+  },
+  "skronky": {
+    "label": "Skronky",
+    "descriptorGroup": ["Style"],
+        "descriptorSubgroup": ["Dissonant"],
+    "description": "Harsh, bright, discordant, and grating, incorporating sounds like screeching and scraping."
   },
   "disturbing": {
     "label": "Disturbing",
@@ -38176,6 +39347,17 @@
     "descriptorGroup": ["Theme"],
     "description": "Traditional tales from a particular culture or religion."
   },
+    "moon": {
+    "label": "Moon",
+    "descriptorGroup": ["Theme"],
+    "description": "Natural satellite of Earth that shines by reflecting the Sun's light."
+  },
+      "sun": {
+    "label": "Sun",
+    "descriptorGroup": ["Theme"],
+    "description": "Star that provides heat and light for Earth, exerting the gravitational pull that keeps it in orbit."
+  },
+
   "narrative": {
     "label": "Narrative",
     "descriptorGroup": ["Lyrics"],
@@ -38213,6 +39395,16 @@
     "label": "Noisy",
     "descriptorGroup": ["Style"],
     "description": "Strong emphasis on distorted timbres and textures."
+  },
+    "dogs": {
+    "label": "Dogs",
+    "descriptorGroup": ["Theme"],
+    "description": "Carnivorous mammals known for their signature bark, hunting abilities, strong sense of smell, and various roles in assisting humans."
+  },
+      "bugs": {
+    "label": "Bugs",
+    "descriptorGroup": ["Theme"],
+    "description": "Arthropods such as beetles, flies, bees, butterflies, and spiders."
   },
   "nonbinary vocalist": {
     "label": "Nonbinary Vocalist",
@@ -38551,7 +39743,14 @@
   "sexual": {
     "label": "Sexual",
     "descriptorGroup": ["Theme"],
+        "descriptorSubgroup": ["Sexual"],
     "description": "Lustful activities and actions."
+  },
+    "kink": {
+    "label": "Kink",
+    "descriptorGroup": ["Theme"],
+        "descriptorSubgroup": ["Sexual"],
+    "description": "Nonstandard sexual preferences and practices and the culture surrounding them."
   },
   "shopping": {
     "label": "Shopping",
@@ -38863,6 +40062,11 @@
     "descriptorSubgroup": ["Gender"],
     "description": "Women's experiences of their gender identity and/or sex."
   },
+    "fear": {
+    "label": "Fear",
+    "descriptorGroup": ["Theme"],
+    "description": "Dread or apprehension in response to a physical, psychological, or existential threat."
+  },
   "wordplay": {
     "label": "Wordplay",
     "descriptorGroup": ["Lyrics"],
@@ -38889,6 +40093,12 @@
     "descriptorGroup": ["Atmosphere"],
     "descriptorSubgroup": ["Dark"],
     "description": "Hell, fire, demons, death, and/or torment."
+  },
+    "gothic": {
+    "label": "Gothic",
+    "descriptorGroup": ["Atmosphere"],
+    "descriptorSubgroup": ["Dark"],
+    "description": "Evokes gloomy sensations and images, frequently with grotesque or supernatural elements, drawing on the influence of Gothic literature, art, and architecture."
   },
   "desolate": {
     "label": "Desolate",
@@ -39036,6 +40246,12 @@
     "descriptorGroup": ["Technique"],
     "descriptorSubgroup": ["Composition"],
     "description": "Simultaneously uses multiple contrasting rhythmic pulses."
+  },
+    "mixed meter": {
+    "label": "Mixed Meter",
+    "descriptorGroup": ["Technique"],
+    "descriptorSubgroup": ["Composition"],
+    "description": "Uses multiple, often alternating, time signatures."
   },
   "alter ego": {
     "label": "Alter Ego",
@@ -39322,6 +40538,11 @@
     "descriptorGroup": ["Theme"],
     "description": "Global system of interconnected computer networks, including social media and online culture."
   },
+    "kissing": {
+    "label": "Kissing",
+    "descriptorGroup": ["Theme"],
+    "description": "Touching someone or something with the lips, often as an expression of affection or romance."
+  },
   "gore": {
     "label": "Gore",
     "descriptorGroup": ["Theme"],
@@ -39511,6 +40732,12 @@
     "descriptorSubgroup": ["Tone"],
     "description": "Boldly rude or disrespectful attitude."
   },
+      "jewelry": {
+    "label": "jewelry",
+    "descriptorGroup": ["Theme"],
+    "descriptorSubgroup": ["Fashion"],
+    "description": "Decorative worn items, such as rings, bracelets, and necklaces."
+  },
       "four on the floor": {
     "label": "Four on the Floor",
     "descriptorGroup": ["Style"],
@@ -39579,6 +40806,12 @@
     "descriptorGroup": ["Lyrics"],
     "description": "In the format of a written message, like letters, emails, or mobile text messages."
   },
+          "reversing": {
+    "label": "Reversing",
+    "descriptorGroup": ["Technique"],
+    "description": "Backward playback of audio recordings."
+  },
+
         "law": {
     "label": "Law",
     "descriptorGroup": ["Theme"],
