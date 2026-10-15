@@ -57,13 +57,13 @@ body {
 
   --site-background: var(--color-bg);
   --header-sticky-offset: 80px;
-  --page-side-padding: clamp(12px, 2.2vw, 28px);
+  --page-side-padding: 16px;
   --left-column-max-width: 520px;
   --chart-container-padding: clamp(10px, 1.6vw, 24px);
   --content-top-gap: 10px;
   --year-column-width: 88px;
-  --chart-min-cell-width: 48px;
-  --chart-cell-width: 48px;
+  --chart-min-cell-width: 40px;
+  --chart-cell-width: 40px;
   --chart-data-columns: 10;
   --chart-table-width: 568px;
   --year-label-side-padding: clamp(10px, 1.6vw, 24px);
@@ -165,19 +165,20 @@ body {
   align-items: center;
   justify-content: flex-end;
   gap: 14px;
+  flex: 1 1 auto;
   min-width: 0;
   margin-left: auto;
 }
 
 .site-search {
-  --site-search-input-width: min(34vw, 360px);
+  --site-search-width: min(46vw, 520px);
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   align-items: center;
   justify-content: center;
-  width: calc(44px + var(--site-search-input-width));
+  width: var(--site-search-width);
   min-width: 44px;
   z-index: 1200;
 }
@@ -188,7 +189,7 @@ body {
   display: grid;
   place-items: center;
   flex: 0 0 auto;
-  border: 1px solid rgba(var(--color-fg-rgb), 0.58);
+  border: 1px solid var(--color-fg);
   border-radius: 0;
   background: var(--color-surface);
   color: var(--color-fg);
@@ -212,11 +213,11 @@ body {
 }
 
 .site-search-input {
-  width: var(--site-search-input-width);
-  flex: 0 0 auto;
+  width: auto;
+  flex: 1 1 auto;
   min-width: 0;
   height: 44px;
-  border: 1px solid rgba(var(--color-fg-rgb), 0.58);
+  border: 1px solid var(--color-fg);
   border-left: 0;
   border-radius: 0;
   background: var(--color-surface);
@@ -251,7 +252,7 @@ body {
 
 .site-search.has-value.is-open .site-search-clear,
 .site-search.has-value:focus-within .site-search-clear {
-  border: 1px solid rgba(var(--color-fg-rgb), 0.58);
+  border: 1px solid var(--color-fg);
   border-left: 0;
   opacity: 1;
   pointer-events: auto;
@@ -299,25 +300,26 @@ body {
 .site-search-dropdown {
   position: absolute;
   top: calc(100% + 8px);
-  right: 0;
-  width: min(520px, calc(100vw - 32px));
+  left: 0;
+  right: auto;
+  width: 100%;
   max-height: min(64vh, 560px);
-  overflow-y: auto;
+  overflow: hidden;
   display: none;
   background: rgba(0, 0, 0, 0.8);
-  border: 1px solid rgba(var(--color-fg-rgb), 0.52);
+  border: 1px solid var(--color-fg);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
 
 .site-search-dropdown.has-results {
-  display: block;
+  display: flex;
+  flex-direction: column;
 }
 
 .site-search-filters {
-  position: sticky;
-  top: 0;
   z-index: 1;
+  flex: 0 0 auto;
   display: flex;
   gap: 6px;
   overflow-x: auto;
@@ -330,7 +332,7 @@ body {
 
 .site-search-filter-pill {
   flex: 0 0 auto;
-  border: 1px solid rgba(var(--color-fg-rgb), 0.46);
+  border: 1px solid var(--color-fg);
   background: transparent;
   color: var(--color-fg);
   font: inherit;
@@ -345,11 +347,15 @@ body {
 .site-search-filter-pill.is-active {
   background: var(--control-hover-bg);
   color: var(--control-hover-fg);
+  border-color: var(--control-hover-bg);
   outline: none;
 }
 
 .site-search-results-list {
   display: grid;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .site-search-result,
@@ -423,7 +429,7 @@ body {
   color: var(--color-fg);
   font-size: var(--type-small-size);
   white-space: nowrap;
-  flex-shrink: 0;
+  flex: 0 0 auto;
 }
 
 .header-credit a {
@@ -2435,15 +2441,31 @@ td:hover {
 
 #song-modal-cell .song-stat-card--spotify {
   grid-column: 1 / -1;
-  grid-template-rows: auto auto auto;
+  grid-template-rows: auto;
   width: 100%;
+  text-align: left;
+}
+
+#song-modal-cell .song-stat-popularity-row {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: max-content minmax(120px, 1fr);
+  align-items: center;
+  gap: 16px;
+}
+
+#song-modal-cell .song-stat-popularity-main {
+  align-items: flex-start;
+  text-align: left;
 }
 
 #song-modal-cell .song-stat-popularity-bar {
   position: relative;
   width: 100%;
   height: 18px;
-  margin-top: 8px;
+  margin-top: 0;
+  min-width: 0;
 }
 
 #song-modal-cell .song-stat-popularity-track,
@@ -2463,8 +2485,9 @@ td:hover {
 }
 
 #song-modal-cell .song-stat-popularity-fill {
-  background: var(--color-fg);
+  right: 0;
   opacity: 0.85;
+  clip-path: inset(0 calc(100% - var(--popularity-fill, 0%)) 0 0);
 }
 
 #song-modal-cell .song-stat-chart-rank,
@@ -2730,6 +2753,11 @@ td:hover {
 }
 
 @media (max-width: 700px) {
+  #song-modal-cell .song-stat-popularity-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
   .about-definition-list {
     grid-template-columns: 1fr;
   }
@@ -2904,8 +2932,8 @@ td:hover {
   align-items: center;
   column-gap: 8px;
   row-gap: 10px;
-  border-color: var(--color-surface-border);
-  border: 1px solid var(--color-surface-border);
+  border-color: var(--color-fg);
+  border: 1px solid var(--color-fg);
   cursor: pointer;
   position: relative;
   z-index: 3;
@@ -3232,7 +3260,7 @@ input[type="checkbox"]:indeterminate:hover {
 }
 
 .chart-container {
-  border: none;
+  border: 1px solid var(--color-fg);
   border-radius: 0;
   width: 100%;
   margin: 0;
@@ -3322,9 +3350,9 @@ input[type="checkbox"]:indeterminate:hover {
 
 .panel-resizer {
   order: 2;
-  flex: 0 0 18px;
-  width: 18px;
-  min-width: 18px;
+  flex: 0 0 1px;
+  width: 1px;
+  min-width: 1px;
   align-self: stretch;
   display: flex;
   align-items: stretch;
@@ -3339,8 +3367,18 @@ input[type="checkbox"]:indeterminate:hover {
 .panel-resizer::before {
   content: "";
   width: 1px;
-  background: var(--color-surface-border);
+  background: var(--color-fg);
   transition: background-color 0.16s ease, width 0.16s ease;
+}
+
+.panel-resizer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -8px;
+  right: -8px;
+  cursor: col-resize;
 }
 
 .panel-resizer:hover::before,
@@ -3367,8 +3405,8 @@ body.is-resizing-side-panel {
   position: sticky; 
   top: 0; 
   align-self: flex-start; 
-  height: calc(100vh - var(--header-sticky-offset) - 1px); 
-  max-height: calc(100vh - var(--header-sticky-offset) - 1px); 
+  height: calc(100vh - var(--header-sticky-offset)); 
+  max-height: calc(100vh - var(--header-sticky-offset)); 
 
   border-right: none; 
 } 
@@ -3385,6 +3423,7 @@ body.is-resizing-side-panel {
   height: 100%;
   padding: 0;
   margin: 0;
+  background: transparent;
 }
 
 .context-nav-button {
@@ -3397,7 +3436,7 @@ body.is-resizing-side-panel {
   justify-content: center;
   gap: 8px;
   border-radius: 0;
-  background: var(--color-surface);
+  background: transparent;
   color: var(--color-fg);
   font: inherit;
   font-size: var(--type-small-size);
@@ -3509,8 +3548,9 @@ body.is-resizing-side-panel {
 
 .context-nav-button:hover,
 .context-nav-button:focus-visible {
-  background: var(--color-surface-hover);
-  border-color: rgba(var(--color-fg-rgb), 0.55);
+  background: var(--control-hover-bg);
+  color: var(--control-hover-fg);
+  border-color: var(--control-hover-bg);
 }
 
 .context-nav-button.is-active {
@@ -3529,16 +3569,22 @@ body.is-resizing-side-panel {
 
 @media (min-width: 1101px) {
   .main-container {
-    width: calc(100% + (2 * var(--page-side-padding)));
-    margin-left: calc(-1 * var(--page-side-padding));
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .chart-container {
+    border-left: 0;
   }
 
   /* Desktop side-panel: treat accordion panels as full-height sections. */
   .context-panels .context-cell {
     margin-top: 0;
     border-radius: 0;
+    border: 1px solid var(--color-fg);
     border-right: 0;
     height: 100%;
+    box-sizing: border-box;
   }
 
   .context-panels .accordion-panel {
@@ -3577,7 +3623,7 @@ body.is-resizing-side-panel {
 .context-panels,
 .context-panels .accordion-body,
 #song-modal-cell .song-body-content,
-.site-search-dropdown,
+.site-search-results-list,
 .menu-overlay,
 .menu-overlay-panel,
 .menu-overlay-panel .context-column {
@@ -3590,7 +3636,7 @@ body.is-resizing-side-panel {
 .context-panels::-webkit-scrollbar,
 .context-panels .accordion-body::-webkit-scrollbar,
 #song-modal-cell .song-body-content::-webkit-scrollbar,
-.site-search-dropdown::-webkit-scrollbar,
+.site-search-results-list::-webkit-scrollbar,
 .menu-overlay::-webkit-scrollbar,
 .menu-overlay-panel::-webkit-scrollbar,
 .menu-overlay-panel .context-column::-webkit-scrollbar {
