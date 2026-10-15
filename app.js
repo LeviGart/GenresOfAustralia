@@ -44,6 +44,7 @@ d3.json("./songs.json").then(dataset => {
   let ratingMaxFilter = 5;
   let popularityMinFilter = 0;
   let popularityMaxFilter = 100;
+  let useEditorRatingOnly = false;
   let lastClickedHistogramBin = null;
   let lastClickedPopularityHistogramBin = null;
   let lastClickedYearFilter = null;
@@ -3050,7 +3051,17 @@ function getFlagIconClass(countryCode) {
     UKRAINE: "UA",
     CAMEROON: "CM",
     BOLIVIA: "BO",
-    
+    JAPAN: "JP",
+    EGYPT: "EG",
+    ARGENTINA: "AR",
+    TUNISIA: "TN",
+    GUYANA: "GY",
+    BAHAMAS: "BS",
+    FIJI: "FJ",
+    SINGAPORE: "SG",
+    MOROCCO: "MA",
+    KOSOVO: "XK",
+    PHILIPPINES: "PH",
   };
 
   const isoCode = countryAlias[normalized] || normalized;
@@ -3449,11 +3460,17 @@ function renderRatingsPanel() {
   }).join("");
 
   const ratingsBodyHtml = `
-    <p class="panel-description">Filter the chart by RYM rating (weighted average of available single and track ratings on Rate Your Music).</p>
+    <p class="panel-description">Filter the chart by RYM rating (weighted average of available single and track ratings on Rate Your Music)</p>
     <div class="panel-controls-row panel-controls-row--checkbox">
       <label class="must-contain-all-toggle">
         <input type="checkbox" id="ratings-histogram-visible" ${histogramByVisible ? "checked" : ""}>
         <span>Show by visible</span>
+      </label>
+    </div>
+    <div class="panel-controls-row panel-controls-row--checkbox">
+      <label class="must-contain-all-toggle">
+        <input type="checkbox" id="ratings-editor-only" ${useEditorRatingOnly ? "checked" : ""}>
+        <span>Only use Levi's rating</span>
       </label>
     </div>
     <div class="rating-range rating-range--rating">
@@ -3820,6 +3837,12 @@ function renderRatingsPanel() {
     applyRatingFilter();
   });
 
+  d3.select("#ratings-editor-only").on("change", function() {
+    useEditorRatingOnly = !!this.checked;
+    renderRatingsPanel();
+    applyRatingFilter();
+  });
+
   d3.select("#ratings-histogram-visible").on("change", function() {
     histogramByVisible = !!this.checked;
     renderRatingsPanel();
@@ -4123,6 +4146,14 @@ function renderAboutPanel() {
     const spotifyTrackId = getSpotifyTrackId(currentTrack);
     const spotifyPopularityScore = getSpotifyPopularityScore(currentTrack);
     const spotifyPopularityFill = spotifyTrackId && spotifyPopularityScore !== null ? spotifyPopularityScore : 0;
+    const spotifyPopularityGradient = [
+      getScoreHeatmapBackground(0),
+      getScoreHeatmapBackground(0.2),
+      getScoreHeatmapBackground(0.4),
+      getScoreHeatmapBackground(0.6),
+      getScoreHeatmapBackground(0.8),
+      getScoreHeatmapBackground(1)
+    ].join(", ");
     const mediaLinks = [
       {
         key: "youtube",
@@ -4179,7 +4210,10 @@ function renderAboutPanel() {
     // Build rating data for the selected stats cards.
     const ratings = hasOriginalChartMatch
       ? getSongRatingsForSide(displaySong, displaySide)
-      : (isOriginalVersion ? { primary: null, single: null, track: null } : getSongRatingsForSide(song, selectedSongSide));
+      : (isOriginalVersion ? { primary: null, single: null, track: null, editor: null } : getSongRatingsForSide(song, selectedSongSide));
+    const editorRating = hasOriginalChartMatch
+      ? getSongEditorRatingForSide(displaySong, displaySide)
+      : (isOriginalVersion ? null : getSongEditorRatingForSide(song, selectedSongSide));
     const formatStatRating = (rating) => (
       rating && typeof rating.score === 'number' && typeof rating.votes === 'number' && rating.votes > 0
         ? rating.score.toFixed(2)
@@ -4194,6 +4228,11 @@ function renderAboutPanel() {
       rating && typeof rating.score === 'number' && typeof rating.votes === 'number' && rating.votes > 0
         ? `${rating.score.toFixed(2)} / ${formatRatingCount(rating)}`
         : "N/A / No ratings"
+    );
+    const formatEditorRating = (score) => (
+      typeof score === 'number' && Number.isFinite(score)
+        ? `${score.toFixed(2)}`
+        : "N/A"
     );
 
     const displayArtists = isOriginalVersion
@@ -4230,18 +4269,20 @@ function renderAboutPanel() {
     const spotifyPopularityCardHtml = `
       <div class="song-stat-card song-stat-card--spotify">
         ${getAboutJumpButtonHtml("spotify-popularity", "About Spotify popularity")}
-        <div class="song-stat-rating-main">
-          <div class="song-stat-rating-value">
-            <img src="SVG/Spotify.svg" alt="" class="song-stat-rating-icon song-stat-spotify-icon" aria-hidden="true">
-            <span>${spotifyTrackId ? (spotifyPopularityScore === null ? "N/A" : `${spotifyPopularityScore}%`) : "0%"}</span>
+        <div class="song-stat-popularity-row">
+          <div class="song-stat-rating-main song-stat-popularity-main">
+            <div class="song-stat-rating-value">
+              <img src="SVG/Spotify.svg" alt="" class="song-stat-rating-icon song-stat-spotify-icon" aria-hidden="true">
+              <span>${spotifyTrackId ? (spotifyPopularityScore === null ? "N/A" : `${spotifyPopularityScore}%`) : "0%"}</span>
+            </div>
+            <div class="song-stat-rating-count">popularity score</div>
           </div>
-          <div class="song-stat-rating-count">popularity score</div>
+          <div class="song-stat-popularity-bar" aria-hidden="true">
+            <div class="song-stat-popularity-track"></div>
+            <div class="song-stat-popularity-fill" style="--popularity-fill:${spotifyPopularityFill}%; background:linear-gradient(to right, ${spotifyPopularityGradient});"></div>
+          </div>
         </div>
-        <div class="song-stat-popularity-bar" aria-hidden="true">
-          <div class="song-stat-popularity-track"></div>
-          <div class="song-stat-popularity-fill" style="width:${spotifyPopularityFill}%;"></div>
-        </div>
-        ${spotifyTrackId ? "" : '<div class="song-stat-detail song-stat-spotify-detail"><span>This track isnt available on spotify</span></div>'}
+        ${spotifyTrackId ? "" : '<div class="song-stat-detail song-stat-spotify-detail"><span>This track is not available on spotify</span></div>'}
       </div>
     `;
     const statsCardsHtml = (!isOriginalVersion || hasOriginalChartMatch)
@@ -4265,6 +4306,7 @@ function renderAboutPanel() {
             <div class="song-stat-detail song-stat-rating-breakdown">
               <span>Single ${formatDetailRating(ratings.single)}</span>
               <span>Track ${formatDetailRating(ratings.track)}</span>
+              <span>Levi's Rating: ${formatEditorRating(editorRating)}</span>
             </div>
           </div>
           ${spotifyPopularityCardHtml}
@@ -4427,6 +4469,7 @@ function renderAboutPanel() {
       }
 
       if (versionTarget?.navigationKind === "selfChart") {
+        if (openChartSongTile(song, selectedSongSide, { allowHiddenSide: true })) return;
         showSongModal(songIndex, selectedSongSide, false, false, false, "chart");
         return;
       }
@@ -4437,15 +4480,20 @@ function renderAboutPanel() {
         if (openChartSongTile(targetOriginalVersion.sourceSong, targetOriginalVersion.sourceSide, { allowHiddenSide: true })) return;
       }
 
-      showSongModal(
-        songIndex,
-        selectedSongSide,
-        false,
-        false,
-        false,
-        isOriginalVersion ? "chart" : "original",
-        { relationshipIndex }
-      );
+      if (isOriginalVersion) {
+        if (openChartSongTile(song, selectedSongSide, { allowHiddenSide: true })) return;
+        showSongModal(songIndex, selectedSongSide, false, false, false, "chart");
+      } else {
+        showSongModal(
+          songIndex,
+          selectedSongSide,
+          false,
+          false,
+          false,
+          "original",
+          { relationshipIndex }
+        );
+      }
     }
 
     const bindCompactSongBarControls = (containerSelector, { stopPropagation = false } = {}) => {
@@ -5859,6 +5907,14 @@ function getSongBestRatingForSong(song, allowedSides = ["A", "B"]) {
   const candidates = [];
 
   normalizedSides.forEach((side) => {
+    if (useEditorRatingOnly) {
+      const score = getSongEditorRatingForSide(song, side);
+      if (typeof score === "number" && Number.isFinite(score)) {
+        candidates.push({ side, score, votes: 1 });
+      }
+      return;
+    }
+
     const rating = getSongRatingsForSide(song, side).primary;
     if (rating && typeof rating.score === "number" && typeof rating.votes === "number" && rating.votes > 0) {
       candidates.push({ side, ...rating });
@@ -5888,6 +5944,27 @@ function getSongRatingVotesForSong(song, allowedSides = ["A", "B"]) {
   return bestRating ? bestRating.votes : 0;
 }
 
+function shouldSplitTopRatedSongBySide(song, normalizedSides) {
+  if (!Array.isArray(normalizedSides) || normalizedSides.length <= 1) {
+    return isAlternativeVersionSong(song);
+  }
+
+  if (isAlternativeVersionSong(song)) {
+    return true;
+  }
+
+  const sideScores = normalizedSides
+    .map((side) => ({ side, score: getSongRatingScoreForSide(song, side) }))
+    .filter((entry) => entry.score !== null && Number.isFinite(Number(entry.score)));
+
+  if (sideScores.length < 2) {
+    return false;
+  }
+
+  const distinctScores = new Set(sideScores.map((entry) => Number(entry.score).toFixed(2)));
+  return distinctScores.size > 1;
+}
+
 function getTopRatedSongs(songsList, limit = 3, options = {}) {
   const resolveSides = typeof options.resolveSides === "function"
     ? options.resolveSides
@@ -5898,14 +5975,15 @@ function getTopRatedSongs(songsList, limit = 3, options = {}) {
 
   // Songs with multiple sides matching the filter should appear as separate entries in top-rated lists,
   // each sorted by its own side rating (A vs B), instead of sharing the best-side rating.
-  // This applies to both alternative versions (same track, two artists) and A/B sides with different content.
+  // This applies to both alternative versions (same track, two artists) and A/B sides with different content,
+  // but avoid splitting entries when both matching sides carry the same score and therefore would render
+  // identical side rows twice in the selected-entity rating sort.
   baseList.forEach((song) => {
     if (!song) return;
     const sides = Array.isArray(resolveSides(song)) ? resolveSides(song) : ["A", "B"];
     const normalizedSides = Array.from(new Set(sides.map(s => (String(s).toUpperCase() === "B" ? "B" : "A"))));
-    
-    // If multiple sides match the filter criteria, create separate entries for each
-    if (normalizedSides.length > 1 || isAlternativeVersionSong(song)) {
+
+    if (shouldSplitTopRatedSongBySide(song, normalizedSides)) {
       normalizedSides.forEach((side) => {
         const score = getSongRatingScoreForSide(song, side);
         if (score === null) return;
@@ -6359,19 +6437,46 @@ function getSongRatingsForSide(song, side = "A") {
     primaryVotes = totalVotes;
   }
 
+  const editorScore = getSongEditorRatingForSide(song, normalizedSide);
+
   return {
     primary: primaryScore !== null ? { score: primaryScore, votes: primaryVotes } : null,
     single: singleRating || null,
-    track: trackRating || null
+    track: trackRating || null,
+    editor: typeof editorScore === 'number' && Number.isFinite(editorScore)
+      ? { score: editorScore, votes: 1 }
+      : null
   };
 }
 
+function getSongEditorRatingForSide(song, side = "A") {
+  const normalizedSide = (String(side || "A").toUpperCase() === "B") ? "B" : "A";
+  if (!song) return null;
+
+  const scoreForSide = Number(song?.[`LR${normalizedSide}`]);
+  if (Number.isFinite(scoreForSide) && scoreForSide >= 0.5 && scoreForSide <= 5) return scoreForSide;
+
+  const scoreForAll = Number(song?.LR);
+  if (Number.isFinite(scoreForAll) && scoreForAll >= 0.5 && scoreForAll <= 5) return scoreForAll;
+
+  return null;
+}
+
 function getSongRatingScoreForSide(song, side = "A") {
+  if (useEditorRatingOnly) {
+    const editorScore = getSongEditorRatingForSide(song, side);
+    return typeof editorScore === "number" && Number.isFinite(editorScore) ? editorScore : null;
+  }
+
   const ratings = getSongRatingsForSide(song, side);
   return ratings?.primary?.score || null;
 }
 
 function getSongRatingVotesForSide(song, side = "A") {
+  if (useEditorRatingOnly) {
+    return getSongEditorRatingForSide(song, side) !== null ? 1 : 0;
+  }
+
   const ratings = getSongRatingsForSide(song, side);
   return ratings?.primary?.votes || 0;
 }
@@ -8216,7 +8321,7 @@ const SCROLL_TARGET_SELECTOR = [
   ".context-panels",
   ".context-panels .accordion-body",
   "#song-modal-cell .song-body-content",
-  ".site-search-dropdown",
+  ".site-search-results-list",
   ".menu-overlay",
   ".menu-overlay-panel",
   ".menu-overlay-panel .context-column"
@@ -8310,8 +8415,9 @@ function bindDrag(instance, axis) {
     const target = instance.target;
     const barRect = scrollbar.bar.getBoundingClientRect();
     const pointer = isVertical ? event.clientY - barRect.top : event.clientX - barRect.left;
-    const scrollSize = isVertical ? target.scrollHeight : target.scrollWidth;
-    const clientSize = isVertical ? target.clientHeight : target.clientWidth;
+    const insetStart = getScrollbarInsetStart(target, axis);
+    const scrollSize = Math.max(1, (isVertical ? target.scrollHeight : target.scrollWidth) - insetStart);
+    const clientSize = Math.max(1, (isVertical ? target.clientHeight : target.clientWidth) - insetStart);
     const trackSize = isVertical ? scrollbar.bar.offsetHeight : scrollbar.bar.offsetWidth;
     const thumbSize = isVertical ? scrollbar.thumb.offsetHeight : scrollbar.thumb.offsetWidth;
     const maxScroll = Math.max(1, scrollSize - clientSize);
@@ -8335,8 +8441,9 @@ function bindDrag(instance, axis) {
     const target = instance.target;
     const startPointer = isVertical ? event.clientY : event.clientX;
     const startScroll = isVertical ? target.scrollTop : target.scrollLeft;
-    const scrollSize = isVertical ? target.scrollHeight : target.scrollWidth;
-    const clientSize = isVertical ? target.clientHeight : target.clientWidth;
+    const insetStart = getScrollbarInsetStart(target, axis);
+    const scrollSize = Math.max(1, (isVertical ? target.scrollHeight : target.scrollWidth) - insetStart);
+    const clientSize = Math.max(1, (isVertical ? target.clientHeight : target.clientWidth) - insetStart);
     const trackSize = isVertical ? scrollbar.bar.offsetHeight : scrollbar.bar.offsetWidth;
     const thumbSize = isVertical ? scrollbar.thumb.offsetHeight : scrollbar.thumb.offsetWidth;
     const maxScroll = Math.max(1, scrollSize - clientSize);
@@ -8411,6 +8518,30 @@ function updateInstance(instance) {
   updateAxis(instance, "horizontal", rect, hasHorizontal && canRender, hasVertical);
 }
 
+function getScrollbarInsetStart(target, axis) {
+  if (!target.classList.contains("chart-grid-scroller")) return 0;
+
+  if (axis === "vertical") {
+    const rankHeader = target.querySelector(".chart-rank-header");
+    if (!rankHeader) return 0;
+
+    const targetRect = target.getBoundingClientRect();
+    const headerRect = rankHeader.getBoundingClientRect();
+    return clamp(headerRect.bottom - targetRect.top, 0, Math.max(0, target.clientHeight - 1));
+  }
+
+  if (axis === "horizontal") {
+    const yearColumn = target.querySelector(".chart-rank-spacer, .chart-table .year-label");
+    if (!yearColumn) return 0;
+
+    const targetRect = target.getBoundingClientRect();
+    const yearColumnRect = yearColumn.getBoundingClientRect();
+    return clamp(yearColumnRect.right - targetRect.left, 0, Math.max(0, target.clientWidth - 1));
+  }
+
+  return 0;
+}
+
 function updateAxis(instance, axis, rect, shouldShow, hasOtherAxis) {
   const target = instance.target;
   const scrollbar = instance[axis];
@@ -8422,9 +8553,10 @@ function updateAxis(instance, axis, rect, shouldShow, hasOtherAxis) {
     return;
   }
 
-  const trackLength = Math.max(0, (isVertical ? rect.height : rect.width) - (hasOtherAxis ? BAR_SIZE : 0));
-  const clientSize = isVertical ? target.clientHeight : target.clientWidth;
-  const scrollSize = isVertical ? target.scrollHeight : target.scrollWidth;
+  const insetStart = getScrollbarInsetStart(target, axis);
+  const trackLength = Math.max(0, (isVertical ? rect.height : rect.width) - insetStart - (hasOtherAxis ? BAR_SIZE : 0));
+  const clientSize = Math.max(1, (isVertical ? target.clientHeight : target.clientWidth) - insetStart);
+  const scrollSize = Math.max(1, (isVertical ? target.scrollHeight : target.scrollWidth) - insetStart);
   const scrollPosition = isVertical ? target.scrollTop : target.scrollLeft;
   const maxScroll = Math.max(1, scrollSize - clientSize);
   const thumbLength = clamp((clientSize / scrollSize) * trackLength, MIN_THUMB_SIZE, trackLength);
@@ -8434,7 +8566,7 @@ function updateAxis(instance, axis, rect, shouldShow, hasOtherAxis) {
 
   if (isVertical) {
     scrollbar.bar.style.left = `${Math.round(rect.right - BAR_SIZE)}px`;
-    scrollbar.bar.style.top = `${Math.round(rect.top)}px`;
+    scrollbar.bar.style.top = `${Math.round(rect.top + insetStart)}px`;
     scrollbar.bar.style.width = `${BAR_SIZE}px`;
     scrollbar.bar.style.height = `${Math.round(trackLength)}px`;
     scrollbar.thumb.style.left = "";
@@ -8442,7 +8574,7 @@ function updateAxis(instance, axis, rect, shouldShow, hasOtherAxis) {
     scrollbar.thumb.style.width = "";
     scrollbar.thumb.style.height = `${thumbLength}px`;
   } else {
-    scrollbar.bar.style.left = `${Math.round(rect.left)}px`;
+    scrollbar.bar.style.left = `${Math.round(rect.left + insetStart)}px`;
     scrollbar.bar.style.top = `${Math.round(rect.bottom - BAR_SIZE)}px`;
     scrollbar.bar.style.width = `${Math.round(trackLength)}px`;
     scrollbar.bar.style.height = `${BAR_SIZE}px`;
