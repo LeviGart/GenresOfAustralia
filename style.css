@@ -1651,6 +1651,12 @@ body.no-scroll {
   border: 1px solid var(--color-surface-border);
 }
 
+.rating-range-slider--editor .rating-range-track,
+.rating-range-slider--editor .rating-range-highlight {
+  left: 8px;
+  right: 8px;
+}
+
 .rating-range-highlight {
   background: var(--color-fg);
   left: 0%;
@@ -1741,6 +1747,10 @@ body.no-scroll {
 
 .rating-range-label:last-child {
   transform: translateX(-100%);
+}
+
+.rating-range--rating.is-editor-rating-only .rating-range-label {
+  transform: translateX(-50%);
 }
 
 .must-contain-all-toggle {
