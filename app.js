@@ -1792,13 +1792,17 @@ function updateContextColumn() {
       activeFilterRows.push(`<div class="song-count-dropdown-row">Rank: ${rankText}</div>`);
     }
 
-    if (ratingMinFilter > 0.5 || ratingMaxFilter < 5) {
+    if (ratingMinFilter > 0.5 || ratingMaxFilter < (useEditorRatingOnly ? 5.5 : 5)) {
       const formatRatingFilter = (value) => {
         const v = Number(value);
         if (!Number.isFinite(v)) return "";
-        return v.toFixed(2).replace(/0+$/, "").replace(/\.$/, "");
+        const displayValue = useEditorRatingOnly && v >= 5.5 ? 5 : v;
+        return displayValue.toFixed(2).replace(/0+$/, "").replace(/\.$/, "");
       };
-      activeFilterRows.push(buildFilterRow("ratings", `Ratings: ${formatRatingFilter(ratingMinFilter)}-${formatRatingFilter(ratingMaxFilter)} stars`));
+      const displayRatingMax = useEditorRatingOnly && ratingMaxFilter < 5.5
+        ? Math.max(0.5, ratingMaxFilter - 0.5)
+        : ratingMaxFilter;
+      activeFilterRows.push(buildFilterRow("ratings", `Ratings: ${formatRatingFilter(ratingMinFilter)}-${formatRatingFilter(displayRatingMax)} stars`));
     }
 
     if (popularityMinFilter > 0 || popularityMaxFilter < 100) {
@@ -1868,7 +1872,7 @@ function toggleAllGlobal() {
   if (newState) {
     clearChartNumberFilters();
     ratingMinFilter = 0.5;
-    ratingMaxFilter = 5;
+    ratingMaxFilter = useEditorRatingOnly ? 5.5 : 5;
     popularityMinFilter = 0;
     popularityMaxFilter = 100;
     lastClickedHistogramBin = null;
@@ -3323,12 +3327,15 @@ d3.select("#toggle-all-artists").on("click", () => {
 function renderRatingsPanel() {
   const minRating = 0.5;
   const maxRating = 5;
-  const tickStep = 0.25;
+  const sliderMaxRating = useEditorRatingOnly ? maxRating + 0.5 : maxRating;
+  // Levi's ratings are entered in half-star increments, so give each half-star
+  // interval its own equally sized histogram column in that mode.
+  const tickStep = useEditorRatingOnly ? 0.5 : 0.25;
 
   const clampToRange = (value) => {
     const v = Number(value);
     if (!Number.isFinite(v)) return minRating;
-    return Math.min(maxRating, Math.max(minRating, v));
+    return Math.min(sliderMaxRating, Math.max(minRating, v));
   };
 
   ratingMinFilter = clampToRange(ratingMinFilter);
@@ -3365,16 +3372,28 @@ function renderRatingsPanel() {
     labels.push(Number(v.toFixed(2)));
   }
 
-  const labelsHtml = labels.map((v) => {
-    const pct = ((v - minRating) / (maxRating - minRating)) * 100;
+  const labelsHtml = labels.map((v, index) => {
+    // In Levi's mode each label names a column, so center it over that column
+    // instead of putting the endpoint labels at the very edges of the slider.
+    const pct = useEditorRatingOnly
+      ? ((index + 0.5) / labels.length) * 100
+      : ((v - minRating) / (maxRating - minRating)) * 100;
     return `<span class="rating-range-label" style="left:${pct}%">${formatLabel(v)}</span>`;
   }).join("");
 
-  const ratingBins = allTicks.slice(0, -1).map((lower, index) => ({
-    lower,
-    upper: allTicks[index + 1],
-    count: 0
-  }));
+  const ratingBins = useEditorRatingOnly
+    ? labels.map((rating, index) => ({
+        lower: rating,
+        // Levi's ratings are half-star categories. Give each one the selector
+        // interval from its value up to the next half-star boundary.
+        upper: Number((rating + 0.5).toFixed(2)),
+        count: 0
+      }))
+    : allTicks.slice(0, -1).map((lower, index) => ({
+        lower,
+        upper: allTicks[index + 1],
+        count: 0
+      }));
 
   const histogramSongs = histogramByVisible
     ? currentSongList.filter(song => isSongVisible(song, { ignoreRatingFilter: true }))
@@ -3387,10 +3406,12 @@ function renderRatingsPanel() {
     sides.forEach((side) => {
       const score = getSongRatingScoreForSide(song, side);
       if (score === null || !Number.isFinite(Number(score))) return;
-      const binIndex = Math.min(
-        ratingBins.length - 1,
-        Math.max(0, Math.floor((Number(score) - minRating) / tickStep))
-      );
+      const binIndex = useEditorRatingOnly
+        ? Math.round((Number(score) - minRating) / 0.5)
+        : Math.min(
+            ratingBins.length - 1,
+            Math.max(0, Math.floor((Number(score) - minRating) / tickStep))
+          );
       const bin = ratingBins[binIndex];
       if (!bin || Number(score) < bin.lower || Number(score) > bin.upper) return;
       bin.count += 1;
@@ -3400,10 +3421,12 @@ function renderRatingsPanel() {
   const maxBinCount = Math.max(1, ...ratingBins.map(bin => bin.count));
   const histogramHtml = ratingBins.map((bin) => {
     const heightPct = bin.count > 0 ? Math.max(5, (bin.count / maxBinCount) * 100) : 0;
-    const midpoint = (bin.lower + bin.upper) / 2;
+    const midpoint = useEditorRatingOnly ? bin.lower : (bin.lower + bin.upper) / 2;
     const heatmapColor = getScoreHeatmapBackground(getChartHeatmapRatio(midpoint, minRating, maxRating));
     const songLabel = bin.count === 1 ? "song" : "songs";
-    const label = `${formatLabel(bin.lower)}-${formatLabel(bin.upper)}: ${bin.count} ${songLabel}`;
+    const label = useEditorRatingOnly
+      ? `${formatLabel(bin.lower)} stars: ${bin.count} ${songLabel}`
+      : `${formatLabel(bin.lower)}-${formatLabel(bin.upper)}: ${bin.count} ${songLabel}`;
     return `<span class="rating-histogram-column" role="button" tabindex="0" data-rating-lower="${bin.lower}" data-rating-upper="${bin.upper}" data-rating-count="${bin.count}" aria-label="${label}"><span class="rating-histogram-bar" style="height:${heightPct}%; background:${heatmapColor};"></span></span>`;
   }).join("");
 
@@ -3473,17 +3496,17 @@ function renderRatingsPanel() {
         <span>Only use Levi's rating</span>
       </label>
     </div>
-    <div class="rating-range rating-range--rating">
+    <div class="rating-range rating-range--rating${useEditorRatingOnly ? " is-editor-rating-only" : ""}">
       <div class="rating-range-header">
         <span class="rating-range-value" id="rating-range-value"></span>
         <button type="button" id="rating-reset">Reset</button>
       </div>
       <div class="rating-histogram" style="--rating-histogram-bars:${ratingBins.length};" aria-label="Rating distribution">${histogramHtml}</div>
-      <div class="rating-range-slider" id="rating-range-slider">
+      <div class="rating-range-slider${useEditorRatingOnly ? " rating-range-slider--editor" : ""}" id="rating-range-slider">
         <div class="rating-range-track"></div>
         <div class="rating-range-highlight" id="rating-range-highlight"></div>
-        <input type="range" id="rating-range-min" min="${minRating}" max="${maxRating}" step="any" value="${ratingMinFilter}">
-        <input type="range" id="rating-range-max" min="${minRating}" max="${maxRating}" step="any" value="${ratingMaxFilter}">
+        <input type="range" id="rating-range-min" min="${minRating}" max="${sliderMaxRating}" step="${useEditorRatingOnly ? "0.5" : "any"}" value="${ratingMinFilter}">
+        <input type="range" id="rating-range-max" min="${minRating}" max="${sliderMaxRating}" step="${useEditorRatingOnly ? "0.5" : "any"}" value="${ratingMaxFilter}">
         <div class="rating-range-labels">${labelsHtml}</div>
       </div>
     </div>
@@ -3533,16 +3556,37 @@ function renderRatingsPanel() {
   const syncUi = () => {
     const minVal = clampToRange(minInput.property("value"));
     const maxVal = clampToRange(maxInput.property("value"));
-    const leftPct = ((minVal - minRating) / (maxRating - minRating)) * 100;
-    const rightPct = 100 - ((maxVal - minRating) / (maxRating - minRating)) * 100;
+    const editorStartColumn = Math.round((minVal - minRating) / 0.5);
+    const editorEndColumn = maxVal >= sliderMaxRating
+      ? labels.length
+      : Math.max(0, Math.min(labels.length, Math.round((maxVal - minRating) / 0.5)));
+    const leftPct = useEditorRatingOnly
+      ? (editorStartColumn / labels.length) * 100
+      : ((minVal - minRating) / (maxRating - minRating)) * 100;
+    const rightPct = useEditorRatingOnly
+      ? 100 - (editorEndColumn / labels.length) * 100
+      : 100 - ((maxVal - minRating) / (maxRating - minRating)) * 100;
+
+    const shownMaxVal = useEditorRatingOnly
+      ? (maxVal >= sliderMaxRating ? maxRating : Math.max(minRating, maxVal - 0.5))
+      : maxVal;
 
     valueEl.html(`
       <span>${formatLabel(minVal)}</span>
       <span class="rating-range-arrow" aria-hidden="true"></span>
-      <span>${formatLabel(maxVal)}</span>
+      <span>${formatLabel(shownMaxVal)}</span>
       <span>stars</span>
     `);
-    highlightEl.style("left", `${leftPct}%`).style("right", `${rightPct}%`);
+    if (useEditorRatingOnly) {
+      const sliderWidth = sliderEl.node()?.clientWidth || 0;
+      const usableWidth = Math.max(0, sliderWidth - 16);
+      const minRatio = editorStartColumn / labels.length;
+      const maxRatio = editorEndColumn / labels.length;
+      highlightEl.style("left", `${8 + minRatio * usableWidth}px`)
+        .style("right", `${8 + (1 - maxRatio) * usableWidth}px`);
+    } else {
+      highlightEl.style("left", `${leftPct}%`).style("right", `${rightPct}%`);
+    }
     histogramBars.classed("is-outside-range", function() {
       const lower = Number(d3.select(this).attr("data-rating-lower"));
       const upper = Number(d3.select(this).attr("data-rating-upper"));
@@ -3611,18 +3655,26 @@ function renderRatingsPanel() {
   };
 
   const onMinInput = () => {
-    const nextMin = clampToRange(minInput.property("value"));
+    const rawMin = clampToRange(minInput.property("value"));
+    const nextMin = useEditorRatingOnly ? clampToRange(Math.round(rawMin * 2) / 2) : rawMin;
+    if (useEditorRatingOnly) minInput.property("value", nextMin);
     const currentMax = clampToRange(maxInput.property("value"));
-    ratingMinFilter = Math.min(nextMin, currentMax);
-    if (nextMin > currentMax) minInput.property("value", ratingMinFilter);
+    ratingMinFilter = useEditorRatingOnly
+      ? Math.min(nextMin, Math.max(minRating, currentMax - 0.5))
+      : Math.min(nextMin, currentMax);
+    if (ratingMinFilter !== nextMin) minInput.property("value", ratingMinFilter);
     syncUi();
   };
 
   const onMaxInput = () => {
     const currentMin = clampToRange(minInput.property("value"));
-    const nextMax = clampToRange(maxInput.property("value"));
-    ratingMaxFilter = Math.max(nextMax, currentMin);
-    if (nextMax < currentMin) maxInput.property("value", ratingMaxFilter);
+    const rawMax = clampToRange(maxInput.property("value"));
+    const nextMax = useEditorRatingOnly ? clampToRange(Math.round(rawMax * 2) / 2) : rawMax;
+    if (useEditorRatingOnly) maxInput.property("value", nextMax);
+    ratingMaxFilter = useEditorRatingOnly
+      ? Math.max(nextMax, Math.min(sliderMaxRating, currentMin + 0.5))
+      : Math.max(nextMax, currentMin);
+    if (ratingMaxFilter !== nextMax) maxInput.property("value", ratingMaxFilter);
     syncUi();
   };
 
@@ -3680,11 +3732,11 @@ function renderRatingsPanel() {
     const clickedBin = `${lower}-${upper}`;
     const selectedSameBin = Math.abs(ratingMinFilter - lower) < 1e-9 && Math.abs(ratingMaxFilter - upper) < 1e-9;
     const clickedInsideRange = lower >= ratingMinFilter - 1e-9 && upper <= ratingMaxFilter + 1e-9;
-    const fullRangeSelected = Math.abs(ratingMinFilter - minRating) < 1e-9 && Math.abs(ratingMaxFilter - maxRating) < 1e-9;
+    const fullRangeSelected = Math.abs(ratingMinFilter - minRating) < 1e-9 && Math.abs(ratingMaxFilter - sliderMaxRating) < 1e-9;
 
     if (selectedSameBin) {
       ratingMinFilter = minRating;
-      ratingMaxFilter = maxRating;
+      ratingMaxFilter = sliderMaxRating;
       lastClickedHistogramBin = null;
     } else if (fullRangeSelected || clickedInsideRange) {
       ratingMinFilter = lower;
@@ -3720,7 +3772,7 @@ function renderRatingsPanel() {
         .style("max-width", "min(260px, calc(100vw - 20px))")
         .classed("visible", true)
         .html(`
-          <h2>${formatLabel(lower)}-${formatLabel(upper)} stars</h2>
+          <h2>${useEditorRatingOnly ? `${formatLabel(lower)} stars` : `${formatLabel(lower)}-${formatLabel(upper)} stars`}</h2>
           <p>${count} ${songLabel}</p>
         `);
       fitTooltipTextToWidth();
@@ -3819,7 +3871,7 @@ function renderRatingsPanel() {
 
   d3.select("#rating-reset").on("click", () => {
     ratingMinFilter = minRating;
-    ratingMaxFilter = maxRating;
+    ratingMaxFilter = sliderMaxRating;
     lastClickedHistogramBin = null;
     minInput.property("value", ratingMinFilter);
     maxInput.property("value", ratingMaxFilter);
@@ -3838,7 +3890,10 @@ function renderRatingsPanel() {
   });
 
   d3.select("#ratings-editor-only").on("change", function() {
+    const wasFullRange = Math.abs(ratingMinFilter - minRating) < 1e-9
+      && Math.abs(ratingMaxFilter - (useEditorRatingOnly ? 5.5 : 5)) < 1e-9;
     useEditorRatingOnly = !!this.checked;
+    if (wasFullRange) ratingMaxFilter = useEditorRatingOnly ? 5.5 : 5;
     renderRatingsPanel();
     applyRatingFilter();
   });
@@ -5758,7 +5813,7 @@ function refreshAllFilterToggleCheckboxes() {
 function showAllFilters() {
   clearChartNumberFilters();
   ratingMinFilter = 0.5;
-  ratingMaxFilter = 5;
+  ratingMaxFilter = useEditorRatingOnly ? 5.5 : 5;
   popularityMinFilter = 0;
   popularityMaxFilter = 100;
   lastClickedHistogramBin = null;
@@ -5788,7 +5843,7 @@ function applyShowOnlyFilter(filterType, key) {
   clearChartNumberFilters();
   // "Show only" should also clear rating filters back to full range.
   ratingMinFilter = 0.5;
-  ratingMaxFilter = 5;
+  ratingMaxFilter = useEditorRatingOnly ? 5.5 : 5;
   popularityMinFilter = 0;
   popularityMaxFilter = 100;
   lastClickedHistogramBin = null;
@@ -6191,7 +6246,7 @@ function getVisibleSidesForSong(song, options = {}) {
   const taxonomyFilterActive = isTaxonomyFilterActive();
   const genreFilterActive = isGenreFilterActive();
   const descriptorFilterActive = isDescriptorFilterActive();
-  const ratingFilterActive = !options.ignoreRatingFilter && (ratingMinFilter > 0.5 || ratingMaxFilter < 5);
+  const ratingFilterActive = !options.ignoreRatingFilter && (ratingMinFilter > 0.5 || ratingMaxFilter < (useEditorRatingOnly ? 5.5 : 5));
   const popularityFilterActive = !options.ignorePopularityFilter && (popularityMinFilter > 0 || popularityMaxFilter < 100);
   const sideContentOk = (side) => {
     const taxonomyOk = !taxonomyFilterActive || songSideHasVisibleTaxonomy(song, side);
@@ -6209,7 +6264,9 @@ function getVisibleSidesForSong(song, options = {}) {
     if (ratingFilterActive) {
       const sideARating = getSongRatingScoreForSide(song, "A");
       const aHasRating = sideARating !== null && Number.isFinite(Number(sideARating));
-      aRatingOk = aHasRating && sideARating >= ratingMinFilter && sideARating <= ratingMaxFilter;
+      aRatingOk = aHasRating && sideARating >= ratingMinFilter && (useEditorRatingOnly && ratingMaxFilter < 5.5
+        ? sideARating < ratingMaxFilter
+        : sideARating <= ratingMaxFilter);
     }
 
     let aPopularityOk = true;
@@ -6245,8 +6302,12 @@ function getVisibleSidesForSong(song, options = {}) {
       aRatingOk = false;
       bRatingOk = false;
     } else {
-      aRatingOk = aHasRating && sideARating >= ratingMinFilter && sideARating <= ratingMaxFilter;
-      bRatingOk = bHasRating && sideBRating >= ratingMinFilter && sideBRating <= ratingMaxFilter;
+      aRatingOk = aHasRating && sideARating >= ratingMinFilter && (useEditorRatingOnly && ratingMaxFilter < 5.5
+        ? sideARating < ratingMaxFilter
+        : sideARating <= ratingMaxFilter);
+      bRatingOk = bHasRating && sideBRating >= ratingMinFilter && (useEditorRatingOnly && ratingMaxFilter < 5.5
+        ? sideBRating < ratingMaxFilter
+        : sideBRating <= ratingMaxFilter);
     }
   }
 
