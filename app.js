@@ -5,6 +5,8 @@ d3.json("./songs.json").then(dataset => {
   const descriptors = dataset.descriptors || {};
 
   let currentSongList = [];
+  let activeChartFilterContext = null;
+  let chartScoreHeatmapStops = null;
   let sortMode = "chart"; // chart, genre, rating, popularity
   let chartDisplayMode = "genre"; // genre, rating, popularity
   let topSongsMode = "chart";
@@ -280,6 +282,51 @@ d3.json("./songs.json").then(dataset => {
   }
 
   const years = Array.from(new Set(songs.map(d => d.chartYear))).sort((a, b) => a - b);
+  const songsByYear = new Map(years.map(year => [year, []]));
+  const songsByYearAndRank = new Map();
+  songs.forEach((song) => {
+    const yearSongs = songsByYear.get(song.chartYear);
+    if (yearSongs) yearSongs.push(song);
+    let songsByRank = songsByYearAndRank.get(song.chartYear);
+    if (!songsByRank) {
+      songsByRank = new Map();
+      songsByYearAndRank.set(song.chartYear, songsByRank);
+    }
+    songsByRank.set(song.rank, song);
+  });
+  const songFilterMetadataCache = new WeakMap();
+
+  function getSongFilterMetadata(song) {
+    let metadata = songFilterMetadataCache.get(song);
+    if (metadata) return metadata;
+
+    const genresA = getSongGenresForSide(song, "A");
+    const genresB = getSongGenresForSide(song, "B");
+    const sideAGenres = [genresA.primarygenre, ...(genresA.subgenres || [])].filter(Boolean);
+    const sideBGenres = [genresB.primarygenre, ...(genresB.subgenres || [])].filter(Boolean);
+    const descriptorsA = getSongDescriptorsForSide(song, "A");
+    const descriptorsB = getSongDescriptorsForSide(song, "B");
+    const allGenres = Array.from(new Set([...sideAGenres, ...sideBGenres]));
+    const allDescriptors = Array.from(new Set([...(descriptorsA || []), ...(descriptorsB || [])]));
+
+    metadata = {
+      allGenres,
+      allGenreSet: new Set(allGenres),
+      allDescriptors,
+      allDescriptorSet: new Set(allDescriptors),
+      sideAGenres,
+      sideBGenres,
+      sideADescriptors: descriptorsA || [],
+      sideBDescriptors: descriptorsB || [],
+      taxonomyA: getSongTaxonomyForSide(song, "A"),
+      taxonomyB: getSongTaxonomyForSide(song, "B"),
+      countries: Array.isArray(song?.countryCode) ? song.countryCode : (song?.countryCode ? [song.countryCode] : []),
+      artists: Array.isArray(song?.artists) ? song.artists : (song?.artists ? [song.artists] : [])
+    };
+    songFilterMetadataCache.set(song, metadata);
+    return metadata;
+  }
+
   const maxRankInData = Math.max(
     10,
     d3.max(songs, d => Number(d?.rank)) || 0
@@ -409,39 +456,33 @@ d3.json("./songs.json").then(dataset => {
     const artistCounts = {};
 
     visibleSongs.forEach((song) => {
-      getAllSongGenres(song).forEach((g) => {
+      const metadata = getSongFilterMetadata(song);
+      metadata.allGenres.forEach((g) => {
         if (!g) return;
         genreCounts[g] = (genreCounts[g] || 0) + 1;
       });
 
-      getAllSongDescriptors(song).forEach((d) => {
+      metadata.allDescriptors.forEach((d) => {
         if (!d) return;
         descriptorCounts[d] = (descriptorCounts[d] || 0) + 1;
       });
 
-      getVisibleSongTaxonomies(song).forEach((t) => {
+      const visibleTaxonomies = new Set(getVisibleSidesForSong(song)
+        .map(side => side === "B" ? metadata.taxonomyB : metadata.taxonomyA)
+        .filter(Boolean));
+      visibleTaxonomies.forEach((t) => {
         taxonomyCounts[t] = (taxonomyCounts[t] || 0) + 1;
       });
 
-      const countries = song?.countryCode;
-      if (Array.isArray(countries)) {
-        countries.forEach((c) => {
-          if (!c) return;
-          countryCounts[c] = (countryCounts[c] || 0) + 1;
-        });
-      } else if (typeof countries === "string" && countries) {
-        countryCounts[countries] = (countryCounts[countries] || 0) + 1;
-      }
+      metadata.countries.forEach((c) => {
+        if (!c) return;
+        countryCounts[c] = (countryCounts[c] || 0) + 1;
+      });
 
-      const artists = song?.artists;
-      if (Array.isArray(artists)) {
-        artists.forEach((a) => {
-          if (!a) return;
-          artistCounts[a] = (artistCounts[a] || 0) + 1;
-        });
-      } else if (typeof artists === "string" && artists) {
-        artistCounts[artists] = (artistCounts[artists] || 0) + 1;
-      }
+      metadata.artists.forEach((a) => {
+        if (!a) return;
+        artistCounts[a] = (artistCounts[a] || 0) + 1;
+      });
     });
 
     visibleSongCountsCache = {
@@ -1303,7 +1344,7 @@ d3.json("./songs.json").then(dataset => {
       const nextMode = d3.select(this).attr("data-chart-display-mode");
       if (nextMode && nextMode !== chartDisplayMode) {
         chartDisplayMode = nextMode;
-        buildTable({ refreshContextPanels: false });
+        refreshChartCellColors();
         renderChartDisplayModeControl();
         return;
       }
@@ -1895,9 +1936,8 @@ function toggleAllGlobal() {
     syncOrganizedDescriptorGroupCheckboxes();
     syncOrganizedDescriptorSubgroupCheckboxes();
     renderChartRankHeader();
-    buildTable();
+    buildTable({ refreshContextPanels: false, updateContextColumn: false });
     rerenderCurrentPanel(false);
-    updateStatusBar();
   }
   function getChartScrollContainer() {
     // The chart scroll container is the element that actually scrolls the chart table.
@@ -2243,7 +2283,70 @@ function toggleAllGlobal() {
 
   // Table
   const table = d3.select(".chart-grid-scroller").append("table").attr("class", "chart-table");
-  const tbody = table.append("tbody");
+  let tbody = table.append("tbody");
+
+  function initChartCellInteractions() {
+    const tableNode = table.node();
+    if (!tableNode || initChartCellInteractions.bound) return;
+
+    const getCellFromEvent = (event) => {
+      const target = event.target;
+      const cell = target?.closest?.(".chart-cell");
+      return cell && tableNode.contains(cell) && !cell.classList.contains("empty") ? cell : null;
+    };
+
+    tableNode.addEventListener("mouseover", (event) => {
+      const cell = getCellFromEvent(event);
+      if (!cell || (event.relatedTarget && cell.contains(event.relatedTarget))) return;
+      const song = d3.select(cell).datum();
+      if (!song || isMobileTooltipDisabled()) return;
+      if (isPointerInsideStickyYearColumn(event, cell)) return;
+      if (performance.now() < chartTooltipSuppressUntil) return;
+      activeTooltipCell = cell;
+      activeTooltipMode = "chart";
+      tooltip.classed("visible", false);
+      scheduleChartTooltip(cell, song);
+    });
+
+    tableNode.addEventListener("mousemove", (event) => {
+      const cell = getCellFromEvent(event);
+      if (!cell) return;
+      const song = d3.select(cell).datum();
+      if (!song || isMobileTooltipDisabled()) return;
+      if (performance.now() < chartTooltipSuppressUntil) return;
+      if (isPointerInsideStickyYearColumn(event, cell)) {
+        hideChartTooltipForCell(cell);
+        return;
+      }
+      activeTooltipCell = cell;
+      activeTooltipMode = "chart";
+      if (!chartTooltipDelayTimer && tooltip.classed("visible")) queueTooltipReposition();
+    });
+
+    tableNode.addEventListener("mouseout", (event) => {
+      const cell = getCellFromEvent(event);
+      if (!cell || (event.relatedTarget && cell.contains(event.relatedTarget))) return;
+      if (isMobileTooltipDisabled()) return;
+      hideChartTooltipForCell(cell);
+    });
+
+    tableNode.addEventListener("click", (event) => {
+      const cell = getCellFromEvent(event);
+      if (!cell) return;
+      const song = d3.select(cell).datum();
+      if (!song || isPointerInsideStickyYearColumn(event, cell)) return;
+      let songIndex = currentSongList.indexOf(song);
+      if (songIndex === -1) songIndex = currentSongList.findIndex(s => s.chartYear === song.chartYear && s.rank === song.rank);
+      if (songIndex === -1) return;
+      const visibleSides = getVisibleSidesForSong(song);
+      const clickSide = visibleSides.includes("A") ? "A" : visibleSides[0] || "A";
+      showSongModal(songIndex, clickSide, false, false, true);
+    });
+
+    initChartCellInteractions.bound = true;
+  }
+
+  initChartCellInteractions();
 
   function applyChartTableColgroup(totalColumns) {
     const safeColumns = Math.max(1, Number(totalColumns) || 1);
@@ -2340,13 +2443,14 @@ function toggleAllGlobal() {
     ensureYearLabelResizeListener.bound = true;
   }
 
-  function buildTable({ refreshContextPanels = true } = {}) {
-    syncChartScrollportWidth();
+  function buildTable({ refreshContextPanels = true, updateContextColumn: shouldUpdateContextColumn = true } = {}) {
+    activeChartFilterContext = createChartFilterContext();
     const chartScroller = getChartScrollContainer();
     const priorChartScrollTop = chartScroller?.scrollTop || 0;
     const priorChartScrollLeft = chartScroller?.scrollLeft || 0;
 
-    tbody.html("");
+    const nextTbodyNode = document.createElement("tbody");
+    const nextTbody = d3.select(nextTbodyNode);
     currentSongList = [];
     const isYearFiltered = hasAnySelectedValue(selectedYear);
     const isRankFiltered = sortMode === "chart" && hasAnySelectedValue(selectedRank);
@@ -2381,6 +2485,8 @@ function toggleAllGlobal() {
         });
     }
 
+    const sortDataCache = new WeakMap();
+
     function getSongPopularityScoreForSong(song, allowedSides = ["A", "B"]) {
       const scores = (Array.isArray(allowedSides) ? allowedSides : ["A", "B"])
         .map((side) => getSongPopularityForSide(song, side))
@@ -2396,76 +2502,92 @@ function toggleAllGlobal() {
       return null;
     }
 
-    function compareSongsForCurrentSort(a, b) {
+    function getSongSortData(song) {
+      let data = sortDataCache.get(song);
+      if (data) return data;
+
+      const visibility = getChartSongVisibilityState(song);
       if (sortMode === "rating" || sortMode === "popularity") {
-        const visibleSidesA = getVisibleSidesForSong(a);
-        const visibleSidesB = getVisibleSidesForSong(b);
-        const scoreA = getSongChartSortScore(a, sortMode, visibleSidesA);
-        const scoreB = getSongChartSortScore(b, sortMode, visibleSidesB);
-        const aHasScore = scoreA !== null && Number.isFinite(Number(scoreA));
-        const bHasScore = scoreB !== null && Number.isFinite(Number(scoreB));
-
-        if (aHasScore && bHasScore && Number(scoreA) !== Number(scoreB)) return Number(scoreB) - Number(scoreA);
-        if (aHasScore !== bHasScore) return aHasScore ? -1 : 1;
-
-        if (sortMode === "rating") {
-          const votesA = getSongRatingVotesForSong(a, visibleSidesA.length ? visibleSidesA : undefined);
-          const votesB = getSongRatingVotesForSong(b, visibleSidesB.length ? visibleSidesB : undefined);
-          if (votesA !== votesB) return votesB - votesA;
-        }
-
-        const rankA = Number(a?.rank) || 9999;
-        const rankB = Number(b?.rank) || 9999;
-        return rankA - rankB;
+        const score = getSongChartSortScore(song, sortMode, visibility.visibleSides);
+        data = {
+          visible: visibility.visible,
+          hasScore: score !== null && Number.isFinite(Number(score)),
+          score: Number(score),
+          votes: sortMode === "rating"
+            ? getSongRatingVotesForSong(song, visibility.visibleSides.length ? visibility.visibleSides : undefined)
+            : 0,
+          rank: Number(song?.rank) || 9999
+        };
+      } else {
+        const taxonomyIndex = taxonomyOrder.indexOf(getSongTaxonomyForVisibleSides(song, visibility.visibleSides));
+        data = {
+          visible: visibility.visible,
+          taxonomyIndex: taxonomyIndex === -1 ? taxonomyOrder.length : taxonomyIndex
+        };
       }
+      sortDataCache.set(song, data);
+      return data;
+    }
 
-      const ai = taxonomyOrder.indexOf(getSongTaxonomyForVisibleSides(a));
-      const bi = taxonomyOrder.indexOf(getSongTaxonomyForVisibleSides(b));
-      const A = ai === -1 ? taxonomyOrder.length : ai;
-      const B = bi === -1 ? taxonomyOrder.length : bi;
-      return A - B;
+    function compareSongsForCurrentSort(a, b) {
+      const dataA = getSongSortData(a);
+      const dataB = getSongSortData(b);
+      if (sortMode === "rating" || sortMode === "popularity") {
+        if (dataA.hasScore && dataB.hasScore && dataA.score !== dataB.score) return dataB.score - dataA.score;
+        if (dataA.hasScore !== dataB.hasScore) return dataA.hasScore ? -1 : 1;
+        if (sortMode === "rating" && dataA.votes !== dataB.votes) return dataB.votes - dataA.votes;
+        return dataA.rank - dataB.rank;
+      }
+      return dataA.taxonomyIndex - dataB.taxonomyIndex;
     }
 
     if (sortMode === "chart") {
       applyChartTableColgroup(ranks.length + 1);
       // each row corresponds to a year; columns are ranks 1–10
       years.forEach(year => {
-        const tr = tbody.append("tr");
+        const tr = nextTbody.append("tr");
         appendYearLabelCell(tr, year);
         const showYearSongs = !isYearFiltered || hasSelectedValue(selectedYear, year);
         ranks.forEach(rank => {
           const showRankSongs = !isRankFiltered || hasSelectedValue(selectedRank, rank);
           const shouldShowSong = showYearSongs && showRankSongs;
-          const song = songs.find(d => d.chartYear === year && d.rank === rank);
+          const song = songsByYearAndRank.get(year)?.get(rank) || null;
           appendCell(tr, song, !shouldShowSong);
           if (shouldShowSong && song) currentSongList.push(song);
         });
       });
     } else {
       // non-chart modes keep visible songs first, then sort within each group.
-      const songsByYear = {};
+      const sortedSongsByYear = new Map();
       years.forEach(year => {
-        const yearSongs = songs.filter(d => d.chartYear === year);
-        const visible = yearSongs.filter(isSongVisible);
-        const hidden = yearSongs.filter(s => !isSongVisible(s));
+        const yearSongs = songsByYear.get(year) || [];
+        const visible = [];
+        const hidden = [];
+        yearSongs.forEach((song) => (getSongSortData(song).visible ? visible : hidden).push(song));
 
         visible.sort(compareSongsForCurrentSort);
         hidden.sort(compareSongsForCurrentSort);
-        songsByYear[year] = [...visible, ...hidden];
+        sortedSongsByYear.set(year, [...visible, ...hidden]);
       });
-      const maxCols = d3.max(Object.values(songsByYear), arr => arr.length) || 0;
+      const maxCols = d3.max(Array.from(sortedSongsByYear.values()), arr => arr.length) || 0;
       applyChartTableColgroup(maxCols + 1);
       years.forEach(year => {
-        const tr = tbody.append("tr");
+        const tr = nextTbody.append("tr");
         appendYearLabelCell(tr, year);
         const showYearSongs = !isYearFiltered || hasSelectedValue(selectedYear, year);
         for (let colIndex = 0; colIndex < maxCols; colIndex++) {
-          const song = songsByYear[year][colIndex];
+          const song = sortedSongsByYear.get(year)[colIndex];
           appendCell(tr, song, !showYearSongs);
           if (showYearSongs && song) currentSongList.push(song);
         }
       });
     }
+
+    const oldTbodyNode = tbody.node();
+    if (oldTbodyNode?.parentNode) oldTbodyNode.replaceWith(nextTbodyNode);
+    else table.node().appendChild(nextTbodyNode);
+    tbody = d3.select(nextTbodyNode);
+
     syncSelectedSongCellSelection();
     requestAnimationFrame(syncChartOverflowState);
     // update helpers after rebuilding
@@ -2473,8 +2595,9 @@ function toggleAllGlobal() {
     updateStatusBar();
     if (refreshContextPanels) {
       refreshRenderedContextPanels({ preserveScroll: true });
+    } else if (shouldUpdateContextColumn) {
+      updateContextColumn();
     }
-    updateContextColumn();
     syncYearLabelText();
 
     // Rebuilding the table can reset/clamp scroll; restore it so filter updates don't jump to top.
@@ -2492,72 +2615,125 @@ function toggleAllGlobal() {
   }
 
 // Genre Filtering
-function isSongVisible(song, options = {}) {
-  const songGenres = getAllSongGenres(song);
-  const songDescriptors = getAllSongDescriptors(song);
-  const songCountries = song.countryCode || [];
-  const songArtists = song.artists || [];
 
-  const anyTaxChecked = Object.values(taxonomyVisibility).some(v => v);
+function createChartFilterContext() {
   const selectedGenres = getSelectedGenreKeys();
-  const anyGenreChecked = selectedGenres.length > 0;
-  const anyCountryChecked = Object.values(countryVisibility).some(v => v);
-  const anyArtistChecked = Object.values(artistVisibility).some(v => v);
   const selectedDescriptors = getSelectedDescriptorKeys();
-  const anyDescriptorChecked = selectedDescriptors.length > 0;
-  const excludeSelectedGenres = showAllExcludingSelectedGenres && anyGenreChecked;
-  const excludeSelectedDescriptors = showAllExcludingSelectedDescriptors && anyDescriptorChecked;
+  const genreKeys = Object.keys(genreVisibility);
+  const descriptorKeys = Object.keys(descriptorVisibility);
+  const taxonomyKeys = Object.keys(taxonomyVisibility);
+  const countryKeys = Object.keys(countryVisibility);
+  const artistKeys = Object.keys(artistVisibility);
+  const allGenresVisible = genreKeys.every(key => genreVisibility[key]);
+  const anyTaxonomyVisible = taxonomyKeys.some(key => taxonomyVisibility[key]);
+  const allTaxonomiesVisible = taxonomyKeys.every(key => taxonomyVisibility[key]);
+  const anyDescriptorVisible = descriptorKeys.some(key => descriptorVisibility[key]);
+  const allDescriptorsVisible = descriptorKeys.every(key => descriptorVisibility[key]);
 
-  const songGenreSet = mustContainAllSelectedGenres ? new Set(songGenres) : null;
-  const songDescriptorSet = mustContainAllSelectedDescriptors ? new Set(songDescriptors) : null;
-  const selectedGenreSet = excludeSelectedGenres ? new Set(selectedGenres) : null;
-  const selectedDescriptorSet = excludeSelectedDescriptors ? new Set(selectedDescriptors) : null;
+  return {
+    selectedGenres,
+    selectedGenreSet: new Set(selectedGenres),
+    selectedDescriptors,
+    selectedDescriptorSet: new Set(selectedDescriptors),
+    anyTaxChecked: anyTaxonomyVisible,
+    anyCountryChecked: countryKeys.some(key => countryVisibility[key]),
+    anyArtistChecked: artistKeys.some(key => artistVisibility[key]),
+    anyDescriptorChecked: selectedDescriptors.length > 0,
+    excludeSelectedGenres: showAllExcludingSelectedGenres,
+    excludeSelectedGenreFilter: showAllExcludingSelectedGenres && selectedGenres.length > 0,
+    excludeSelectedDescriptors: showAllExcludingSelectedDescriptors,
+    excludeSelectedDescriptorFilter: showAllExcludingSelectedDescriptors && selectedDescriptors.length > 0,
+    mustContainAllSelectedGenres,
+    mustContainAllSelectedDescriptors,
+    taxonomyFilterActive: anyTaxonomyVisible && !allTaxonomiesVisible,
+    genreFilterActive: (showAllExcludingSelectedGenres && selectedGenres.length > 0) || !allGenresVisible,
+    descriptorFilterActive: (showAllExcludingSelectedDescriptors && selectedDescriptors.length > 0) || (anyDescriptorVisible && !allDescriptorsVisible),
+    ratingFilterActive: ratingMinFilter > 0.5 || ratingMaxFilter < (useEditorRatingOnly ? 5.5 : 5),
+    popularityFilterActive: popularityMinFilter > 0 || popularityMaxFilter < 100,
+    songVisibility: new WeakMap()
+  };
+}
+
+function getChartSongVisibilityState(song, filterContext = activeChartFilterContext) {
+  if (!song || !filterContext) return null;
+  let state = filterContext.songVisibility.get(song);
+  if (state) return state;
+
+  const visibleSides = computeVisibleSidesForSong(song, { filterContext, skipChartCache: true });
+  const visible = computeSongVisibility(song, { filterContext, visibleSides });
+  state = { visibleSides, visible };
+  filterContext.songVisibility.set(song, state);
+  return state;
+}
+
+function isSongVisible(song, options = {}) {
+  if (!song) return false;
+  const filterContext = options.filterContext || activeChartFilterContext;
+  const hasFilterOverrides = options.ignoreRatingFilter || options.ignorePopularityFilter;
+  if (filterContext && !hasFilterOverrides && !options.skipChartCache) {
+    return !!getChartSongVisibilityState(song, filterContext)?.visible;
+  }
+
+  const visibleSides = computeVisibleSidesForSong(song, {
+    ...options,
+    filterContext,
+    skipChartCache: true
+  });
+  return computeSongVisibility(song, { filterContext, visibleSides });
+}
+
+function computeSongVisibility(song, { filterContext = activeChartFilterContext, visibleSides = [] } = {}) {
+  const metadata = getSongFilterMetadata(song);
+  const selectedGenres = filterContext?.selectedGenres || getSelectedGenreKeys();
+  const selectedDescriptors = filterContext?.selectedDescriptors || getSelectedDescriptorKeys();
+  const anyTaxChecked = filterContext?.anyTaxChecked ?? Object.values(taxonomyVisibility).some(Boolean);
+  const anyGenreChecked = selectedGenres.length > 0;
+  const anyCountryChecked = filterContext?.anyCountryChecked ?? Object.values(countryVisibility).some(Boolean);
+  const anyArtistChecked = filterContext?.anyArtistChecked ?? Object.values(artistVisibility).some(Boolean);
+  const anyDescriptorChecked = filterContext?.anyDescriptorChecked ?? selectedDescriptors.length > 0;
+  const excludeSelectedGenres = filterContext?.excludeSelectedGenreFilter ?? (showAllExcludingSelectedGenres && anyGenreChecked);
+  const excludeSelectedDescriptors = filterContext?.excludeSelectedDescriptorFilter ?? (showAllExcludingSelectedDescriptors && anyDescriptorChecked);
+  const mustContainAllGenres = filterContext?.mustContainAllSelectedGenres ?? mustContainAllSelectedGenres;
+  const mustContainAllDescriptors = filterContext?.mustContainAllSelectedDescriptors ?? mustContainAllSelectedDescriptors;
+  const selectedGenreSet = filterContext?.selectedGenreSet || new Set(selectedGenres);
+  const selectedDescriptorSet = filterContext?.selectedDescriptorSet || new Set(selectedDescriptors);
 
   let genreOk = false;
   if (excludeSelectedGenres) {
-    genreOk = !songGenres.some(g => selectedGenreSet.has(g));
+    genreOk = !metadata.allGenres.some(genre => selectedGenreSet.has(genre));
   } else if (!anyTaxChecked) {
-    // With no taxonomy filter active, at least one checked genre must match.
-    // If no genres are checked, show none.
     if (!anyGenreChecked) genreOk = false;
-    else if (mustContainAllSelectedGenres) {
-      if (selectedGenres.length > songGenreSet.size) genreOk = false;
-      else genreOk = selectedGenres.every((g) => songGenreSet.has(g));
+    else if (mustContainAllGenres) {
+      if (selectedGenres.length > metadata.allGenreSet.size) genreOk = false;
+      else genreOk = selectedGenres.every(genre => metadata.allGenreSet.has(genre));
     } else {
-      genreOk = songGenres.some(g => genreVisibility[g]);
+      genreOk = metadata.allGenres.some(genre => genreVisibility[genre]);
     }
+  } else if (!anyGenreChecked) {
+    genreOk = true;
+  } else if (mustContainAllGenres) {
+    if (selectedGenres.length > metadata.allGenreSet.size) genreOk = false;
+    else genreOk = selectedGenres.every(genre => metadata.allGenreSet.has(genre));
   } else {
-    if (!anyGenreChecked) genreOk = true;
-    else if (mustContainAllSelectedGenres) {
-      if (selectedGenres.length > songGenreSet.size) genreOk = false;
-      else genreOk = selectedGenres.every((g) => songGenreSet.has(g));
-    } else {
-      genreOk = songGenres.some(g => genreVisibility[g]);
-    }
+    genreOk = metadata.allGenres.some(genre => genreVisibility[genre]);
   }
 
-  // Country + artist filtering
-  const countryOk = !anyCountryChecked || songCountries.some(c => countryVisibility[c]);
-  const artistOk = !anyArtistChecked || songArtists.some(a => artistVisibility[a]);
+  const countryOk = !anyCountryChecked || metadata.countries.some(country => countryVisibility[country]);
+  const artistOk = !anyArtistChecked || metadata.artists.some(artist => artistVisibility[artist]);
 
   let descriptorOk = false;
   if (excludeSelectedDescriptors) {
-    descriptorOk = !songDescriptors.some(d => selectedDescriptorSet.has(d));
-  } else if (!anyDescriptorChecked) descriptorOk = true;
-  else if (mustContainAllSelectedDescriptors) {
-    if (selectedDescriptors.length > songDescriptorSet.size) descriptorOk = false;
-    else descriptorOk = selectedDescriptors.every((d) => songDescriptorSet.has(d));
+    descriptorOk = !metadata.allDescriptors.some(descriptor => selectedDescriptorSet.has(descriptor));
+  } else if (!anyDescriptorChecked) {
+    descriptorOk = true;
+  } else if (mustContainAllDescriptors) {
+    if (selectedDescriptors.length > metadata.allDescriptorSet.size) descriptorOk = false;
+    else descriptorOk = selectedDescriptors.every(descriptor => metadata.allDescriptorSet.has(descriptor));
   } else {
-    descriptorOk = songDescriptors.some(d => descriptorVisibility[d]);
+    descriptorOk = metadata.allDescriptors.some(descriptor => descriptorVisibility[descriptor]);
   }
 
-  // Side visibility must satisfy the intersection of side-aware filters (genre/descriptor/rating).
-  // This avoids showing a song when (e.g.) one side matches the genre filter but the *other* side
-  // is the only one that matches the rating range.
-  const visibleSides = getVisibleSidesForSong(song, options);
-  const sideOk = Array.isArray(visibleSides) && visibleSides.length > 0;
-
-  return genreOk && descriptorOk && countryOk && artistOk && sideOk;
+  return genreOk && descriptorOk && countryOk && artistOk && Array.isArray(visibleSides) && visibleSides.length > 0;
 }
 
   function isPointerInsideStickyYearColumn(event, cellNode) {
@@ -2599,16 +2775,23 @@ function isSongVisible(song, options = {}) {
     });
   }
 
+  function getScoreHeatmapStops() {
+    if (!chartScoreHeatmapStops) {
+      chartScoreHeatmapStops = [
+        { position: 0, color: getCssRgbTriplet("--tax-soulrnb-rgb", [136, 46, 134]) },
+        { position: 0.2, color: getCssRgbTriplet("--tax-rock-rgb", [221, 59, 64]) },
+        { position: 0.4, color: getCssRgbTriplet("--tax-countryfolk-rgb", [244, 123, 59]) },
+        { position: 0.6, color: getCssRgbTriplet("--tax-jazztraditionalpop-rgb", [230, 187, 33]) },
+        { position: 0.8, color: getCssRgbTriplet("--tax-hiphop-rgb", [118, 172, 66]) },
+        { position: 1, color: getCssRgbTriplet("--tax-dance-rgb", [55, 112, 184]) }
+      ];
+    }
+    return chartScoreHeatmapStops;
+  }
+
   function getScoreHeatmapBackground(ratio) {
     const clampedRatio = Math.min(Math.max(Number(ratio) || 0, 0), 1);
-    const stops = [
-      { position: 0, color: getCssRgbTriplet("--tax-soulrnb-rgb", [136, 46, 134]) },
-      { position: 0.2, color: getCssRgbTriplet("--tax-rock-rgb", [221, 59, 64]) },
-      { position: 0.4, color: getCssRgbTriplet("--tax-countryfolk-rgb", [244, 123, 59]) },
-      { position: 0.6, color: getCssRgbTriplet("--tax-jazztraditionalpop-rgb", [230, 187, 33]) },
-      { position: 0.8, color: getCssRgbTriplet("--tax-hiphop-rgb", [118, 172, 66]) },
-      { position: 1, color: getCssRgbTriplet("--tax-dance-rgb", [55, 112, 184]) }
-    ];
+    const stops = getScoreHeatmapStops();
 
     const upperStop = stops.find(stop => clampedRatio <= stop.position) || stops[stops.length - 1];
     const upperIndex = stops.indexOf(upperStop);
@@ -2643,8 +2826,10 @@ function isSongVisible(song, options = {}) {
 
   function getCellVisibleSides(cell) {
     const rawValue = cell?.getAttribute?.("data-visible-sides") || "";
-    const sides = rawValue.match(/[AB]/g) || [];
-    return Array.from(new Set(sides));
+    if (rawValue === "A") return ["A"];
+    if (rawValue === "B") return ["B"];
+    if (rawValue === "AB" || rawValue === "BA") return ["A", "B"];
+    return [];
   }
 
   function syncChartCellBackground(cell, song, visibleSides = getVisibleSidesForSong(song)) {
@@ -2660,6 +2845,14 @@ function isSongVisible(song, options = {}) {
       : visibleSides;
 
     d3.select(cell).style("background-color", getChartCellBackgroundForSong(song, colorSides));
+  }
+
+  function refreshChartCellColors() {
+    d3.selectAll(".chart-table .chart-cell:not(.empty)").each(function() {
+      const song = d3.select(this).datum();
+      if (!song) return;
+      syncChartCellBackground(this, song, getCellVisibleSides(this));
+    });
   }
 
   // Single table cell for each song
@@ -2698,42 +2891,6 @@ function isSongVisible(song, options = {}) {
         .attr("class", "chart-cell-print-title")
         .text(printTitle);
     }
-    // Tooltip 
-    cell.on("mouseenter", function (event) {
-      if (!song || isMobileTooltipDisabled()) return;
-      if (isPointerInsideStickyYearColumn(event, this)) return;
-      if (performance.now() < chartTooltipSuppressUntil) return;
-      activeTooltipCell = this;
-      activeTooltipMode = "chart";
-      tooltip.classed("visible", false);
-      scheduleChartTooltip(this, song);
-    })
-    .on("mousemove", function(event) {
-      if (!song || isMobileTooltipDisabled()) return;
-      if (performance.now() < chartTooltipSuppressUntil) return;
-      if (isPointerInsideStickyYearColumn(event, this)) {
-        hideChartTooltipForCell(this);
-        return;
-      }
-      activeTooltipCell = this;
-      activeTooltipMode = "chart";
-      if (!chartTooltipDelayTimer && tooltip.classed("visible")) queueTooltipReposition();
-    })
-    .on("mouseleave", function() {
-      if (isMobileTooltipDisabled()) return;
-      hideChartTooltipForCell(this);
-    })
-    .on("click", function(event) {
-      if (!song) return;
-      if (isPointerInsideStickyYearColumn(event, this)) return;
-      let songIndex = currentSongList.indexOf(song);
-      if (songIndex === -1) songIndex = currentSongList.findIndex(s => s.chartYear === song.chartYear && s.rank === song.rank);
-      if (songIndex === -1) return;
-      const visibleSides = getVisibleSidesForSong(song);
-      const clickSide = visibleSides.includes("A") ? "A" : visibleSides[0] || "A";
-
-      showSongModal(songIndex, clickSide, false, false, true);
-    });
   }
 
   function getVisibleSongs() {
@@ -3136,9 +3293,8 @@ function renderCategoriesPanel() {
     refreshAllFilterToggleCheckboxes();
     syncOrganizedGroupCheckboxes();
     renderChartRankHeader();
-    buildTable();
+    buildTable({ refreshContextPanels: false, updateContextColumn: false });
     rerenderCurrentPanel(false);
-    updateStatusBar();
     syncToggleAllButtonLabels();
   });
 
@@ -3216,9 +3372,8 @@ d3.select("#toggle-all-countries").on("click", () => {
   toggleAllVisibility(countryVisibility);
   refreshAllFilterToggleCheckboxes();
   renderChartRankHeader();
-  buildTable();
+  buildTable({ refreshContextPanels: false, updateContextColumn: false });
   rerenderCurrentPanel(false);
-  updateStatusBar();
   syncToggleAllButtonLabels();
 });
   bindSortDropdown(
@@ -3303,9 +3458,8 @@ d3.select("#toggle-all-artists").on("click", () => {
   toggleAllVisibility(artistVisibility);
   refreshAllFilterToggleCheckboxes();
   renderChartRankHeader();
-  buildTable();
+  buildTable({ refreshContextPanels: false, updateContextColumn: false });
   rerenderCurrentPanel(false);
-  updateStatusBar();
   syncToggleAllButtonLabels();
 });
   bindSortDropdown(
@@ -3648,9 +3802,8 @@ function renderRatingsPanel() {
 
   const applyRatingFilter = () => {
     renderChartRankHeader();
-    buildTable();
+    buildTable({ refreshContextPanels: false, updateContextColumn: false });
     rerenderCurrentPanel(false);
-    updateStatusBar();
     syncToggleAllButtonLabels();
   };
 
@@ -4123,6 +4276,9 @@ function renderAboutPanel() {
     const chartedVersions = getChartedVersionsForOriginalSong(song, selectedSongSide);
     const chartedVersion = chartedVersions[0] || null;
     const isOriginalVersion = variant === "original" && !!originalVersion;
+    const sharedRootChartVersions = isOriginalVersion
+      ? getChartedVersionsForRelationshipYouTubeId(originalVersion.youtubeId)
+      : [];
     selectedSongVariant = isOriginalVersion ? "original" : "chart";
     const displaySong = (isOriginalVersion && originalVersion.sourceSong) ? originalVersion.sourceSong : song;
     const displaySide = (isOriginalVersion && originalVersion.sourceSong) ? originalVersion.sourceSide : selectedSongSide;
@@ -4385,12 +4541,17 @@ function renderAboutPanel() {
       : "";
     const getVersionToggleLabel = (target, { returning = false } = {}) => {
       if (!target) return "";
+      if (target.navigationKind === "sharedRoot") {
+        if (target.type === "related") return "Go to related song";
+        if (target.type === "remix") return "Go to remixed version";
+        return "Go to covered version";
+      }
       if (target.type === "related") return "Go to related song";
       if (returning) return target.type === "remix" ? "Go to remixed version" : "Go to covered version";
       return target.type === "remix" ? "Go to original version" : "Go to original version";
     };
     const versionToggleTargets = isOriginalVersion
-      ? [{ ...originalVersion, originalIndex: requestedRelationshipIndex, navigationKind: "selfChart" }]
+      ? sharedRootChartVersions.map(target => ({ ...target, navigationKind: "sharedRoot" }))
       : [
           ...originalVersions.map((target, originalIndex) => ({ ...target, originalIndex, navigationKind: "original" })),
           ...chartedVersions.map((target) => ({ ...target, navigationKind: "chart" }))
@@ -4399,7 +4560,7 @@ function renderAboutPanel() {
       ? `
         <div class="song-original-toggle-row">
           ${versionToggleTargets.map((target, index) => `
-            <button type="button" class="song-original-toggle-btn" data-version-target-index="${index}">
+            <button type="button" class="song-original-toggle-btn${target.navigationKind === "original" && !target.sourceSong ? " song-original-toggle-btn--off-chart" : ""}" data-version-target-index="${index}">
               ${escapeHtml(getVersionToggleLabel(target, { returning: !!(isOriginalVersion || target.navigationKind === "chart") }))}
             </button>
           `).join("")}
@@ -4519,7 +4680,7 @@ function renderAboutPanel() {
     function toggleOriginalVersion(targetIndex = 0) {
       const versionTarget = versionToggleTargets[targetIndex] || versionToggleTargets[0] || null;
 
-      if (versionTarget?.navigationKind === "chart" && versionTarget.chartSong) {
+      if ((versionTarget?.navigationKind === "chart" || versionTarget?.navigationKind === "sharedRoot") && versionTarget.chartSong) {
         if (openChartSongTile(versionTarget.chartSong, versionTarget.chartSide, { allowHiddenSide: true })) return;
       }
 
@@ -4956,7 +5117,7 @@ function renderGenreListCell() {
       });
 
       invalidateSelectedFilterKeysCache();
-      buildTable();
+      buildTable({ refreshContextPanels: false, updateContextColumn: false });
       rerenderCurrentPanel(false);
       syncOrganizedGroupCheckboxes();
     });
@@ -4974,9 +5135,8 @@ function renderGenreListCell() {
       refreshAllFilterToggleCheckboxes();
       syncOrganizedGroupCheckboxes();
       renderChartRankHeader();
-      buildTable();
+      buildTable({ refreshContextPanels: false, updateContextColumn: false });
       rerenderCurrentPanel(false);
-      updateStatusBar();
       syncToggleAllButtonLabels();
   });
   const sortGenresBtn = d3.select("#sort-genres-btn");
@@ -5615,7 +5775,7 @@ function renderDescriptorsListCell() {
       });
 
       invalidateSelectedFilterKeysCache();
-      buildTable();
+      buildTable({ refreshContextPanels: false, updateContextColumn: false });
       rerenderCurrentPanel(false);
       syncOrganizedDescriptorGroupCheckboxes();
       syncOrganizedDescriptorSubgroupCheckboxes();
@@ -5634,9 +5794,8 @@ function renderDescriptorsListCell() {
     syncOrganizedDescriptorGroupCheckboxes();
     syncOrganizedDescriptorSubgroupCheckboxes();
     renderChartRankHeader();
-    buildTable();
+    buildTable({ refreshContextPanels: false, updateContextColumn: false });
     rerenderCurrentPanel(false);
-    updateStatusBar();
     syncToggleAllButtonLabels();
   });
 
@@ -5684,9 +5843,8 @@ function bindGenreClicks() {
       d3.selectAll(`.genre-toggle[data-genre="${gKey}"]`).property("checked", this.checked);
       invalidateSelectedFilterKeysCache();
       syncOrganizedGroupCheckboxes();
-      buildTable();
+      buildTable({ refreshContextPanels: false, updateContextColumn: false });
       rerenderCurrentPanel(false);
-      updateStatusBar();
       syncToggleAllButtonLabels();
     });
 
@@ -5695,9 +5853,8 @@ function bindGenreClicks() {
       const tKey = d3.select(this).attr("data-taxonomy");
       taxonomyVisibility[tKey] = this.checked;
       d3.selectAll(`.taxonomy-toggle[data-taxonomy="${tKey}"]`).property("checked", this.checked);
-      buildTable();
+      buildTable({ refreshContextPanels: false, updateContextColumn: false });
       rerenderCurrentPanel(false);
-      updateStatusBar();
       syncToggleAllButtonLabels();
     });
 
@@ -5709,9 +5866,8 @@ function bindGenreClicks() {
       invalidateSelectedFilterKeysCache();
       syncOrganizedDescriptorGroupCheckboxes();
       syncOrganizedDescriptorSubgroupCheckboxes();
-      buildTable();
+      buildTable({ refreshContextPanels: false, updateContextColumn: false });
       rerenderCurrentPanel(false);
-      updateStatusBar();
       syncToggleAllButtonLabels();
     });
 
@@ -5723,9 +5879,8 @@ function bindGenreClicks() {
       d3.selectAll(".country-toggle")
         .filter(function() { return d3.select(this).attr("data-country") === cKey; })
         .property("checked", this.checked);
-      buildTable();
+      buildTable({ refreshContextPanels: false, updateContextColumn: false });
       rerenderCurrentPanel(false);
-      updateStatusBar();
       syncToggleAllButtonLabels();
     });
 
@@ -5737,9 +5892,8 @@ function bindGenreClicks() {
       d3.selectAll(".artist-toggle")
         .filter(function() { return d3.select(this).attr("data-artist") === aKey; })
         .property("checked", this.checked);
-      buildTable();
+      buildTable({ refreshContextPanels: false, updateContextColumn: false });
       rerenderCurrentPanel(false);
-      updateStatusBar();
       syncToggleAllButtonLabels();
     });
 
@@ -5832,9 +5986,8 @@ function showAllFilters() {
   syncOrganizedDescriptorGroupCheckboxes();
   syncOrganizedDescriptorSubgroupCheckboxes();
   renderChartRankHeader();
-  buildTable();
+  buildTable({ refreshContextPanels: false, updateContextColumn: false });
   rerenderCurrentPanel(false);
-  updateStatusBar();
   syncToggleAllButtonLabels();
 }
 
@@ -5875,9 +6028,8 @@ function applyShowOnlyFilter(filterType, key) {
   syncOrganizedDescriptorGroupCheckboxes();
   syncOrganizedDescriptorSubgroupCheckboxes();
   renderChartRankHeader();
-  buildTable();
+  buildTable({ refreshContextPanels: false, updateContextColumn: false });
   rerenderCurrentPanel(false);
-  updateStatusBar();
   syncToggleAllButtonLabels();
 }
 
@@ -6193,41 +6345,49 @@ function songHasGenre(song, genreKey) {
   return getAllSongGenres(song).some(g => String(g).toLowerCase() === String(genreKey).toLowerCase());
 }
 
-function songSideHasAnyVisibleGenre(song, side) {
-  const sideGenres = getSongGenresForSide(song, side);
-  const list = [sideGenres.primarygenre, ...(sideGenres.subgenres || [])].filter(Boolean);
-  if (showAllExcludingSelectedGenres) {
-    const selectedGenres = getSelectedGenreKeys();
+function songSideHasAnyVisibleGenre(song, side, filterContext = activeChartFilterContext) {
+  const metadata = getSongFilterMetadata(song);
+  const normalizedSide = String(side || "A").toUpperCase() === "B" ? "B" : "A";
+  const list = normalizedSide === "B" ? metadata.sideBGenres : metadata.sideAGenres;
+  const selectedGenres = filterContext?.selectedGenres || getSelectedGenreKeys();
+  const excludeSelected = filterContext?.excludeSelectedGenres ?? (showAllExcludingSelectedGenres && selectedGenres.length > 0);
+  if (excludeSelected) {
     if (selectedGenres.length === 0) return true;
-    const selectedGenreSet = new Set(selectedGenres);
-    return !list.some(g => selectedGenreSet.has(g));
+    const selectedGenreSet = filterContext?.selectedGenreSet || new Set(selectedGenres);
+    return !list.some(genre => selectedGenreSet.has(genre));
   }
   if (list.length === 0) return false;
-  return list.some(g => genreVisibility[g]);
+  return list.some(genre => genreVisibility[genre]);
 }
 
-function songSideHasAnyVisibleDescriptor(song, side) {
-  const descriptors = getSongDescriptorsForSide(song, side);
-  if (showAllExcludingSelectedDescriptors) {
-    const selectedDescriptors = getSelectedDescriptorKeys();
+function songSideHasAnyVisibleDescriptor(song, side, filterContext = activeChartFilterContext) {
+  const metadata = getSongFilterMetadata(song);
+  const normalizedSide = String(side || "A").toUpperCase() === "B" ? "B" : "A";
+  const descriptors = normalizedSide === "B" ? metadata.sideBDescriptors : metadata.sideADescriptors;
+  const selectedDescriptors = filterContext?.selectedDescriptors || getSelectedDescriptorKeys();
+  const excludeSelected = filterContext?.excludeSelectedDescriptors ?? (showAllExcludingSelectedDescriptors && selectedDescriptors.length > 0);
+  if (excludeSelected) {
     if (selectedDescriptors.length === 0) return true;
-    const selectedDescriptorSet = new Set(selectedDescriptors);
-    return !(descriptors || []).some(d => selectedDescriptorSet.has(d));
+    const selectedDescriptorSet = filterContext?.selectedDescriptorSet || new Set(selectedDescriptors);
+    return !descriptors.some(descriptor => selectedDescriptorSet.has(descriptor));
   }
-  if (!descriptors || descriptors.length === 0) return false;
-  return descriptors.some(d => descriptorVisibility[d]);
+  if (descriptors.length === 0) return false;
+  return descriptors.some(descriptor => descriptorVisibility[descriptor]);
 }
 
-function songSideHasVisibleTaxonomy(song, side) {
-  const taxKey = getSongTaxonomyForSide(song, side);
+function songSideHasVisibleTaxonomy(song, side, filterContext = activeChartFilterContext) {
+  const metadata = getSongFilterMetadata(song);
+  const taxKey = String(side || "A").toUpperCase() === "B" ? metadata.taxonomyB : metadata.taxonomyA;
   return !!taxKey && taxonomyVisibility[taxKey] !== false;
 }
 
 function isGenreFilterActive() {
+  if (activeChartFilterContext) return activeChartFilterContext.genreFilterActive;
   return (showAllExcludingSelectedGenres && getSelectedGenreKeys().length > 0) || !Object.values(genreVisibility).every(v => v);
 }
 
 function isDescriptorFilterActive() {
+  if (activeChartFilterContext) return activeChartFilterContext.descriptorFilterActive;
   const values = Object.values(descriptorVisibility);
   const anyVisible = values.some(v => v);
   const allVisible = values.every(v => v);
@@ -6235,6 +6395,7 @@ function isDescriptorFilterActive() {
 }
 
 function isTaxonomyFilterActive() {
+  if (activeChartFilterContext) return activeChartFilterContext.taxonomyFilterActive;
   const values = Object.values(taxonomyVisibility);
   const anyVisible = values.some(v => v);
   const allVisible = values.every(v => v);
@@ -6242,16 +6403,26 @@ function isTaxonomyFilterActive() {
 }
 
 function getVisibleSidesForSong(song, options = {}) {
+  const filterContext = options.filterContext || activeChartFilterContext;
+  const hasFilterOverrides = options.ignoreRatingFilter || options.ignorePopularityFilter;
+  if (filterContext && !hasFilterOverrides && !options.skipChartCache) {
+    return getChartSongVisibilityState(song, filterContext)?.visibleSides || [];
+  }
+  return computeVisibleSidesForSong(song, { ...options, filterContext, skipChartCache: true });
+}
+
+function computeVisibleSidesForSong(song, options = {}) {
   const hasB = !!song?.tracks?.[1]?.youtubeId;
-  const taxonomyFilterActive = isTaxonomyFilterActive();
-  const genreFilterActive = isGenreFilterActive();
-  const descriptorFilterActive = isDescriptorFilterActive();
-  const ratingFilterActive = !options.ignoreRatingFilter && (ratingMinFilter > 0.5 || ratingMaxFilter < (useEditorRatingOnly ? 5.5 : 5));
-  const popularityFilterActive = !options.ignorePopularityFilter && (popularityMinFilter > 0 || popularityMaxFilter < 100);
+  const filterContext = options.filterContext || activeChartFilterContext;
+  const taxonomyFilterActive = filterContext?.taxonomyFilterActive ?? isTaxonomyFilterActive();
+  const genreFilterActive = filterContext?.genreFilterActive ?? isGenreFilterActive();
+  const descriptorFilterActive = filterContext?.descriptorFilterActive ?? isDescriptorFilterActive();
+  const ratingFilterActive = !options.ignoreRatingFilter && (filterContext?.ratingFilterActive ?? (ratingMinFilter > 0.5 || ratingMaxFilter < (useEditorRatingOnly ? 5.5 : 5)));
+  const popularityFilterActive = !options.ignorePopularityFilter && (filterContext?.popularityFilterActive ?? (popularityMinFilter > 0 || popularityMaxFilter < 100));
   const sideContentOk = (side) => {
-    const taxonomyOk = !taxonomyFilterActive || songSideHasVisibleTaxonomy(song, side);
-    const genreOk = !genreFilterActive || songSideHasAnyVisibleGenre(song, side);
-    const descriptorOk = !descriptorFilterActive || songSideHasAnyVisibleDescriptor(song, side);
+    const taxonomyOk = !taxonomyFilterActive || songSideHasVisibleTaxonomy(song, side, filterContext);
+    const genreOk = !genreFilterActive || songSideHasAnyVisibleGenre(song, side, filterContext);
+    const descriptorOk = !descriptorFilterActive || songSideHasAnyVisibleDescriptor(song, side, filterContext);
     return taxonomyOk && genreOk && descriptorOk;
   };
   
@@ -6776,6 +6947,45 @@ function getChartedVersionsForOriginalSong(song, side = "A") {
         artistPairs,
         country: countryValues.length ? countryValues : normalizeListValue(candidate.country),
         year: normalizeYearValue(chartSong.releaseYear) || normalizeYearValue(candidate.year),
+        chartSong,
+        chartSide,
+        chartTrack
+      });
+    }
+  }
+
+  return versions;
+}
+
+function getChartedVersionsForRelationshipYouTubeId(youtubeId) {
+  const targetYouTubeId = normalizeYouTubeId(youtubeId);
+  if (!targetYouTubeId) return [];
+
+  const versions = [];
+  const seen = new Set();
+
+  for (const chartSong of songs) {
+    if (!chartSong) continue;
+
+    for (const chartSide of ["A", "B"]) {
+      const chartTrack = chartSide === "B" ? chartSong?.tracks?.[1] : chartSong?.tracks?.[0];
+      const chartYouTubeId = normalizeYouTubeId(chartTrack?.youtubeId);
+      if (!chartYouTubeId) continue;
+
+      const matchingRelationship = getRawSongRelationshipCandidatesForSide(chartSong, chartSide)
+        .find(candidate => normalizeYouTubeId(candidate.youtubeId) === targetYouTubeId);
+      if (!matchingRelationship) continue;
+
+      const key = `${chartSong.id || `${chartSong.chartYear}-${chartSong.rank}`}:${chartSide}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+
+      const chartArtists = getArtistsForSide(chartSong, chartSide);
+      versions.push({
+        ...matchingRelationship,
+        title: chartTrack.title || String(matchingRelationship.title || "").trim(),
+        youtubeId: chartYouTubeId,
+        artist: getArtistTextFromPairs(chartArtists, getSongArtistSeparator(chartSong)),
         chartSong,
         chartSide,
         chartTrack
