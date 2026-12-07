@@ -163,7 +163,7 @@
   "genretaxonomy": "jazztraditionalpop",
   "primarygenre": "Doo-Wop",
   "subgenres": ["Rhythm & Blues"],
-  "descriptors": ["swing rhythm","vocal group", "male vocalist", "love", "uplifting", "happy", "optimistic", "romantic", "playful", "melodic", "warm", "summer", "bouncy", "rhythmic", "energetic"],
+  "descriptors": ["scat singing", "nonlexical vocables","swing rhythm","vocal group", "male vocalist", "love", "uplifting", "happy", "optimistic", "romantic", "playful", "melodic", "warm", "summer", "bouncy", "rhythmic", "energetic"],
   "descriptorsB": ["swing rhythm","vocal group", "male vocalist", "love", "uplifting", "happy", "optimistic", "romantic", "playful", "melodic", "warm", "summer", "bouncy", "rhythmic", "smooth", "cover"],
   "GenresB": ["Doo-Wop", "Vocal Group", "Traditional Pop", "Rockaballad"],
   "peakPos": 1,
@@ -9066,7 +9066,7 @@
   "genretaxonomy": "rock",
   "primarygenre": "British Rhythm & Blues",
   "subgenres": ["Blues Rock", "Psychedelic Rock", "Folk Rock", "Mod", "British Beat Boom"],
-  "descriptors": [	"passionate", "ominous", "raw", "male vocalist", "pessimistic", "melodic", "serious", "crime", "alcohol", "energetic", "sombre", "epic", "suspenseful", "gambling", "melancholic", "psychedelic", "dark", "mysterious", "ballad", "narrative", "cautionary", "folklore", "triple metre", "jamming", "cover"],
+  "descriptors": ["southern gothic",	"passionate", "ominous", "raw", "male vocalist", "pessimistic", "melodic", "serious", "crime", "alcohol", "energetic", "sombre", "epic", "suspenseful", "gambling", "melancholic", "psychedelic", "dark", "mysterious", "ballad", "narrative", "cautionary", "folklore", "triple metre", "jamming", "cover"],
   "peakPos": 1,
   "weeksOnChart": 5,
   "singleRatingA": { "score": 4.17, "votes": 2010 },
@@ -9111,7 +9111,7 @@
   "coveryear": 1959,
   "covercountry": "USA",
   "covertitle": "Poison Ivy",
-  "coveryoutubeid": "W79LIAy_qp8",
+  "coveryoutubeid": "ZRfRITVdz4k",
   "LR": 3.5
 },
 {
@@ -29573,7 +29573,12 @@
   "weeksOnChart": 5,
   "singleRatingA": { "score": 2.81, "votes": 1006 },
   "trackRatingA": { "score": 3.75, "votes": 145 },
-  "LR": 3
+  "LR": 3,
+        "relatedartist": "Rick James",
+  "relatedyear": 1981,
+  "relatedcountry": "USA",
+  "relatedtitle": "Super Freak",
+  "relatedyoutubeid": "QYHxGBH6o4M"
 },
 {
   "id": "1990-3",
@@ -34874,7 +34879,7 @@
   "coveryear": 1982,
   "covercountry": "USA",
   "covertitle": "Sexual Healing",
-  "coveryoutubeid": "W79LIAy_qp8"
+  "coveryoutubeid": "rjlSiASsUIs"
 
 },
 {
