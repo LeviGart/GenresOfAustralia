@@ -330,6 +330,33 @@ body {
   backdrop-filter: blur(12px);
 }
 
+.site-search-related-toggle,
+.related-off-chart-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--color-fg);
+  font-size: var(--type-small-size);
+  line-height: 1.3;
+}
+
+.site-search-related-toggle {
+  flex: 0 0 auto;
+  padding: 9px 12px;
+  border-bottom: 1px solid rgba(var(--color-fg-rgb), 0.16);
+}
+
+.related-off-chart-toggle {
+  margin: 12px 0 8px;
+}
+
+.site-search-related-toggle input,
+.related-off-chart-toggle input {
+  flex: 0 0 auto;
+  margin: 1px 0 0;
+  accent-color: var(--color-fg);
+}
+
 .site-search-filter-pill {
   flex: 0 0 auto;
   border: 1px solid var(--color-fg);
@@ -376,6 +403,47 @@ body {
   cursor: pointer;
   -webkit-user-select: text;
   user-select: text;
+}
+
+.site-search-result--off-chart {
+  border: 1px dashed rgba(var(--color-fg-rgb), 0.72);
+}
+
+.related-off-chart-results {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 12px;
+}
+
+.related-off-chart-result {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px dashed var(--control-border);
+  background: transparent;
+  color: var(--control-fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.related-off-chart-result:hover,
+.related-off-chart-result:focus-visible {
+  background: var(--control-hover-bg);
+  border-color: var(--control-hover-bg);
+  color: var(--control-hover-fg);
+  outline: none;
+}
+
+.related-off-chart-title {
+  font-weight: var(--type-bold-weight);
+}
+
+.related-off-chart-meta,
+.related-off-chart-empty {
+  color: rgba(var(--color-fg-rgb), 0.72);
+  font-size: var(--type-small-size);
 }
 
 .site-search-result-title,
@@ -1167,6 +1235,10 @@ body.no-scroll {
   font-size: var(--type-body-size);
   font-weight: var(--type-body-weight);
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+#song-modal-cell .song-original-toggle-btn--off-chart {
+ border-style: dashed
 }
 
 #song-modal-cell .song-side-toggle-btn:hover,
